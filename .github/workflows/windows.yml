@@ -1,0 +1,74 @@
+# MSDP (ON6DP) Windows x64 build: MSYS2 UCRT64, Qt 5, qmake.
+# Runs on demand; the zip is kept as a build artifact.
+name: windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            zip
+            make
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-qt5-base
+            mingw-w64-ucrt-x86_64-qt5-tools
+            mingw-w64-ucrt-x86_64-qt5-activeqt
+            mingw-w64-ucrt-x86_64-qt5-websockets
+            mingw-w64-ucrt-x86_64-qt5-translations
+
+      - name: Configure
+        run: |
+          QMAKE="$(command -v qmake-qt5 || command -v qmake)"
+          echo "qmake: $QMAKE"; "$QMAKE" -v; gcc --version | head -1
+          "$QMAKE" MSHV_WIN64.pro
+
+      - name: Build
+        run: mingw32-make -j 4 2>&1 | tee build.log | grep -v '^g++ \|^gcc \|moc.exe\|rcc.exe' ; test "${PIPESTATUS[0]}" -eq 0
+
+      - name: Stage
+        run: |
+          ls -la bin
+          EXE="$(ls bin/*.exe | head -1)"
+          test -n "$EXE"
+          WDQ="$(command -v windeployqt-qt5 || command -v windeployqt || true)"
+          if [ -n "$WDQ" ]; then "$WDQ" --release --no-compiler-runtime --no-angle --no-opengl-sw --no-translations "$EXE" || echo "windeployqt rc=$? (continuing)"; fi
+          for pass in 1 2 3; do
+            find bin \( -name '*.exe' -o -name '*.dll' \) -print | while read -r f; do
+              ldd "$f" 2>/dev/null | awk '/\/ucrt64\/bin\//{print $3}' || true
+            done | sort -u | while read -r dll; do
+              [ -e "bin/$(basename "$dll")" ] || cp "$dll" bin/ || true
+            done
+          done
+          for dll in /ucrt64/bin/libssl-*.dll /ucrt64/bin/libcrypto-*.dll; do
+            [ -e "$dll" ] && cp "$dll" bin/
+          done
+          ls bin
+
+      - name: Package
+        run: |
+          mkdir pkg && cp -r bin pkg/MSDP-windows-x64
+          cp COPYING.txt license.txt README.txt pkg/MSDP-windows-x64/
+          (cd pkg && zip -qr ../MSDP-windows-x64.zip MSDP-windows-x64)
+          sha256sum MSDP-windows-x64.zip > MSDP-windows-x64.zip.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MSDP-windows-x64
+          path: |
+            MSDP-windows-x64.zip*
+            build.log
