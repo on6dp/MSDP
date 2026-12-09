@@ -64,14 +64,17 @@ jobs:
 
       - name: Package
         run: |
-          mkdir pkg && cp -r bin pkg/MSDP-windows-x64
-          cp COPYING.txt license.txt README.txt pkg/MSDP-windows-x64/
-          (cd pkg && zip -qr ../MSDP-windows-x64.zip MSDP-windows-x64)
-          sha256sum MSDP-windows-x64.zip > MSDP-windows-x64.zip.sha256
+          VER=$(sed -n 's/^#define MSDP_VER "\(.*\)"/\1/p' src/config.h)
+          test -n "$VER"
+          test -f bin/MSDP.exe
+          mkdir pkg && cp -r bin "pkg/MSDP-$VER-windows-x64"
+          cp COPYING.txt license.txt README.txt "pkg/MSDP-$VER-windows-x64/"
+          (cd pkg && zip -qr "../MSDP-$VER-windows-x64.zip" "MSDP-$VER-windows-x64")
+          sha256sum "MSDP-$VER-windows-x64.zip" > "MSDP-$VER-windows-x64.zip.sha256"
 
       - uses: actions/upload-artifact@v4
         with:
           name: MSDP-windows-x64
           path: |
-            MSDP-windows-x64.zip*
+            MSDP-*-windows-x64.zip*
             build.log

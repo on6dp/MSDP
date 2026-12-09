@@ -11,6 +11,7 @@ QMAKE_CXXFLAGS += -pedantic-errors
 LIBS += -lsetupapi
 CONFIG += release warn_on console exceptions_off
 DESTDIR = bin
+TARGET = MSDP
 OBJECTS_DIR = build
 MOC_DIR = build
 DEFINES = _WIN64_
