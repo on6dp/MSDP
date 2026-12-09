@@ -23,7 +23,7 @@ jobs:
           update: true
           install: >-
             zip
-            make
+            mingw-w64-ucrt-x86_64-make
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-qt5-base
             mingw-w64-ucrt-x86_64-qt5-tools
@@ -38,7 +38,10 @@ jobs:
           "$QMAKE" MSHV_WIN64.pro
 
       - name: Build
-        run: mingw32-make -j 4 2>&1 | tee build.log | grep -v '^g++ \|^gcc \|moc.exe\|rcc.exe' ; test "${PIPESTATUS[0]}" -eq 0
+        run: |
+          mingw32-make -j 4 > build.log 2>&1 || { grep -n -i "error\|undefined reference\|No rule" -B2 -A8 build.log | tail -200; exit 1; }
+          grep -c "warning:" build.log || true
+          tail -3 build.log
 
       - name: Stage
         run: |
