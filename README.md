@@ -1,0 +1,41 @@
+# MSDP
+
+**MSDP** is ON6DP's version of [MSHV](https://github.com/LZ2HV/MSHV), the amateur radio software by Christo LZ2HV
+(MSK144, FT8, FT4, FT2, Q65, JT65, …). MSHV, its code and its copyright remain LZ2HV's; MSDP is distributed
+under the same licence, the GNU GPL v3 (see `COPYING.txt`). MSDP carries on MSHV's version numbers from 2.76.8.
+
+Downloads: see [Releases](https://github.com/on6dp/MSDP/releases) (Windows 10/11, 64-bit).
+
+## What MSDP changes
+
+- **Waterfall with the definition of JTDX** (vertical display, FT8/FT4 and the other modes that use it):
+  each line is a 16384-point FFT of the most recent audio (0.73 Hz bins) under a sliding Gaussian window,
+  instead of one FFT per new block of samples; the noise floor is flattened and the palette covers the
+  25 dB above it, as JTDX does at gain 0 / zero 0. The display speed, offset, contrast and palettes of
+  MSHV keep working as before.
+- The program is named MSDP (`MSDP.exe`); the About box credits MSHV and LZ2HV.
+- Automatic Windows build and installer (GitHub Actions).
+
+MSDP still announces itself as "MSHV" to logging programs (UDP), PSK Reporter and in ADIF, for compatibility.
+
+---
+
+# MSDP (français)
+
+**MSDP** est la version d'ON6DP de [MSHV](https://github.com/LZ2HV/MSHV), le logiciel radioamateur de Christo LZ2HV
+(MSK144, FT8, FT4, FT2, Q65, JT65, …). MSHV, son code et son copyright restent ceux de LZ2HV ; MSDP est distribué
+sous la même licence, la GNU GPL v3 (voir `COPYING.txt`). MSDP poursuit la numérotation de MSHV à partir de la 2.76.8.
+
+Téléchargements : voir [Releases](https://github.com/on6dp/MSDP/releases) (Windows 10/11, 64 bits).
+
+## Ce que MSDP change
+
+- **Waterfall avec la définition de celui de JTDX** (affichage vertical, FT8/FT4 et les autres modes qui l'utilisent) :
+  chaque ligne est une FFT de 16384 points du son le plus récent (cases de 0,73 Hz) sous une fenêtre gaussienne
+  glissante, au lieu d'une FFT par nouveau bloc d'échantillons ; le plancher de bruit est aplani et la palette
+  couvre les 25 dB au-dessus, comme JTDX avec gain 0 / zéro 0. La vitesse d'affichage, le décalage, le contraste
+  et les palettes de MSHV fonctionnent comme avant.
+- Le programme s'appelle MSDP (`MSDP.exe`) ; la fenêtre « À propos » crédite MSHV et LZ2HV.
+- Compilation et installeur Windows automatiques (GitHub Actions).
+
+MSDP s'annonce encore comme « MSHV » vers les logiciels de log (UDP), PSK Reporter et dans l'ADIF, par compatibilité.

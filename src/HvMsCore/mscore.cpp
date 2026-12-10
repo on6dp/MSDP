@@ -5,7 +5,9 @@
 
 #include <QDateTime>
 //#include <QtGui>
-#include "mscore.h" 
+#include "mscore.h"
+#include <string.h> // ON6DP memmove
+#include <stdlib.h> // ON6DP qsort 
 #include <algorithm> // zaradi max(
 //#include <unistd.h>
 using namespace std; // zaradi max(
@@ -34,6 +36,14 @@ MsCore::MsCore()
     s_data_height = DATA_HEIGHT;
 
     count_rfesh_sm = 0;// zaradi bavnoto na jt65abc
+#if defined MSDP_WATERFALL
+    msdp_hist = NULL;
+    msdp_re = NULL;
+    msdp_im = NULL;
+    msdp_win = NULL;
+    msdp_win_step = -1;
+    msdp_reset = true;
+#endif
     s_vdisp_speed = 2;
     s_freq_beg = 100; //2.76.1 3000hz bw
     s_freq_end = 3300;//2.76.1 3000hz bw
@@ -286,6 +296,9 @@ void MsCore::record_app()
         s_scale /= pow(2.0, 24)*1.2;//2.46 old pow(2.0, 31);			//add 1.37 Normalize to max == 1
     //qDebug()<<"fft_size="<<fft_size;//<<average_count<<s_scale;//<<average_countd;
 
+#if defined MSDP_WATERFALL
+    msdp_reset = true;
+#endif
     strncpy (rad_sound_state.err_msg, CLOSED_TEXT, SC_SIZE_L);
     count_fft = 0;
     pt1 = FFT1;
@@ -752,6 +765,232 @@ void MsCore::setVDFftwStartStopFreq(int beg,int end)
     s_freq_beg = beg;
     s_freq_end = end; //qDebug()<<beg<<end;
 }
+#if defined MSDP_WATERFALL
+// ON6DP: waterfall of the vertical display with the definition of the JTDX one.
+// MSHV made one FFT of each new block of samples, so a fast display had coarse
+// frequency bins, and it averaged amplitudes over the bins of a pixel. Here,
+// as in JTDX/WSJT-X (symspec, flat4, plotter):
+//  - each line is a 16384 point FFT (0.73 Hz bins at 12000 Hz) of the most
+//    recent audio under a Gaussian window as long as two lines, so lines overlap;
+//  - the bins of a pixel are summed;
+//  - the line is converted to dB and its noise floor is flattened (a low order
+//    polynomial fitted to the lowest points), so weak signals stand out from an
+//    even background whatever the receiver passband;
+//  - 25 dB of that scale are spread over the whole palette, the noise floor
+//    sitting near its bottom: JTDX's gain 0 / zero 0.
+// The line goes out in y_scale as palette positions 0..254, or -1 with no audio.
+#define MSDP_NFFT 16384
+static void msdp_fft(double *re, double *im)
+{
+    static double cs[MSDP_NFFT/2];
+    static double sn[MSDP_NFFT/2];
+    static bool have_tables = false;
+    const int n = MSDP_NFFT;
+    if (!have_tables)
+    {
+        for (int i = 0; i < n/2; ++i)
+        {
+            cs[i] = cos(2.0*M_PI*(double)i/(double)n);
+            sn[i] = -sin(2.0*M_PI*(double)i/(double)n);
+        }
+        have_tables = true;
+    }
+    for (int i = 1, j = 0; i < n; ++i)	// bit reversal
+    {
+        int bit = n >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j)
+        {
+            double t = re[i]; re[i] = re[j]; re[j] = t;
+            t = im[i]; im[i] = im[j]; im[j] = t;
+        }
+    }
+    for (int len = 2; len <= n; len <<= 1)
+    {
+        int half = len/2;
+        int tstep = n/len;
+        for (int i = 0; i < n; i += len)
+        {
+            for (int k = 0; k < half; ++k)
+            {
+                double wr = cs[k*tstep];
+                double wi = sn[k*tstep];
+                double xr = re[i+k+half]*wr - im[i+k+half]*wi;
+                double xi = re[i+k+half]*wi + im[i+k+half]*wr;
+                re[i+k+half] = re[i+k] - xr;
+                im[i+k+half] = im[i+k] - xi;
+                re[i+k] += xr;
+                im[i+k] += xi;
+            }
+        }
+    }
+}
+static int msdp_cmp_double(const void *a, const void *b)
+{
+    double x = *(const double*)a;
+    double y = *(const double*)b;
+    return (x > y) - (x < y);
+}
+// flat4 of WSJT-X/JTDX: v[] in dB, baseline fitted to the lowest 10% of ten segments
+static void msdp_flatten(double *v, int npts)
+{
+    const int nseg = 10;
+    const int nterms = 5;
+    static double seg[DATA_WIDTH+80];
+    static double xs[DATA_WIDTH+80];
+    static double ys[DATA_WIDTH+80];
+    int nlen = npts/nseg;
+    if (nlen < 5) return;
+    double half = (double)npts/2.0;
+    int kz = 0;
+    for (int n = 0; n < nseg; ++n)
+    {
+        int ia = n*nlen;
+        int ib = (n == nseg-1) ? npts : ia+nlen;
+        int m = ib-ia;
+        for (int i = 0; i < m; ++i) seg[i] = v[ia+i];
+        qsort(seg, m, sizeof(double), msdp_cmp_double);
+        double base = seg[m/10];
+        for (int i = ia; i < ib; ++i)
+        {
+            if (v[i] <= base)
+            {
+                xs[kz] = ((double)i-half)/half;	// -1..1 keeps the fit well conditioned
+                ys[kz] = v[i];
+                kz++;
+            }
+        }
+    }
+    if (kz < nterms*2) return;
+    double a[nterms][nterms+1];	// normal equations
+    for (int r = 0; r < nterms; ++r)
+        for (int c = 0; c <= nterms; ++c) a[r][c] = 0.0;
+    for (int k = 0; k < kz; ++k)
+    {
+        double p[2*nterms-1];
+        p[0] = 1.0;
+        for (int i = 1; i < 2*nterms-1; ++i) p[i] = p[i-1]*xs[k];
+        for (int r = 0; r < nterms; ++r)
+        {
+            for (int c = 0; c < nterms; ++c) a[r][c] += p[r+c];
+            a[r][nterms] += p[r]*ys[k];
+        }
+    }
+    for (int c = 0; c < nterms; ++c)	// Gauss-Jordan with pivoting
+    {
+        int piv = c;
+        for (int r = c+1; r < nterms; ++r)
+            if (fabs(a[r][c]) > fabs(a[piv][c])) piv = r;
+        if (fabs(a[piv][c]) < 1.0e-12) return;	// no usable fit: leave the line as it is
+        if (piv != c)
+            for (int j = 0; j <= nterms; ++j)
+            {
+                double t = a[c][j]; a[c][j] = a[piv][j]; a[piv][j] = t;
+            }
+        for (int r = 0; r < nterms; ++r)
+        {
+            if (r == c) continue;
+            double f = a[r][c]/a[c][c];
+            for (int j = c; j <= nterms; ++j) a[r][j] -= f*a[c][j];
+        }
+    }
+    double co[nterms];
+    for (int r = 0; r < nterms; ++r) co[r] = a[r][nterms]/a[r][r];
+    for (int i = 0; i < npts; ++i)
+    {
+        double t = ((double)i-half)/half;
+        v[i] -= co[0]+t*(co[1]+t*(co[2]+t*(co[3]+t*co[4])));
+    }
+}
+void MsCore::MsdpWaterfallLine(fft_data * ptFft)
+{
+    const int nf = MSDP_NFFT;
+    static double v[DATA_WIDTH+80];
+    int w = s_data_width;
+    if (w > DATA_WIDTH) w = DATA_WIDTH;
+    int step = fft_size;	// new samples in this block = one line
+    if (step < 1 || w < 1) return;
+
+    if (!msdp_hist)
+    {
+        msdp_hist = (double *) malloc(sizeof(double) * nf);
+        msdp_re = (double *) malloc(sizeof(double) * nf);
+        msdp_im = (double *) malloc(sizeof(double) * nf);
+        msdp_win = (double *) malloc(sizeof(double) * nf);
+        msdp_reset = true;
+        msdp_win_step = -1;
+    }
+    if (msdp_reset)
+    {
+        for (int i = 0; i < nf; ++i) msdp_hist[i] = 0.0;
+        msdp_reset = false;
+    }
+    // fftw_complex is two doubles: the real part is the audio sample
+    if (step >= nf)
+    {
+        for (int i = 0; i < nf; ++i) msdp_hist[i] = ((double*)&ptFft->samples[step-nf+i])[0];
+    }
+    else
+    {
+        memmove(msdp_hist, msdp_hist+step, sizeof(double)*(nf-step));
+        for (int i = 0; i < step; ++i) msdp_hist[nf-step+i] = ((double*)&ptFft->samples[i])[0];
+    }
+    if (msdp_win_step != step)
+    {
+        // JTDX: Gaussian exp(-z*z) with width = half a step (0.25*nsps for a step of nsps/2);
+        // centred three widths before the newest sample, to keep the delay short
+        double width = 0.5*(double)step;
+        if (width > (double)nf/6.0) width = (double)nf/6.0;
+        double centre = (double)nf - 3.0*width;
+        for (int i = 0; i < nf; ++i)
+        {
+            double z = ((double)i-centre)/width;
+            msdp_win[i] = exp(-z*z);
+        }
+        msdp_win_step = step;
+    }
+    for (int i = 0; i < nf; ++i)
+    {
+        msdp_re[i] = msdp_hist[i]*msdp_win[i];
+        msdp_im[i] = 0.0;
+    }
+    msdp_fft(msdp_re, msdp_im);
+
+    double df = (double)fftw_sample_rate/(double)nf;
+    double fpix = (double)(s_freq_end-s_freq_beg)/(double)w;
+    bool silent = true;
+    for (int k = 0; k < w; ++k)
+    {
+        int b0 = (int)(((double)s_freq_beg+(double)k*fpix)/df+0.5);
+        int b1 = (int)(((double)s_freq_beg+(double)(k+1)*fpix)/df+0.5);
+        if (b0 < 0) b0 = 0;
+        if (b0 > nf/2-1) b0 = nf/2-1;
+        if (b1 <= b0) b1 = b0+1;
+        if (b1 > nf/2) b1 = nf/2;
+        double sum = 0.0;
+        for (int b = b0; b < b1; ++b) sum += fabs(msdp_re[b])+fabs(msdp_im[b]);	// as symspec
+        if (sum > 0.0) silent = false;
+        v[k] = 10.0*log10(sum/(double)nf+1.0e-12);
+    }
+    if (!silent) msdp_flatten(v, w);
+
+    // DisplayMs::SetValue reads the line from its far end, as MSHV always filled it
+    int i = s_data_width-1;
+    for (int k = 0; k < s_data_width; ++k)
+    {
+        double y1 = -1.0;
+        if (!silent && k < w)
+        {
+            y1 = 10.0*v[k]+40.0;	// plotter: 10*gain*y + 10*zero + 40
+            if (y1 < 0.0) y1 = 0.0;
+            if (y1 > 254.0) y1 = 254.0;
+        }
+        y_scale[i] = y1;
+        if (i > 0) i--;
+    }
+}
+#endif
 void MsCore::Get_Graph(int smiter)
 {
     int i, j, k, n;
@@ -780,6 +1019,16 @@ void MsCore::Get_Graph(int smiter)
         //Py_INCREF(Py_None);
         return;
     }
+#if defined MSDP_WATERFALL
+    if (f_disp_v_h)
+    {	// ON6DP: one waterfall line, computed and scaled as in JTDX
+        MsdpWaterfallLine(ptFft);
+        ptFft->status = EMPTY;
+        count_fft = 0;
+        emit Set_Graph(y_scale, smiter);
+        return;
+    }
+#endif
     for (i = 0; i < fft_size; ++i)	// multiply by window
         ptFft->samples[i] *= fft_window[i];
     //ptFft->samples[i] = ptFft->samples[i]*fft_window[i];

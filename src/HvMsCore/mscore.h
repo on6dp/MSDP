@@ -187,6 +187,16 @@ private:
     fft_data * ptWriteFft;		// Write the current samples to this fft
     double * fft_avg;		// Array to average the FFT
     double * fft_window;		// Window for FFT data
+#if defined MSDP_WATERFALL
+    // ON6DP: JTDX-style waterfall line for the vertical display
+    void MsdpWaterfallLine(fft_data * ptFft);
+    double * msdp_hist;		// the last MSDP_NFFT audio samples
+    double * msdp_re;
+    double * msdp_im;
+    double * msdp_win;		// Gaussian window
+    int msdp_win_step;		// step the window was computed for
+    bool msdp_reset;		// forget the audio history (settings changed)
+#endif
     int count_fft;			// how many fft's have occurred (for average)
     int fft_size;			// size of fft, e.g. 1024
 

@@ -8,7 +8,7 @@
 #define VER_PRODUCTVERSION          VER_FILEVERSION
 #define VER_PRODUCTVERSION_STR      VER_FILEVERSION_STR
 #if defined _WIN64_
-#define ORG_FILENAME				"MSHV_W64.exe\0"
+#define ORG_FILENAME				"MSDP.exe\0"
 #else
 #define ORG_FILENAME				"MSHV_W32.exe\0"
 #endif
@@ -25,7 +25,7 @@ BEGIN
         BEGIN
 		VALUE "Comments",         "Amateur Radio Software\0"
 		VALUE "CompanyName",      "Christo, LZ2HV\0"
-		VALUE "FileDescription",  "MSHV Amateur Radio Software\0"
+		VALUE "FileDescription",  "MSDP (ON6DP version of MSHV) Amateur Radio Software\0"
 		VALUE "FileVersion",      VER_FILEVERSION_STR
 		VALUE "InternalName",     APP_NAME "\0"
 		VALUE "LegalCopyright",   "Copyright (C) 2015-2025 by Christo, LZ2HV\0"

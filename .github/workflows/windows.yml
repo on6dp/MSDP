@@ -4,6 +4,11 @@ name: windows
 
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Release tag to publish (for example v2.76.8); empty = test build only"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -64,17 +69,57 @@ jobs:
 
       - name: Package
         run: |
-          VER=$(sed -n 's/^#define MSDP_VER "\(.*\)"/\1/p' src/config.h)
-          test -n "$VER"
+          VER="$(sed -n 's/^#define VERSION_MAJOR \([0-9]*\).*/\1/p' src/config.h).$(sed -n 's/^#define VERSION_MINOR \([0-9]*\).*/\1/p' src/config.h).$(sed -n 's/^#define VERSION_PATCH \([0-9]*\).*/\1/p' src/config.h)"
+          echo "VER=$VER"; echo "VER=$VER" >> $GITHUB_ENV
+          case "$VER" in [0-9]*.[0-9]*.[0-9]*) ;; *) exit 1;; esac
           test -f bin/MSDP.exe
-          mkdir pkg && cp -r bin "pkg/MSDP-$VER-windows-x64"
-          cp COPYING.txt license.txt README.txt "pkg/MSDP-$VER-windows-x64/"
-          (cd pkg && zip -qr "../MSDP-$VER-windows-x64.zip" "MSDP-$VER-windows-x64")
+          cp -r bin "MSDP-$VER-windows-x64"
+          cp COPYING.txt license.txt README.txt "MSDP-$VER-windows-x64/"
+          cp README.md "MSDP-$VER-windows-x64/MSDP-README.md"
+          zip -qr "MSDP-$VER-windows-x64.zip" "MSDP-$VER-windows-x64"
           sha256sum "MSDP-$VER-windows-x64.zip" > "MSDP-$VER-windows-x64.zip.sha256"
+
+      # a setup program as well (desktop and Start menu shortcuts, uninstall).
+      # The zip stays the reference: a failure here does not fail the build.
+      - name: Installer
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DAppVer=$env:VER" "/DSrcDir=MSDP-$env:VER-windows-x64" msdp.iss
+          Get-ChildItem MSDP-*-setup.exe
 
       - uses: actions/upload-artifact@v4
         with:
           name: MSDP-windows-x64
           path: |
             MSDP-*-windows-x64.zip*
+            MSDP-*-windows-x64-setup.exe
             build.log
+
+      - name: Attach to release
+        if: inputs.release != ''
+        shell: bash   # Git Bash has gh; the MSYS2 shell does not
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release }}
+        run: |
+          PRE=""; case "$TAG" in *-rc*|*-beta*) PRE="--prerelease";; esac
+          cat > notes.md <<'NOTES'
+          **MSDP** is ON6DP's version of [MSHV](https://github.com/LZ2HV/MSHV) by LZ2HV. / **MSDP** est la version d'ON6DP de MSHV, de LZ2HV.
+
+          **Windows 10 / 11 (64-bit)**
+
+          - `MSDP-…-windows-x64-setup.exe` — installer (desktop and Start menu shortcuts, no administrator rights). / Installateur (raccourcis bureau et menu Démarrer, sans droits administrateur).
+          - `MSDP-…-windows-x64.zip` — no installation: unzip and run `MSDP.exe`. / Sans installation : décompresser et lancer `MSDP.exe`.
+
+          The program is not signed: Windows may show "unknown publisher" → *More info* → *Run anyway*.
+          Le programme n'est pas signé : Windows peut afficher « éditeur inconnu » → *Informations complémentaires* → *Exécuter quand même*.
+
+          See the [README](https://github.com/on6dp/MSDP#readme) for what MSDP changes. / Voir le README pour ce que MSDP change.
+          NOTES
+          sed -i 's/^          //' notes.md
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "MSDP $TAG" --notes-file notes.md $PRE
+          FILES="$(ls MSDP-*-windows-x64.zip MSDP-*-windows-x64.zip.sha256 MSDP-*-windows-x64-setup.exe 2>/dev/null)"
+          gh release upload "$TAG" $FILES --clobber

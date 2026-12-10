@@ -2115,7 +2115,14 @@ void DisplayMs::SetValue(double *data_w, int smiter)
         int k = (DATA_WIDTH)-1;//1.39 rem DATA_WIDTH/2
         for (int i = 0; i < DATA_WIDTH; ++i)////1.39 rem DATA_WIDTH/2   for (int i = 0; i < DATA_WIDTH/2; i++)
         {
+#if defined MSDP_WATERFALL
+            // ON6DP: MsCore sends palette positions 0..254 (JTDX scale), -1 = no audio;
+            // kept above 0 so that the offset and contrast sliders act on the noise floor too
+            if (data_w[k] < 0.0) data_graph_all_v[0][i] = 0;
+            else data_graph_all_v[0][i] = 1+(int)(data_w[k]*(double)(rgb_c.rgb_max-1)/254.0);
+#else
             data_graph_all_v[0][i] = (int)(((data_w[k]+(double)rgb_c.rgb_max)*1.8)-30.0);// 2.6)-130); 2.0)-42);
+#endif
             //data_graph_all_v[0][i] = (int)(((data_w[k]+(double)rgb_c.rgb_max)*2.5)-120.0);
 
             if (k>0)
