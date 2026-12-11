@@ -9,7 +9,9 @@ else {
 }
 QMAKE_CXXFLAGS += -pedantic-errors
 LIBS += -lsetupapi
-CONFIG += release warn_on console exceptions_off
+# ON6DP: no "console": a Windows program, without the black console window
+CONFIG += release warn_on windows exceptions_off
+CONFIG -= console
 DESTDIR = bin
 TARGET = MSDP
 OBJECTS_DIR = build
