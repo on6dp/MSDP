@@ -1,4 +1,4 @@
-# MSDP (ON6DP) Windows x64 build: MSYS2 UCRT64, Qt 5, qmake.
+# MSDP (ON6DP) Windows x64 build: Qt 6 with MinGW 13.1.0 (the toolchain of MSHV itself), qmake.
 # Runs on demand; the zip is kept as a build artifact.
 name: windows
 
@@ -18,29 +18,32 @@ jobs:
     runs-on: windows-latest
     defaults:
       run:
-        shell: msys2 {0}
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
-      - uses: msys2/setup-msys2@v2
+      # The toolchain LZ2HV builds MSHV with: Qt 6 and its MinGW 13.1.0. The FFTW
+      # and DirectSound libraries bundled in src/ are built for exactly that
+      # compiler (libfftw3v3310_gcc1310_64bit.a, libdsound1310.a).
+      - name: Install Qt 6 and MinGW 13.1
+        uses: jurplel/install-qt-action@v4
         with:
-          msystem: UCRT64
-          update: true
-          install: >-
-            zip
-            mingw-w64-ucrt-x86_64-make
-            mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-qt5-base
-            mingw-w64-ucrt-x86_64-qt5-tools
-            mingw-w64-ucrt-x86_64-qt5-activeqt
-            mingw-w64-ucrt-x86_64-qt5-websockets
-            mingw-w64-ucrt-x86_64-qt5-translations
+          version: '6.8.3'
+          host: windows
+          target: desktop
+          arch: win64_mingw
+          modules: 'qtwebsockets qtactiveqt'
+          tools: 'tools_mingw1310'
+          cache: true
 
       - name: Configure
         run: |
-          QMAKE="$(command -v qmake-qt5 || command -v qmake)"
-          echo "qmake: $QMAKE"; "$QMAKE" -v; gcc --version | head -1
-          "$QMAKE" MSHV_WIN64.pro
+          MINGW="$(cygpath -u "$IQTA_TOOLS")/mingw1310_64/bin"
+          ls "$MINGW/g++.exe"
+          echo "$(cygpath -w "$MINGW")" >> $GITHUB_PATH
+          export PATH="$MINGW:$PATH"
+          qmake -v; g++ --version | head -1
+          qmake MSHV_WIN64.pro
 
       - name: Build
         run: |
@@ -50,21 +53,8 @@ jobs:
 
       - name: Stage
         run: |
-          ls -la bin
-          EXE="$(ls bin/*.exe | head -1)"
-          test -n "$EXE"
-          WDQ="$(command -v windeployqt-qt5 || command -v windeployqt || true)"
-          if [ -n "$WDQ" ]; then "$WDQ" --release --no-compiler-runtime --no-angle --no-opengl-sw --no-translations "$EXE" || echo "windeployqt rc=$? (continuing)"; fi
-          for pass in 1 2 3; do
-            find bin \( -name '*.exe' -o -name '*.dll' \) -print | while read -r f; do
-              ldd "$f" 2>/dev/null | awk '/\/ucrt64\/bin\//{print $3}' || true
-            done | sort -u | while read -r dll; do
-              [ -e "bin/$(basename "$dll")" ] || cp "$dll" bin/ || true
-            done
-          done
-          for dll in /ucrt64/bin/libssl-*.dll /ucrt64/bin/libcrypto-*.dll; do
-            [ -e "$dll" ] && cp "$dll" bin/
-          done
+          test -f bin/MSDP.exe
+          windeployqt --release --compiler-runtime --no-translations --no-system-d3d-compiler --no-opengl-sw bin/MSDP.exe
           ls bin
 
       - name: Package
@@ -76,7 +66,7 @@ jobs:
           cp -r bin "MSDP-$VER-windows-x64"
           cp COPYING.txt license.txt README.txt "MSDP-$VER-windows-x64/"
           cp README.md "MSDP-$VER-windows-x64/MSDP-README.md"
-          zip -qr "MSDP-$VER-windows-x64.zip" "MSDP-$VER-windows-x64"
+          7z a -tzip -bso0 "MSDP-$VER-windows-x64.zip" "MSDP-$VER-windows-x64"
           sha256sum "MSDP-$VER-windows-x64.zip" > "MSDP-$VER-windows-x64.zip.sha256"
 
       # a setup program as well (desktop and Start menu shortcuts, uninstall).
@@ -100,7 +90,6 @@ jobs:
 
       - name: Attach to release
         if: inputs.release != ''
-        shell: bash   # Git Bash has gh; the MSYS2 shell does not
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.release }}
