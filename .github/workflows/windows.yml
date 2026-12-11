@@ -22,13 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # The toolchain LZ2HV builds MSHV with: Qt 6 and its MinGW 13.1.0. The FFTW
+      # The toolchain LZ2HV builds MSHV with: Qt 6.10.1 (the OmniRig code in src/ carries moc output of that exact version) and its MinGW 13.1.0. The FFTW
       # and DirectSound libraries bundled in src/ are built for exactly that
       # compiler (libfftw3v3310_gcc1310_64bit.a, libdsound1310.a).
       - name: Install Qt 6 and MinGW 13.1
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.8.3'
+          version: '6.10.1'
           host: windows
           target: desktop
           arch: win64_mingw
