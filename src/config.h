@@ -15,6 +15,9 @@
 // ON6DP: MSDP is a modified version of MSHV and carries on its version numbers from 2.76.8
 // ON6DP: waterfall of the vertical display computed and scaled as in JTDX (see MsCore::MsdpWaterfallLine)
 #define MSDP_WATERFALL
+// ON6DP: columns of the vertical display: 3 x the 780 of MSHV, about 1.4 Hz each over 3200 Hz
+// (JTDX at 2 bins/pixel); the picture is scaled to the width of the window
+#define VD_WIDTH 2340
 
 #if defined _WIN64_
 #define _WIN32_

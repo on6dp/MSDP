@@ -11,8 +11,9 @@ Downloads: see [Releases](https://github.com/on6dp/MSDP/releases) (Windows 10/11
 - **Waterfall with the definition of JTDX** (vertical display, FT8/FT4 and the other modes that use it):
   each line is a 16384-point FFT of the most recent audio (0.73 Hz bins) under a sliding Gaussian window,
   instead of one FFT per new block of samples; the noise floor is flattened and the palette covers the
-  25 dB above it, as JTDX does at gain 0 / zero 0. The display speed, offset, contrast and palettes of
-  MSHV keep working as before.
+  25 dB above it, as JTDX does. The waterfall has 2340 columns (about 1.4 Hz each over 3200 Hz, as JTDX
+  at 2 bins per pixel) instead of 780 stretched to the window: widen the window to see them. The display
+  speed, offset, contrast and palettes of MSHV keep working as before.
 - The program is named MSDP (`MSDP.exe`); the About box credits MSHV and LZ2HV.
 - Automatic Windows build and installer (GitHub Actions).
 
@@ -33,8 +34,9 @@ Téléchargements : voir [Releases](https://github.com/on6dp/MSDP/releases) (Win
 - **Waterfall avec la définition de celui de JTDX** (affichage vertical, FT8/FT4 et les autres modes qui l'utilisent) :
   chaque ligne est une FFT de 16384 points du son le plus récent (cases de 0,73 Hz) sous une fenêtre gaussienne
   glissante, au lieu d'une FFT par nouveau bloc d'échantillons ; le plancher de bruit est aplani et la palette
-  couvre les 25 dB au-dessus, comme JTDX avec gain 0 / zéro 0. La vitesse d'affichage, le décalage, le contraste
-  et les palettes de MSHV fonctionnent comme avant.
+  couvre les 25 dB au-dessus, comme JTDX. Le waterfall a 2340 colonnes (environ 1,4 Hz chacune sur 3200 Hz,
+  comme JTDX à 2 cases par pixel) au lieu de 780 étirées à la largeur de la fenêtre : élargissez la fenêtre
+  pour les voir. La vitesse d'affichage, le décalage, le contraste et les palettes de MSHV fonctionnent comme avant.
 - Le programme s'appelle MSDP (`MSDP.exe`) ; la fenêtre « À propos » crédite MSHV et LZ2HV.
 - Compilation et installeur Windows automatiques (GitHub Actions).
 

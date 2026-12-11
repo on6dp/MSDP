@@ -148,7 +148,7 @@ private:
     //void setPeriodTime(int);
     void SetupSettings_(QString,int,int,int,int,bool);
     int s_mod_iden;
-    double y_scale[DATA_WIDTH+80];//2.70 important signal/slot problem
+    double y_scale[VD_WIDTH+80];//2.70 important signal/slot problem
     void Get_Graph(int);
     void record_app();
 

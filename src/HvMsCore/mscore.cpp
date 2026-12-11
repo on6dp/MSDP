@@ -777,7 +777,8 @@ void MsCore::setVDFftwStartStopFreq(int beg,int end)
 //    polynomial fitted to the lowest points), so weak signals stand out from an
 //    even background whatever the receiver passband;
 //  - 25 dB of that scale are spread over the whole palette, the noise floor
-//    sitting near its bottom: JTDX's gain 0 / zero 0.
+//    sitting at its dark end: JTDX's gain 0 / zero -2;
+//  - the line has VD_WIDTH columns, each the mean of the spectrum over its width.
 // The line goes out in y_scale as palette positions 0..254, or -1 with no audio.
 #define MSDP_NFFT 16384
 static void msdp_fft(double *re, double *im)
@@ -837,9 +838,9 @@ static void msdp_flatten(double *v, int npts)
 {
     const int nseg = 10;
     const int nterms = 5;
-    static double seg[DATA_WIDTH+80];
-    static double xs[DATA_WIDTH+80];
-    static double ys[DATA_WIDTH+80];
+    static double seg[VD_WIDTH+80];
+    static double xs[VD_WIDTH+80];
+    static double ys[VD_WIDTH+80];
     int nlen = npts/nseg;
     if (nlen < 5) return;
     double half = (double)npts/2.0;
@@ -906,11 +907,10 @@ static void msdp_flatten(double *v, int npts)
 void MsCore::MsdpWaterfallLine(fft_data * ptFft)
 {
     const int nf = MSDP_NFFT;
-    static double v[DATA_WIDTH+80];
-    int w = s_data_width;
-    if (w > DATA_WIDTH) w = DATA_WIDTH;
+    static double v[VD_WIDTH+80];
+    const int w = VD_WIDTH;	// columns of the vertical display
     int step = fft_size;	// new samples in this block = one line
-    if (step < 1 || w < 1) return;
+    if (step < 1) return;
 
     if (!msdp_hist)
     {
@@ -960,29 +960,41 @@ void MsCore::MsdpWaterfallLine(fft_data * ptFft)
     double df = (double)fftw_sample_rate/(double)nf;
     double fpix = (double)(s_freq_end-s_freq_beg)/(double)w;
     bool silent = true;
+    // mean of the spectrum over the column, bins cut at its edges counted for the part
+    // inside: columns that are not a whole number of bins wide stay even (no stripes)
+    double x0 = (double)s_freq_beg/df+0.5;	// bin b covers b-0.5 .. b+0.5
+    double xw = fpix/df;
     for (int k = 0; k < w; ++k)
     {
-        int b0 = (int)(((double)s_freq_beg+(double)k*fpix)/df+0.5);
-        int b1 = (int)(((double)s_freq_beg+(double)(k+1)*fpix)/df+0.5);
-        if (b0 < 0) b0 = 0;
-        if (b0 > nf/2-1) b0 = nf/2-1;
-        if (b1 <= b0) b1 = b0+1;
-        if (b1 > nf/2) b1 = nf/2;
+        double xa = x0+(double)k*xw;
+        double xb = xa+xw;
+        if (xa < 0.0) xa = 0.0;
+        if (xb > (double)(nf/2)) xb = (double)(nf/2);
         double sum = 0.0;
-        for (int b = b0; b < b1; ++b) sum += fabs(msdp_re[b])+fabs(msdp_im[b]);	// as symspec
+        double wsum = 0.0;
+        for (int b = (int)xa; b < nf/2 && (double)b < xb; ++b)
+        {
+            double lo = (double)b > xa ? (double)b : xa;
+            double hi = (double)(b+1) < xb ? (double)(b+1) : xb;
+            double wt = hi-lo;
+            if (wt <= 0.0) continue;
+            sum += wt*(fabs(msdp_re[b])+fabs(msdp_im[b]));	// as symspec
+            wsum += wt;
+        }
+        if (wsum > 0.0) sum /= wsum;
         if (sum > 0.0) silent = false;
         v[k] = 10.0*log10(sum/(double)nf+1.0e-12);
     }
     if (!silent) msdp_flatten(v, w);
 
     // DisplayMs::SetValue reads the line from its far end, as MSHV always filled it
-    int i = s_data_width-1;
-    for (int k = 0; k < s_data_width; ++k)
+    int i = w-1;
+    for (int k = 0; k < w; ++k)
     {
         double y1 = -1.0;
-        if (!silent && k < w)
+        if (!silent)
         {
-            y1 = 10.0*v[k]+40.0;	// plotter: 10*gain*y + 10*zero + 40
+            y1 = 10.0*v[k]+20.0;	// plotter: 10*gain*y + 10*zero + 40, here with zero = -2: darker noise floor
             if (y1 < 0.0) y1 = 0.0;
             if (y1 > 254.0) y1 = 254.0;
         }

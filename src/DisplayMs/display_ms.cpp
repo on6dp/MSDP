@@ -86,12 +86,12 @@ DisplayMs::DisplayMs(int dispident,bool f,QWidget * parent )
     pos_y_v1=0;
     pos_y_draw_vimgs=var_vdisp_height-1;
     f_img_v0_v1 = true;
-    img_tmp_v0 = QImage(DATA_WIDTH+100, var_vdisp_height, QImage::Format_RGB32);//1.39 rem DATA_WIDTH/2
-    img_tmp_v1 = QImage(DATA_WIDTH+100, var_vdisp_height, QImage::Format_RGB32);//1.39 rem DATA_WIDTH/2
+    img_tmp_v0 = QImage(VD_WIDTH+100, var_vdisp_height, QImage::Format_RGB32);//1.39 rem VD_WIDTH/2
+    img_tmp_v1 = QImage(VD_WIDTH+100, var_vdisp_height, QImage::Format_RGB32);//1.39 rem VD_WIDTH/2
 
     for (int j = 0; j < var_vdisp_height; j++)//y
     {
-        for (int i = 0; i < DATA_WIDTH+100; i++)//x
+        for (int i = 0; i < VD_WIDTH+100; i++)//x
         {
             img_tmp_v0.setPixel(i,j,0);//rgb 0x000000
             img_tmp_v1.setPixel(i,j,0);//rgb 0x000000
@@ -427,7 +427,7 @@ void DisplayMs::SetMode(int mode)
         lines_vd_t_count=0;    // vazno ina4e ima 1 linia pove4e 1.37
         for (int j = 0; j < DATA_HEIGHT*2; j++)
         {
-            for (int i = 0; i < DATA_WIDTH ; i++) data_graph_all_v[j][i]=0;
+            for (int i = 0; i < VD_WIDTH ; i++) data_graph_all_v[j][i]=0;
         }
         /*stop v1.49
         for (int i = 0; i < 4 ; i++)
@@ -1483,7 +1483,7 @@ void DisplayMs::setVDispFreqScale(int start,int stop)//bool <- change start stop
     int line_height_pix = 4; //4pix
     int g_width = this->width();
 
-    trans_fac = ((double)g_width/((double)DATA_WIDTH));//1.39 rem DATA_WIDTH/2
+    trans_fac = ((double)g_width/((double)VD_WIDTH));//1.39 rem VD_WIDTH/2
 
     int band = stop-start;
 
@@ -1734,7 +1734,7 @@ void DisplayMs::SetFlatDisplay_VD(bool f)
 void DisplayMs::FlatDisplay_VD(int *k_segm, int row)
 {
     int segm = 52;//15=52 26=30 30=26 39=20 52=15 78=10 156=5
-    int pts = DATA_WIDTH/segm;
+    int pts = VD_WIDTH/segm;
     int sum_a = 0;
     int c_pts = 0;
     int i_from = 0;
@@ -1743,15 +1743,15 @@ void DisplayMs::FlatDisplay_VD(int *k_segm, int row)
     if (f_adle_vd) pos_bas = 180;
     else
     {
-        for (int i = 0; i < DATA_WIDTH; ++i)// calc base level
+        for (int i = 0; i < VD_WIDTH; ++i)// calc base level
             pos_bas += data_graph_all_v[row][i];
-        pos_bas = pos_bas/DATA_WIDTH;
+        pos_bas = pos_bas/VD_WIDTH;
     }
 
 
-    double k_segm0[DATA_WIDTH+8];
+    double k_segm0[VD_WIDTH+8];
     double prev_sss = pos_bas - data_graph_all_v[row][0];
-    for (int i = 0; i < DATA_WIDTH; ++i)// DATA_WIDTH=780
+    for (int i = 0; i < VD_WIDTH; ++i)// VD_WIDTH=780
     {
         sum_a += data_graph_all_v[row][i];
         if (c_pts>=pts-1)
@@ -1762,7 +1762,7 @@ void DisplayMs::FlatDisplay_VD(int *k_segm, int row)
             double d1 = 0.0;
             for (int x = i_from; x < i_from+pts; ++x)
             {
-                //if (x<1 || x>DATA_WIDTH-2) qDebug()<<x;
+                //if (x<1 || x>VD_WIDTH-2) qDebug()<<x;
                 int test1 = data_graph_all_v[row][x];
                 int test2 = data_graph_all_v[row][x]+prev_sss;
                 double ds = 0.0;
@@ -1791,10 +1791,10 @@ void DisplayMs::FlatDisplay_VD(int *k_segm, int row)
         else
             c_pts++;
     }
-    double k_segm1[DATA_WIDTH+8];
-    prev_sss = pos_bas - data_graph_all_v[row][DATA_WIDTH-1];
-    i_from = DATA_WIDTH-1;
-    for (int i = DATA_WIDTH-1; i >= 0; --i)// DATA_WIDTH=780
+    double k_segm1[VD_WIDTH+8];
+    prev_sss = pos_bas - data_graph_all_v[row][VD_WIDTH-1];
+    i_from = VD_WIDTH-1;
+    for (int i = VD_WIDTH-1; i >= 0; --i)// VD_WIDTH=780
     {
         sum_a += data_graph_all_v[row][i];
         if (c_pts>=pts-1)
@@ -1805,7 +1805,7 @@ void DisplayMs::FlatDisplay_VD(int *k_segm, int row)
             double d1 = 0.0;
             for (int x = i_from; x >= i_from-pts+1; --x)
             {
-                //if (x<1 || x>DATA_WIDTH-2) qDebug()<<x;
+                //if (x<1 || x>VD_WIDTH-2) qDebug()<<x;
                 int test1 = data_graph_all_v[row][x];
                 int test2 = data_graph_all_v[row][x]+prev_sss;
                 double ds = 0.0;
@@ -1834,16 +1834,16 @@ void DisplayMs::FlatDisplay_VD(int *k_segm, int row)
         else
             c_pts++;
     }
-    for (int i = 0; i < DATA_WIDTH; ++i)
+    for (int i = 0; i < VD_WIDTH; ++i)
     {
         k_segm[i]=(int)((k_segm0[i]+k_segm1[i])/2.0);
         //k_segm[i]=(int)(k_segm0[i]);
         //k_segm[i]=(int)(k_segm1[i]);
     }
 
-    /*double k_segm0[DATA_WIDTH+5];
+    /*double k_segm0[VD_WIDTH+5];
     double prev_sss = pos_bas - data_graph_all_v[row][0];
-       for (int i = 0; i < DATA_WIDTH; ++i)//230 DATA_WIDTH=780
+       for (int i = 0; i < VD_WIDTH; ++i)//230 VD_WIDTH=780
        {
            sum_a += data_graph_all_v[row][i];
            if (c_pts>=pts-1)
@@ -1852,7 +1852,7 @@ void DisplayMs::FlatDisplay_VD(int *k_segm, int row)
                double incr = (sss - prev_sss)/(double)(c_pts+1);
                for (int x = i_from; x < i_from+pts; ++x)
                {
-               	//if (x<1 || x>DATA_WIDTH-2) qDebug()<<x;
+               	//if (x<1 || x>VD_WIDTH-2) qDebug()<<x;
                    int test1 = data_graph_all_v[row][x];
                    int test2 = data_graph_all_v[row][x]+prev_sss; 
                    if (test1>test2)
@@ -1869,10 +1869,10 @@ void DisplayMs::FlatDisplay_VD(int *k_segm, int row)
            else
                c_pts++; 
        } 
-       double k_segm1[DATA_WIDTH+5];
-       prev_sss = pos_bas - data_graph_all_v[row][DATA_WIDTH-1];
-       i_from = DATA_WIDTH-1;
-       for (int i = DATA_WIDTH-1; i >= 0; --i)//230 DATA_WIDTH=780
+       double k_segm1[VD_WIDTH+5];
+       prev_sss = pos_bas - data_graph_all_v[row][VD_WIDTH-1];
+       i_from = VD_WIDTH-1;
+       for (int i = VD_WIDTH-1; i >= 0; --i)//230 VD_WIDTH=780
        {
            sum_a += data_graph_all_v[row][i];
            if (c_pts>=pts-1)
@@ -1881,7 +1881,7 @@ void DisplayMs::FlatDisplay_VD(int *k_segm, int row)
                double incr = (sss - prev_sss)/(double)(c_pts+1);
                for (int x = i_from; x >= i_from-pts+1; --x)
                {
-               	//if (x<1 || x>DATA_WIDTH-2) qDebug()<<x;
+               	//if (x<1 || x>VD_WIDTH-2) qDebug()<<x;
                    int test1 = data_graph_all_v[row][x];
                    int test2 = data_graph_all_v[row][x]+prev_sss; 
                    if (test1>test2)
@@ -1898,7 +1898,7 @@ void DisplayMs::FlatDisplay_VD(int *k_segm, int row)
            else
                c_pts++; 
        }
-       for (int i = 0; i < DATA_WIDTH; ++i)
+       for (int i = 0; i < VD_WIDTH; ++i)
        {
        	k_segm[i]=(int)((k_segm0[i]+k_segm1[i])/2.0);
       	}*/
@@ -1914,9 +1914,9 @@ void DisplayMs::PaintData_VD(bool paint_all)
 
             if (f_flat_vd || f_adle_vd)//1.51
             {
-                int k_segm[DATA_WIDTH+10];//+k_segm[i]
+                int k_segm[VD_WIDTH+10];//+k_segm[i]
                 FlatDisplay_VD(k_segm,j);
-                for (int i = 0; i < DATA_WIDTH; ++i)//1.39 rem DATA_WIDTH/2
+                for (int i = 0; i < VD_WIDTH; ++i)//1.39 rem VD_WIDTH/2
                 {
                     if (f_img_v0_v1)
                     {
@@ -1936,7 +1936,7 @@ void DisplayMs::PaintData_VD(bool paint_all)
             }
             else
             {
-                for (int i = 0; i < DATA_WIDTH; ++i)//1.39 rem DATA_WIDTH/2
+                for (int i = 0; i < VD_WIDTH; ++i)//1.39 rem VD_WIDTH/2
                 {
                     if (f_img_v0_v1)
                     {
@@ -2055,9 +2055,9 @@ void DisplayMs::PaintData_VD(bool paint_all)
 
         if (f_flat_vd || f_adle_vd)//1.51
         {
-            int k_segm[DATA_WIDTH+10];//+k_segm[i]
+            int k_segm[VD_WIDTH+10];//+k_segm[i]
             FlatDisplay_VD(k_segm,0);
-            for (int i = 0; i < DATA_WIDTH; ++i)//1.39 rem DATA_WIDTH/2 DATA_WIDTH=780
+            for (int i = 0; i < VD_WIDTH; ++i)//1.39 rem VD_WIDTH/2 VD_WIDTH=780
             {
                 if (f_img_v0_v1)
                     img_tmp_v0.setPixel(i,pos_y_draw_vimgs,getColor(data_graph_all_v[0][i]+k_segm[i]).rgb());
@@ -2067,7 +2067,7 @@ void DisplayMs::PaintData_VD(bool paint_all)
         }
         else
         {
-            for (int i = 0; i < DATA_WIDTH; ++i)//1.39 rem DATA_WIDTH/2 DATA_WIDTH=780
+            for (int i = 0; i < VD_WIDTH; ++i)//1.39 rem VD_WIDTH/2 VD_WIDTH=780
             {
                 if (f_img_v0_v1)
                     img_tmp_v0.setPixel(i,pos_y_draw_vimgs,getColor(data_graph_all_v[0][i]).rgb());
@@ -2105,15 +2105,15 @@ void DisplayMs::SetValue(double *data_w, int smiter)
     {
         for (int j = var_vdisp_height-2; j >= 0; --j)
         {
-            for (int i = 0; i < DATA_WIDTH; i++)//1.39 rem DATA_WIDTH/2
+            for (int i = 0; i < VD_WIDTH; i++)//1.39 rem VD_WIDTH/2
                 data_graph_all_v[j+1][i]=data_graph_all_v[j][i];
         }
 
-        //double k_segm[DATA_WIDTH];//*k_segm[k]
+        //double k_segm[VD_WIDTH];//*k_segm[k]
         //FlatDisplay_VDd(data_w, k_segm);
 
-        int k = (DATA_WIDTH)-1;//1.39 rem DATA_WIDTH/2
-        for (int i = 0; i < DATA_WIDTH; ++i)////1.39 rem DATA_WIDTH/2   for (int i = 0; i < DATA_WIDTH/2; i++)
+        int k = (VD_WIDTH)-1;//1.39 rem VD_WIDTH/2
+        for (int i = 0; i < VD_WIDTH; ++i)////1.39 rem VD_WIDTH/2   for (int i = 0; i < VD_WIDTH/2; i++)
         {
 #if defined MSDP_WATERFALL
             // ON6DP: MsCore sends palette positions 0..254 (JTDX scale), -1 = no audio;
@@ -2787,8 +2787,10 @@ void DisplayMs::paintEvent(QPaintEvent *)
 
     if (f_disp_v_h)
     {
+        painter.setRenderHint(QPainter::SmoothPixmapTransform,true); // ON6DP: VD_WIDTH columns scaled to the window
         painter.drawImage(0,pos_y_v0+x_pos_freq_line,img_tmp_v0);
         painter.drawImage(0,pos_y_v1+x_pos_freq_line,img_tmp_v1);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform,false);
     }
     else
     {

@@ -187,7 +187,7 @@ private:
     QString freq_scale_x[MAX_LINES_SCALE_X];
     bool f_disp_v_h;
     int var_vdisp_height;
-    int data_graph_all_v[DATA_HEIGHT*2+100][DATA_WIDTH+100];//1.39 rem DATA_WIDTH/2 
+    int data_graph_all_v[DATA_HEIGHT*2+100][VD_WIDTH+100];//1.39 rem DATA_WIDTH/2 
     
     bool f_adle_vd;
     bool f_flat_vd;
