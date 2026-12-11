@@ -268,6 +268,7 @@ private:
     QPixmap temp_pal5;
     QPixmap temp_pal6;
     QPixmap temp_pal7;
+    QPixmap temp_pal9; // ON6DP: the default colour palette of MSHV, slot 1 being the JTDX one
     QPixmap temp_pal_custom;
     QColor s_custom_wave;
     QColor s_custom_pen_wave;

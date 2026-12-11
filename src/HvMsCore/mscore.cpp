@@ -941,6 +941,7 @@ void MsCore::MsdpWaterfallLine(fft_data * ptFft)
         // JTDX: Gaussian exp(-z*z) with width = half a step (0.25*nsps for a step of nsps/2);
         // centred three widths before the newest sample, to keep the delay short
         double width = 0.5*(double)step;
+        if (width < 1728.0) width = 1728.0;	// JTDX in FT8 (0.25*6912): about three symbols under the window, signals show as solid blocks
         if (width > (double)nf/6.0) width = (double)nf/6.0;
         double centre = (double)nf - 3.0*width;
         for (int i = 0; i < nf; ++i)

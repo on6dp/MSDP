@@ -157,7 +157,8 @@ DisplayMs::DisplayMs(int dispident,bool f,QWidget * parent )
     s_zap = false;
 
     temp_pal0 = QPixmap(":pic/palette_default_bw.png");
-    temp_pal1 = QPixmap(":pic/palette_default_c.png");
+    temp_pal1 = QPixmap(":pic/palette_jtdx.png"); // ON6DP: the Default palette of JTDX
+    temp_pal9 = QPixmap(":pic/palette_default_c.png");
     temp_pal2 = QPixmap(":pic/palette_1.png");
     temp_pal3 = QPixmap(":pic/palette_2.png");
     temp_pal4 = QPixmap(":pic/palette_3.png");
@@ -1170,6 +1171,11 @@ void DisplayMs::SetPalette(int color)
         s_pen_wave = QPen(QColor(255,255,255),0);// 6
         s_brush_wave = QColor(0, 65, 100, 255);
         break;
+    case 9: // ON6DP: MSHV default colour
+        SetPaletteParm(temp_pal9);
+        s_pen_wave = QPen(QColor(255,255,255),0);
+        s_brush_wave = QColor(0, 45, 122, 255);
+        break;
     case 8:
         SetPaletteParm(temp_pal_custom);
         s_pen_wave = QPen(s_custom_pen_wave,0);// custom
@@ -2119,7 +2125,7 @@ void DisplayMs::SetValue(double *data_w, int smiter)
             // ON6DP: MsCore sends palette positions 0..254 (JTDX scale), -1 = no audio;
             // kept above 0 so that the offset and contrast sliders act on the noise floor too
             if (data_w[k] < 0.0) data_graph_all_v[0][i] = 0;
-            else data_graph_all_v[0][i] = 1+(int)(data_w[k]*(double)(rgb_c.rgb_max-1)/254.0);
+            else data_graph_all_v[0][i] = 1+(int)(data_w[k]*(double)(rgb_c.rgb_max-2)/254.0); // top of the palette, short of the white of getColor
 #else
             data_graph_all_v[0][i] = (int)(((data_w[k]+(double)rgb_c.rgb_max)*1.8)-30.0);// 2.6)-130); 2.0)-42);
 #endif

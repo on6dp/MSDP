@@ -196,7 +196,7 @@ private:
     void Read_Settings(QString path);
 	void TxMessage(QString,bool);
 
-    QAction *rb_palette[9];//2.65
+    QAction *rb_palette[10];//2.65
     CustomPalW *TCustomPalW;
     bool dsty;
     QAction *ac_dark_st;

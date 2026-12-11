@@ -14,6 +14,8 @@ Downloads: see [Releases](https://github.com/on6dp/MSDP/releases) (Windows 10/11
   25 dB above it, as JTDX does. The waterfall has 2340 columns (about 1.4 Hz each over 3200 Hz, as JTDX
   at 2 bins per pixel) instead of 780 stretched to the window: widen the window to see them. The display
   speed, offset, contrast and palettes of MSHV keep working as before.
+- **JTDX colours**: the default palette is the Default palette of JTDX (blue background, yellow then red signals).
+  MSHV's own default is still in the Palette menu ("MSHV Default Color"), with all the others.
 - The program is named MSDP (`MSDP.exe`); the About box credits MSHV and LZ2HV.
 - Automatic Windows build and installer (GitHub Actions).
 
@@ -37,6 +39,8 @@ Téléchargements : voir [Releases](https://github.com/on6dp/MSDP/releases) (Win
   couvre les 25 dB au-dessus, comme JTDX. Le waterfall a 2340 colonnes (environ 1,4 Hz chacune sur 3200 Hz,
   comme JTDX à 2 cases par pixel) au lieu de 780 étirées à la largeur de la fenêtre : élargissez la fenêtre
   pour les voir. La vitesse d'affichage, le décalage, le contraste et les palettes de MSHV fonctionnent comme avant.
+- **Couleurs de JTDX** : la palette par défaut est la palette Default de JTDX (fond bleu, signaux jaunes puis rouges).
+  Celle de MSHV reste dans le menu Palette (« MSHV Default Color »), avec toutes les autres.
 - Le programme s'appelle MSDP (`MSDP.exe`) ; la fenêtre « À propos » crédite MSHV et LZ2HV.
 - Compilation et installeur Windows automatiques (GitHub Actions).
 

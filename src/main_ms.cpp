@@ -899,7 +899,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     //Palette_m->setContentsMargins(2,0,2,0);
     rb_palette[0] = new QAction(tr("Default BW"),this);
     rb_palette[0]->setCheckable(true);
-    rb_palette[1] = new QAction(tr("Default Color"),this);
+    rb_palette[1] = new QAction("JTDX",this); // ON6DP: slot 1, the default, is the JTDX palette
     rb_palette[1]->setCheckable(true);
     rb_palette[1]->setChecked(true);
     for (int i = 2; i < 8; ++i)
@@ -909,10 +909,15 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     }
     rb_palette[8] = new QAction(tr("Custom Palette"),this);
     rb_palette[8]->setCheckable(true);
+    rb_palette[9] = new QAction("MSHV "+tr("Default Color"),this); // ON6DP
+    rb_palette[9]->setCheckable(true);
 
     QActionGroup *ac_gr_pal = new QActionGroup(this);
-    for (int i = 0; i < 9; ++i) ac_gr_pal->addAction(rb_palette[i]);//2.65
-    for (int i = 0; i < 9; ++i) Palette_m->addAction(rb_palette[i]);//2.65
+    for (int i = 0; i < 10; ++i) ac_gr_pal->addAction(rb_palette[i]);//2.65
+    Palette_m->addAction(rb_palette[0]);
+    Palette_m->addAction(rb_palette[1]);
+    Palette_m->addAction(rb_palette[9]);
+    for (int i = 2; i < 9; ++i) Palette_m->addAction(rb_palette[i]);//2.65
 
     Palette_m->addSeparator();
     //QAction *a_start_pal_edit = new QAction("Custom Palette Editor",this);
@@ -929,7 +934,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     connect(ac_dark_st, SIGNAL(toggled(bool)), this, SLOT(StyleChanged(bool)));
 
     //identif_only_one = 1;
-    for (int i = 0; i < 9; ++i) connect(rb_palette[i], SIGNAL(toggled(bool)), this, SLOT(PaletteChanged(bool)));//2.65
+    for (int i = 0; i < 10; ++i) connect(rb_palette[i], SIGNAL(toggled(bool)), this, SLOT(PaletteChanged(bool)));//2.65
 
     Mode_m = new QMenu(tr("Mode"));
 
@@ -4099,7 +4104,7 @@ void Main_Ms::ModeChanged(bool fg)
 void Main_Ms::PaletteChanged(bool) //2.65
 {
     static int id0_only_one = 1;
-    for (int i = 0; i < 9; ++i)
+    for (int i = 0; i < 10; ++i)
     {
         if (rb_palette[i]->isChecked())
         {
@@ -4417,7 +4422,7 @@ void Main_Ms::Read_Settings(QString path)
     if (!st_res[7].isEmpty())
     {
         bool found_p = false; //2.65
-        for (int i = 0; i < 9; ++i)
+        for (int i = 0; i < 10; ++i)
         {
             if (st_res[7].toInt()==i)
             {
