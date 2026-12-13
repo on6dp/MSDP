@@ -1,6 +1,7 @@
 <!DOCTYPE RCC><RCC version="1.0">
                            <qresource> 
-                           <file>pic/mshv_splash.png</file>   
+                           <file>pic/mshv_splash.png</file>
+                           <file>pic/msdp_splash.png</file>   
                            <file>pic/fileopen.png</file>  
                            <file>pic/settings.png</file>   
                            <file>pic/com_p.png</file>   
