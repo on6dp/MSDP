@@ -2603,7 +2603,22 @@ void DisplayMs::mousePressEvent(QMouseEvent *event)
                 else
                     ResetVDFreqDf();
             }
-            if (event->button()== Qt::RightButton &&  posy > x_pos_freq_line)//Qt::LeftButton Qt::RightButton
+            // ON6DP: as in JTDX, the right button sets the TX frequency (the left one sets RX);
+            // MSHV's own right click (RX frequency + decode at this place) is now Ctrl + right click
+            if (event->button()== Qt::RightButton && event->modifiers()!=Qt::ControlModifier && posy > x_pos_freq_line)
+            {
+                vd_tx_freq = (double)posx*(double)(s_stop-s_start)/(double)width() + (double)s_start;
+                SetVDTxFreq();
+                if (f_lock_txrx)
+                {
+                    vd_rx_freq = vd_tx_freq;
+                    vd_rx_freq_txt = "RX: "+QString("%1").arg((int)vd_rx_freq)+" Hz";
+                    SetVDRxFreqF0F1();
+                }
+                setVDispFreqScale(s_start,s_stop);
+                SaveFT8RxTxFreq();
+            }
+            else if (event->button()== Qt::RightButton &&  posy > x_pos_freq_line)//Qt::LeftButton Qt::RightButton
             {
                 vd_rx_freq = (double)posx*(double)(s_stop-s_start)/(double)width() + (double)s_start;
                 if (f_lock_txrx)

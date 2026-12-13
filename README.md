@@ -2,7 +2,8 @@
 
 **MSDP** is ON6DP's version of [MSHV](https://github.com/LZ2HV/MSHV), the amateur radio software by Christo LZ2HV
 (MSK144, FT8, FT4, FT2, Q65, JT65, …). MSHV, its code and its copyright remain LZ2HV's; MSDP is distributed
-under the same licence, the GNU GPL v3 (see `COPYING.txt`). MSDP carries on MSHV's version numbers from 2.76.8.
+under the same licence, the GNU GPL v3 (see `COPYING.txt`). MSDP carries on MSHV's version numbers from 2.76.8;
+its number goes up with every change published.
 
 Downloads: see [Releases](https://github.com/on6dp/MSDP/releases) (Windows 10/11, 64-bit).
 
@@ -25,6 +26,8 @@ Downloads: see [Releases](https://github.com/on6dp/MSDP/releases) (Windows 10/11
   station in "TO RADIO", from QRZ.com (XML Data subscription); they go to SWISSLOG Web with the QSO.
 - **Resizable panels**: the four panels of the bottom, the two decode lists, and the lists against the bottom
   panel are separated by handles to drag; the sizes are remembered.
+- **Mouse on the waterfall as in JTDX**: left button = RX frequency, right button = TX frequency
+  (MSHV's right click, RX + decode, is Ctrl + right click). Sequence controls named as in JTDX (AutoSeq, TX 00/30, TX 15/45).
 - The program is named MSDP (`MSDP.exe`); the About box credits MSHV and LZ2HV.
 - Automatic Windows build and installer (GitHub Actions).
 
@@ -36,7 +39,8 @@ MSDP still announces itself as "MSHV" to logging programs (UDP), PSK Reporter an
 
 **MSDP** est la version d'ON6DP de [MSHV](https://github.com/LZ2HV/MSHV), le logiciel radioamateur de Christo LZ2HV
 (MSK144, FT8, FT4, FT2, Q65, JT65, …). MSHV, son code et son copyright restent ceux de LZ2HV ; MSDP est distribué
-sous la même licence, la GNU GPL v3 (voir `COPYING.txt`). MSDP poursuit la numérotation de MSHV à partir de la 2.76.8.
+sous la même licence, la GNU GPL v3 (voir `COPYING.txt`). MSDP poursuit la numérotation de MSHV à partir de la 2.76.8 ;
+son numéro augmente à chaque modification publiée.
 
 Téléchargements : voir [Releases](https://github.com/on6dp/MSDP/releases) (Windows 10/11, 64 bits).
 
@@ -59,6 +63,8 @@ Téléchargements : voir [Releases](https://github.com/on6dp/MSDP/releases) (Win
   station dans « TO RADIO », depuis QRZ.com (abonnement XML Data) ; ils partent vers SWISSLOG Web avec le QSO.
 - **Panneaux redimensionnables** : les quatre panneaux du bas, les deux listes de décodage, et les listes par rapport
   au panneau du bas sont séparés par des poignées à faire glisser ; les tailles sont mémorisées.
+- **Souris sur le waterfall comme dans JTDX** : bouton gauche = fréquence RX, bouton droit = fréquence TX
+  (le clic droit de MSHV, RX + décodage, devient Ctrl + clic droit). Commandes de séquence nommées comme dans JTDX (AutoSeq, TX 00/30, TX 15/45).
 - Le programme s'appelle MSDP (`MSDP.exe`) ; la fenêtre « À propos » crédite MSHV et LZ2HV.
 - Compilation et installeur Windows automatiques (GitHub Actions).
 
