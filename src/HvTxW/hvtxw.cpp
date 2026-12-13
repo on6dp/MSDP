@@ -813,8 +813,8 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     auto tx_period_labels = [this, lid](float p)
     {
         QString f1, f2;
-        if (p > 14.5 && p < 15.5) { f1 = "TX 00/30"; f2 = "TX 15/45"; }
-        else if (p > 29.5 && p < 30.5) { f1 = "TX 00 s"; f2 = "TX 30 s"; }
+        if (p > 14.5 && p < 15.5) { f1 = "TX (0/30)"; f2 = "TX (15/45)"; }
+        else if (p > 29.5 && p < 30.5) { f1 = "TX (0)"; f2 = "TX (30)"; }
         else if (p > 59.5 && p < 60.5)
         {
             f1 = (lid==11) ? "TX min. paire" : "TX even min.";
@@ -822,8 +822,8 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
         }
         else
         {
-            f1 = ((lid==11) ? "TX 1er (00 s)" : "TX 1st (00 s)");
-            f2 = QString((lid==11) ? "TX 2e (%1 s)" : "TX 2nd (%1 s)").arg(QString::number(p,'g',3));
+            f1 = "TX (0)";
+            f2 = QString("TX (%1)").arg(QString::number(p,'g',3));
         }
         rb_tx_fi->setText(f1);
         rb_tx_se->setText(f2);
