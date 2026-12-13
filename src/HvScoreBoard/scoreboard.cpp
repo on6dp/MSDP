@@ -115,6 +115,46 @@ static bool sb_row_less(const QString &lb, const QString &lm, const QString &rb,
     return lm < rm;
 }
 
+// The contests of the list. Those of MSHV's own contest menu are all here, with the Cabrillo
+// contest ID MSHV gives them (config_str_con.h).
+// kind Dist3000 / ArrlDigi / CqVhf: scored by the program, from the published rules:
+//  - WW Digi, FT4 DX, FT8 DX, International FT Challenge: 1 point + 1 per 3000 km between grid
+//    square centres, one multiplier per 2 character grid field on each band, once per band;
+//  - ARRL International Digital: 1 point + 1 per 500 km (rounded up), no multipliers;
+//  - CQ WW VHF: 1 point on 50 MHz, 2 on 144 MHz, 4 character grid squares on each band.
+// kind Generic: the ID is set and the values below are only a starting point, to be checked
+// against the rules of the contest (special exchanges, states, sections are not scored).
+struct sb_contest
+{
+    const char *name;
+    const char *id;
+    int kind;       // ScoreBoard::Kind
+    int points;     // Generic: points per QSO
+    int mult;       // Generic: ScoreBoard::MultType
+    bool per_band;  // Generic: multipliers count on each band
+};
+#define SB_COUNT_CONTESTS 17
+static const sb_contest sb_contests[SB_COUNT_CONTESTS] =
+    {
+        {"WW Digi DX Contest",              "WW-DIGI",           0, 1, 2, true },
+        {"FT4 DX Contest",                  "FT4-DX",            0, 1, 2, true },
+        {"FT8 DX Contest",                  "FT8-DX",            0, 1, 2, true },
+        {"FT Challenge Contest",            "FT-CHALLENGE",      0, 1, 2, true },
+        {"ARRL Inter. Digital Contest",     "ARRL-DIGI",         1, 1, 0, false},
+        {"CQ WW VHF Contest",               "CQ-VHF",            2, 1, 3, true },
+        {"FT Roundup Contest",              "FT8-RU",            3, 1, 1, false},
+        {"ARRL Field Day",                  "ARRL-FIELD-DAY",    3, 2, 0, false},
+        {"ARRL Inter. EME Contest",         "ARRL-EME",          3, 100, 1, true },
+        {"NA VHF Contest",                  "NA-VHF-CONTEST",    3, 1, 3, true },
+        {"EU VHF Contest",                  "EU-VHF-CONTEST",    3, 1, 0, false},
+        {"EU RSQ And Serial Number",        "EU-RSQ-AND-SN",     3, 1, 1, true },
+        {"Bucuresti Digital Contest",       "BUCURESTI-DIGITAL", 3, 1, 1, true },
+        {"FT4 SPRINT Fast Training",        "FT4-SPRINT",        3, 1, 0, false},
+        {"PRO DIGI Contest",                "FT4-PDC",           3, 1, 1, true },
+        {"NCCC Sprint",                     "NCCC-SPRINT",       3, 1, 3, true },
+        {"",                                "",                  3, 1, 1, true }   // other contest: all set by the user
+    };
+
 ScoreBoard::ScoreBoard(QString app_path, bool french, QWidget *parent)
         : QObject(parent)
 {
@@ -144,7 +184,16 @@ void ScoreBoard::read_settings()
     password_ = settings_->value("Password").toString();
     interval_min_ = qBound(1, settings_->value("IntervalMinutes", 2).toInt(), 30);
     contest_id_ = settings_->value("ContestId", "WW-DIGI").toString();
-    rules_ = settings_->value("Rules", (int)WWDigi).toInt();
+    preset_ = SB_COUNT_CONTESTS-1;
+    if (settings_->contains("Preset"))
+    {
+        QString pid = settings_->value("Preset").toString();
+        for (int i = 0; i < SB_COUNT_CONTESTS-1; ++i)
+        {
+            if (pid == sb_contests[i].id) preset_ = i;
+        }
+    }
+    else if (settings_->value("Rules", 0).toInt() == 0) preset_ = 0;	// rc6: 0 = WW Digi, 1 = other
     points_per_qso_ = qBound(1, settings_->value("PointsPerQSO", 1).toInt(), 100);
     mult_type_ = settings_->value("MultType", (int)Country).toInt();
     mult_per_band_ = settings_->value("MultPerBand", true).toBool();
@@ -167,7 +216,7 @@ void ScoreBoard::write_settings() const
     settings_->setValue("Password", password_);
     settings_->setValue("IntervalMinutes", interval_min_);
     settings_->setValue("ContestId", contest_id_);
-    settings_->setValue("Rules", rules_);
+    settings_->setValue("Preset", QString(sb_contests[preset_].id));
     settings_->setValue("PointsPerQSO", points_per_qso_);
     settings_->setValue("MultType", mult_type_);
     settings_->setValue("MultPerBand", mult_per_band_);
@@ -254,11 +303,23 @@ void ScoreBoard::LoggedQso(QStringList lst, QString my_call, QString my_grid)
     save_log();
     emit StatusChanged();
 }
+int ScoreBoard::kind() const
+{
+    return sb_contests[preset_].kind;
+}
+int ScoreBoard::eff_mult_type() const
+{
+    int k = kind();
+    if (k == Dist3000) return GridField;
+    if (k == ArrlDigi) return NoMult;
+    if (k == CqVhf) return Grid4;
+    return mult_type_;
+}
 QString ScoreBoard::mult_id() const
 {
-    if (rules_ == WWDigi) return "gridsquare";
-    if (mult_type_ == Country) return "country";
-    if (mult_type_ == GridField || mult_type_ == Grid4) return "gridsquare";
+    int m = eff_mult_type();
+    if (m == Country) return "country";
+    if (m == GridField || m == Grid4) return "gridsquare";
     return QString();
 }
 ScoreBoard::Result ScoreBoard::score()
@@ -272,10 +333,10 @@ ScoreBoard::Result ScoreBoard::score()
     QMap<QString, BandMode> rows;	// band|mode
     QSet<QString> worked;		// dupe keys
     QSet<QString> mults;		// multiplier keys
-    const bool wwdigi = (rules_ == WWDigi);
-    const int mult_type = wwdigi ? (int)GridField : mult_type_;
-    const bool per_band = wwdigi ? true : mult_per_band_;
-    const bool per_mode = wwdigi ? false : dupe_per_mode_;
+    const int k = kind();
+    const int mult_type = eff_mult_type();
+    const bool per_band = (k == Generic) ? mult_per_band_ : true;
+    const bool per_mode = (k == Generic) ? dupe_per_mode_ : false;
 
     for (int i = 0; i < log_.size(); ++i)
     {
@@ -283,6 +344,10 @@ ScoreBoard::Result ScoreBoard::score()
         qso.points = 0;
         qso.dupe = false;
         if (!in_period(qso.time)) continue;	// the period changed since it was logged
+
+        if (k == CqVhf && qso.band != "6M" && qso.band != "2M") continue;	// 50 and 144 MHz only
+        // ZZ00 stands for a missing grid square: one point, no multiplier
+        QString grid = qso.grid.startsWith("ZZ") ? QString() : qso.grid;
 
         QString dupe_key = qso.call+"|"+qso.band;
         if (per_mode) dupe_key += "|"+qso.mode;
@@ -294,17 +359,23 @@ ScoreBoard::Result ScoreBoard::score()
         }
         worked.insert(dupe_key);
 
-        if (wwdigi)
-        {	// one point, plus one for each 3000 km between grid square centres
-            double km = sb_grid_distance(my_grid_, qso.grid);
+        if (k == Dist3000)
+        {	// one point, plus one for each 3000 km between grid square centres (5541 km = 2 points)
+            double km = sb_grid_distance(my_grid_, grid);
             qso.points = 1 + (km > 0.0 ? (int)(km/3000.0) : 0);
         }
+        else if (k == ArrlDigi)
+        {	// one point, plus one for each 500 km, rounded up (1565 km = 1 + 4)
+            double km = sb_grid_distance(my_grid_, grid);
+            qso.points = 1 + (km > 0.0 ? (int)ceil(km/500.0) : 0);
+        }
+        else if (k == CqVhf) qso.points = (qso.band == "2M") ? 2 : 1;
         else qso.points = points_per_qso_;
 
         QString mult;
         if (mult_type == Country) mult = qso.country;
-        else if (mult_type == GridField && qso.grid.size() >= 2) mult = qso.grid.left(2);
-        else if (mult_type == Grid4 && qso.grid.size() >= 4) mult = qso.grid.left(4);
+        else if (mult_type == GridField && grid.size() >= 2) mult = grid.left(2);
+        else if (mult_type == Grid4 && grid.size() >= 4) mult = grid.left(4);
         if (mult_type == Country && mult == "Unknown") mult.clear();
         bool new_mult = false;
         if (!mult.isEmpty())
@@ -525,10 +596,16 @@ void ScoreBoard::Exec()
     // contest
     QGroupBox *contest_box = new QGroupBox("Contest");
     QComboBox *rules = new QComboBox();
-    rules->addItem(T("WW Digi (distance points, grid fields per band)",
-                     "WW Digi (points à la distance, champs de locator par bande)"), (int)WWDigi);
-    rules->addItem(T("Other contest (set the rules below)", "Autre contest (règles à définir ci-dessous)"), (int)Generic);
-    rules->setCurrentIndex(rules_ == Generic ? 1 : 0);
+    for (int i = 0; i < SB_COUNT_CONTESTS; ++i)
+    {
+        QString name = sb_contests[i].name;
+        if (i == SB_COUNT_CONTESTS-1) name = T("Other contest (set everything below)", "Autre contest (tout régler ci-dessous)");
+        else if (sb_contests[i].kind != (int)Generic) name += T("  -  scored by MSDP", "  -  calculé par MSDP");
+        else name += T("  -  check the rules below", "  -  règles à vérifier ci-dessous");
+        rules->addItem(name, i);
+    }
+    rules->setMaxVisibleItems(SB_COUNT_CONTESTS);
+    rules->setCurrentIndex(preset_);
     QLineEdit *contest_id = new QLineEdit(contest_id_);
     contest_id->setToolTip(T("Contest name as the scoreboard knows it (Cabrillo contest ID), for example WW-DIGI",
                              "Nom du contest tel que le Score Board le connaît (identifiant Cabrillo), par exemple WW-DIGI"));
@@ -559,7 +636,7 @@ void ScoreBoard::Exec()
                                           "Une station peut être contactée une fois par mode sur chaque bande (FT8 et FT4)"));
     per_mode->setChecked(dupe_per_mode_);
     QFormLayout *contest_form = new QFormLayout(contest_box);
-    contest_form->addRow(T("Rules:", "Règles :"), rules);
+    contest_form->addRow("Contest:", rules);
     contest_form->addRow(T("Contest ID:", "Identifiant du contest :"), contest_id);
     contest_form->addRow(T("Start (UTC):", "Début (UTC) :"), start);
     contest_form->addRow(T("End (UTC):", "Fin (UTC) :"), end);
@@ -569,14 +646,48 @@ void ScoreBoard::Exec()
     contest_form->addRow(per_mode);
     contest_form->addRow(new QLabel(T("Only QSOs logged between start and end are counted.",
                                       "Seuls les QSO enregistrés entre le début et la fin sont comptés.")));
-    auto rules_changed = [rules, points, mult, per_band, per_mode, contest_id](bool set_id)
+    QLabel *rules_note = new QLabel();
+    rules_note->setWordWrap(true);
+    contest_form->addRow(rules_note);
+    const bool french = s_french;
+    auto rules_changed = [rules, points, mult, per_band, per_mode, contest_id, rules_note, french](bool picked)
                          {
-                             bool generic = (rules->currentData().toInt() == (int)Generic);
+                             int i = rules->currentIndex();
+                             if (i < 0 || i >= SB_COUNT_CONTESTS) return;
+                             bool generic = (sb_contests[i].kind == (int)Generic);
                              points->setEnabled(generic);
                              mult->setEnabled(generic);
                              per_band->setEnabled(generic);
                              per_mode->setEnabled(generic);
-                             if (set_id && !generic) contest_id->setText("WW-DIGI");
+                             if (picked && i < SB_COUNT_CONTESTS-1)
+                             {	// a contest of the list: its ID, and its starting values
+                                 contest_id->setText(sb_contests[i].id);
+                                 if (generic)
+                                 {
+                                     points->setValue(sb_contests[i].points);
+                                     mult->setCurrentIndex(qMax(0, mult->findData(sb_contests[i].mult)));
+                                     per_band->setChecked(sb_contests[i].per_band);
+                                     per_mode->setChecked(false);
+                                 }
+                             }
+                             QString note;
+                             if (!generic)
+                             {
+                                 if (sb_contests[i].kind == 0) note = QString::fromUtf8(french ?
+                                     "1 point + 1 par 3000 km entre centres de carrés locator ; un multiplicateur par champ (JO) sur chaque bande." :
+                                     "1 point + 1 per 3000 km between grid square centres; one multiplier per grid field (JO) on each band.");
+                                 else if (sb_contests[i].kind == 1) note = QString::fromUtf8(french ?
+                                     "1 point + 1 par 500 km (arrondi vers le haut) ; pas de multiplicateurs." :
+                                     "1 point + 1 per 500 km (rounded up); no multipliers.");
+                                 else note = QString::fromUtf8(french ?
+                                     "1 point sur 50 MHz, 2 points sur 144 MHz ; carrés locator (JO20) sur chaque bande." :
+                                     "1 point on 50 MHz, 2 points on 144 MHz; grid squares (JO20) on each band.");
+                             }
+                             else if (i < SB_COUNT_CONTESTS-1) note = QString::fromUtf8(french ?
+                                     "Ce contest n'est pas calculé d'office : les valeurs ci-dessus sont un point de départ, à vérifier dans son règlement. Les échanges spéciaux (états, sections, numéros de série) ne sont pas comptés comme multiplicateurs." :
+                                     "This contest is not scored by itself: the values above are a starting point, to check against its rules. Special exchanges (states, sections, serial numbers) are not counted as multipliers.");
+                             rules_note->setText(note);
+                             rules_note->setVisible(!note.isEmpty());
                          };
     connect(rules, &QComboBox::activated, &dialog, [rules_changed](int) {rules_changed(true);});
     rules_changed(false);
@@ -619,7 +730,7 @@ void ScoreBoard::Exec()
                      user_ = user->text().trimmed().toUpper();
                      password_ = password->text();
                      interval_min_ = interval->value();
-                     rules_ = rules->currentData().toInt();
+                     preset_ = qBound(0, rules->currentIndex(), SB_COUNT_CONTESTS-1);
                      contest_id_ = contest_id->text().trimmed();
                      start_ = start->dateTime().toUTC();
                      end_ = end->dateTime().toUTC();

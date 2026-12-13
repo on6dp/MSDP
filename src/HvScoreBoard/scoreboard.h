@@ -37,7 +37,8 @@ public slots:
     void Exec();
 
 private:
-    enum Rules {WWDigi, Generic};
+    // how a contest is scored: built in for the first three, set by the user for Generic
+    enum Kind {Dist3000, ArrlDigi, CqVhf, Generic};
     enum MultType {NoMult, Country, GridField, Grid4};
 
     struct QSO
@@ -72,6 +73,8 @@ private:
     bool in_period(const QDateTime &utc) const;
     Result score();
     QString mult_id() const;    // scoreboard multiplier name
+    int kind() const;
+    int eff_mult_type() const;
     QString summary(const Result &) const;
     QByteArray xml(const Result &) const;
     void post(bool manual);
@@ -95,7 +98,7 @@ private:
     int interval_min_;
 
     QString contest_id_;
-    int rules_;
+    int preset_;            // index in the contest table of scoreboard.cpp
     int points_per_qso_;
     int mult_type_;
     bool mult_per_band_;
