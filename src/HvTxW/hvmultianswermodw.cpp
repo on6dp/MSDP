@@ -556,7 +556,7 @@ MultiAnswerModW::MultiAnswerModW(bool f,QWidget * parent )
 
     Cbcqtype->addItems(lst_m);
     Cbcqtype->setCurrentIndex(0);
-    QString tip1 = "CQ MDX, MSHV "+tr("recommended\nidentification for DXpeditions");
+    QString tip1 = "CQ MDX, MSDP "+tr("recommended\nidentification for DXpeditions");
     Cbcqtype->setItemData(1,tip1,Qt::ToolTipRole);
     tip1.prepend(tr("CQ Type")+":\n");
     Cbcqtype->setToolTip(tip1);
@@ -2052,12 +2052,12 @@ void MultiAnswerModW::RefreshLRestrict_pub(bool f)
         if (f_msg && !isHidden())
         {
             QMessageBox msgBox(this);
-            msgBox.setWindowTitle("MSHV");
+            msgBox.setWindowTitle("MSDP");
             msgBox.setIcon(QMessageBox::Information);
             msgBox.setText(tr("In Settings MA, TX Slots: It Is Set To ONE.\n"
                               "Please choose another dial frequency.\n"
                               "MSHV will not operate on more than one slot\n"
-                              "in the standard FT8 and FT4 HF sub-bands."));
+                              "in the standard FT8 and FT4 HF sub-bands.").replace("MSHV","MSDP"));
             msgBox.setStandardButtons(QMessageBox::Ok);
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
 			//msgBox.button(QMessageBox::Ok)->animateClick();//???
@@ -2578,7 +2578,7 @@ bool MultiAnswerModW::DialogIsCallDupeInLog(QString hisCall_inmsg)
         QString text = "<p align='center'>"+tr("QSO Before")+": "+tr("Call")+" "+hisCall_inmsg//+"<br>"
                        +" "+_s00_+"<br>"+tr("Do You Want To Continue QSO?")+"</p>";//ModeStr(s_mode),s_band
 
-        int ret = QMessageBox::warning(this,"  MSHV Log Warning  ",text,QMessageBox::Ok | QMessageBox::Cancel);
+        int ret = QMessageBox::warning(this,"  MSDP Log Warning  ",text,QMessageBox::Ok | QMessageBox::Cancel);
 
         switch (ret)
         {

@@ -1,4 +1,4 @@
-/* MSHV Main
+/* MSDP Main
  * Copyright 2015 Hrisimir Hristov, LZ2HV
  * May be used under the terms of the GNU General Public License (GPL)
  */
@@ -40,12 +40,12 @@ public:
         }
         catch (std::exception const& e)
     {
-        QMessageBox::critical(nullptr, "MSHV Fatal error", e.what ());
+        QMessageBox::critical(nullptr, "MSDP Fatal error", e.what ());
             throw;
         }
         catch (...)
     {
-        QMessageBox::critical(nullptr, "MSHV Unexpected fatal error","...");
+        QMessageBox::critical(nullptr, "MSDP Unexpected fatal error","...");
             throw;
         }
     }
@@ -88,11 +88,11 @@ int main(int argc, char ** argv)
         {
         	/*QString ttxt = "Command line error\n\nUnknown option: "+err+"\n";
         	if (!inst0.isEmpty()) ttxt.append("Correct option: --inst-name="+inst0+"\n");
-        	ttxt.append("\nValid options is:\n--inst-name=\nExample: MSHV_XXX... --inst-name=VHF");
+        	ttxt.append("\nValid options is:\n--inst-name=\nExample: MSDP_XXX... --inst-name=VHF");
             QMessageBox::critical(nullptr,(QString)APP_NAME,ttxt);*/                                 
             //if (inst0.isEmpty()) return 0;
             QMessageBox::critical(nullptr,(QString)APP_NAME,"Command line error\nUnknown option: "+err+
-                                  "\nValid options is:\n--inst-name=\nExample: MSHV_XXX... --inst-name=VHF");
+                                  "\nValid options is:\n--inst-name=\nExample: MSDP_XXX... --inst-name=VHF");
             //return 0;//-1;
         }
         /*if (fver)

@@ -8,7 +8,7 @@ HvMixerMain::HvMixerMain( QWidget * parent )
     size_h = 50;
     //setWindowFlags(Qt::FramelessWindowHint | Qt::MSWindowsFixedSizeDialogHint);
     setWindowIcon(QPixmap(":pic/ms_ico.png"));
-    setWindowTitle("MSHV Mixer");
+    setWindowTitle("MSDP Mixer");
     //setWindowIcon(QPixmap(":pic/mix_icon.png"));
     //setWindowTitle("GeoRadar HV Mixer");
     TabCards = new QTabWidget(this);
@@ -117,7 +117,7 @@ void HvMixerMain::AddTabs()
     else
     {
         this->setDisabled(true);
-        QMessageBox::critical(this, "MSHV",
+        QMessageBox::critical(this, "MSDP",
                               "No Alsa sound device detected\n"
                               "Close application and install\nsoundcard driver please.",
                               QMessageBox::Close);

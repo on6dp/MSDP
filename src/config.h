@@ -4,7 +4,7 @@
 //-------------------------Semantic Versioning 2.0.0---------------------------------------//
 #define VERSION_MAJOR 2  //version when you make incompatible API changes
 #define VERSION_MINOR 76 //version when you add functionality in a backward compatible manner
-#define VERSION_PATCH 10  //version when you make backward compatible bug fixes
+#define VERSION_PATCH 11  //version when you make backward compatible bug fixes
 //#define VERSION_REVISION 1
 //--------------------END--Semantic Versioning 2.0.0--END----------------------------------//
 
@@ -36,6 +36,7 @@
 #endif
 
 #define DATA_HEIGHT         150
+#define MSDP_VD_MAXH        800 // ON6DP: tallest waterfall (vertical display), its height is set with the mouse
 #define DATA_WIDTH          780   //1.39 max 30sHdisplays=780 1.35 15-60s=780*2
 #define FFT_CUT_LOW_FRQ     11//12 up down graphic
 #define FFT_CUT_HI_FRQ      46//

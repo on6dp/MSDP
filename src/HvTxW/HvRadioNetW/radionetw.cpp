@@ -169,7 +169,7 @@ void HvTcpClient::readTelnet()
   	//Sorry, you need to be registered (SP G1TLH to register)
   	if (itcptxt.contains("Sorry, you need to be registered",Qt::CaseInsensitive))
   	{
-  		QString s1 = " MSHV\n --- "+s_tcphost+"  -  Information: ---\n";//<div align='center'>Line 1<br>Line 2</div> <p style='text-align: center;'> <div style='margin: 5px 5px;'>
+  		QString s1 = " MSDP\n --- "+s_tcphost+"  -  Information: ---\n";//<div align='center'>Line 1<br>Line 2</div> <p style='text-align: center;'> <div style='margin: 5px 5px;'>
         s1.append(ba.data());
         s1.remove("\r");
         if (s1.endsWith('\n')) s1 = s1.mid(0,s1.size()-1);
@@ -2005,7 +2005,7 @@ void RadioAndNetW::SendOtpCheckDataGram()
             otp_pos_ch_writ = 0;
             otp_pos_ch_read = 0;
             otp_is_act_send_check = 0;
-            /*QString s = " MSHV "+tr("Unsuccessful connection to ")+LeOtpServer->text();
+            /*QString s = " MSDP "+tr("Unsuccessful connection to ")+LeOtpServer->text();
             QPoint post = w_parent->mapToGlobal(QPoint(0,0));
             post+=QPoint(w_parent->width()/2-160,(-w_parent->pos().y()+50));
             QToolTip::showText(post,s,this,rect(),8000);*/
@@ -2127,7 +2127,7 @@ void RadioAndNetW::CheckEQSLError()
     if (eqsl_once_data_err_msg && eqsl_err_flag)
     {
         eqsl_once_data_err_msg = false;
-        QString s = " MSHV "+tr("Unsuccessful upload to")+" eQSL\n"+eqsl_error_str;
+        QString s = " MSDP "+tr("Unsuccessful upload to")+" eQSL\n"+eqsl_error_str;
         QPoint post = w_parent->mapToGlobal(QPoint(0,0));
         post+=QPoint(w_parent->width()/2-160,(-w_parent->pos().y()+50));
         QToolTip::showText(post,s,this,rect(),8000);
@@ -2284,7 +2284,7 @@ void RadioAndNetW::CheckQRZLogError()
     if (qrz_once_data_err_msg && qrz_err_flag)
     {
         qrz_once_data_err_msg = false;
-        QString s = " MSHV "+tr("Unsuccessful upload to")+" QRZ Logbook\n"+qrz_error_str;
+        QString s = " MSDP "+tr("Unsuccessful upload to")+" QRZ Logbook\n"+qrz_error_str;
         QPoint post = w_parent->mapToGlobal(QPoint(0,0));
         post+=QPoint(w_parent->width()/2-160,(-w_parent->pos().y()+50));
         QToolTip::showText(post,s,this,rect(),8000);
@@ -2469,11 +2469,11 @@ void RadioAndNetW::CheckClubLogError(int b,int e)
         cl_once_data_err_msg = false;
         if (cl_err_flag)
         {
-            QString s = " MSHV "+tr("Unsuccessful upload to")+" Club Log\n"+tr("Please check your Internet connection");
+            QString s = " MSDP "+tr("Unsuccessful upload to")+" Club Log\n"+tr("Please check your Internet connection");
             if (cl_is_act_send_check == 1 || cl_is_act_send_check == 3)
             {
                 s.append(" "+tr("or stop uploading to")+" Club Log");
-                s.append("\n"+tr("Unposted QSOs are in the MSHV Log directori and the filename is")+
+                s.append("\n"+tr("Unposted QSOs are in the MSHV Log directori and the filename is").replace("MSHV","MSDP")+
                          ":\n    mshvlog_clublog_error.adi");
                 QPoint post = w_parent->mapToGlobal(QPoint(0,0));
                 post+=QPoint(w_parent->width()/2-160,(-w_parent->pos().y()+50));
@@ -2481,7 +2481,7 @@ void RadioAndNetW::CheckClubLogError(int b,int e)
             }
             if (cl_is_act_send_check == 2 || cl_is_act_send_check == 4) emit EmitUploadClubLogInfo(s.trimmed());
         }//"mshvlog.adi (242 bytes) => LZ2HV : Upload accepted and queued!"
-        else if (cl_is_act_send_check == 4) emit EmitUploadClubLogInfo("MSHV "+tr("Successful upload")+
+        else if (cl_is_act_send_check == 4) emit EmitUploadClubLogInfo("MSDP "+tr("Successful upload")+
                     "\nClub Log: "+LClubLogCall->text()+" "+tr("Upload accepted and queued!"));
     }
 }
@@ -2683,7 +2683,7 @@ void RadioAndNetW::StartStopTCPBroad(bool)
 void RadioAndNetW::networkErrorUDPBrodcast(QString const& s)
 {
     QString infoc = "Error: "+s+"\nUDP server  "+UDPServerBroad->text()+" port "+UDPPortBroad->text();
-    QMessageBox::warning(w_parent, "MSHV UDP Brodcast Error",(infoc),QMessageBox::Close);
+    QMessageBox::warning(w_parent, "MSDP UDP Brodcast Error",(infoc),QMessageBox::Close);
 }
 void RadioAndNetW::SetDefaultFreqsActType(int id)
 {
@@ -2883,7 +2883,7 @@ void RadioAndNetW::SetDefaultFreqsActType(int id)
         ft8_s = ft8_s.mid(0,ft8_s.size()-2);//remove last ", "
         tsts.append("<div>FT8: ( "+ft8_s+" )</div>");
     }
-    QMessageBox::information(this,"MSHV",tsts,QMessageBox::Close);
+    QMessageBox::information(this,"MSDP",tsts,QMessageBox::Close);
 }
 void RadioAndNetW::SetDefaultFreqsActTypeBut()
 {
@@ -2919,7 +2919,7 @@ void RadioAndNetW::SetDefaultFreqs(bool f)
     }
     if (!f)
     {
-        QMessageBox::information(this,"MSHV","<p align='center'>"+tr("Default frequencies have been changed to")+
+        QMessageBox::information(this,"MSDP","<p align='center'>"+tr("Default frequencies have been changed to")+
                                  "<strong> - Standard -</strong></p>",QMessageBox::Close);
     }
 }
@@ -3275,7 +3275,7 @@ void RadioAndNetW::AddRemoteStation(QString hisCall,QString hisLoc,int frq_offse
             msg_started_once = true;
             QString infoc = tr("PSK Reporter Problem")+"\n"+s_myCall+" "+tr("Is Not A Valid Call\nGo To Menu Options Macros And Set MY CALL")+":";
             if (s_myCall.isEmpty()) infoc = tr("PSK Reporter Problem\nMY CALL: Is Empty\nGo To Menu Options Macros And Set MY CALL")+":";
-            QMessageBox::critical(w_parent,"MSHV",(infoc),QMessageBox::Close);
+            QMessageBox::critical(w_parent,"MSDP",(infoc),QMessageBox::Close);
             msg_started_once = false;
             return;
         }
@@ -3355,7 +3355,7 @@ void RadioAndNetW::StartSpotDialod(QStringList list,int f_offset,int id)//id 0->
     {
         QString infoc = tr("DX-Spot Problem")+"\n"+list[0]+" "+tr("Is Not A Valid Call\nGo To Menu Options Macros And Set MY CALL")+":";
         if (list[0].isEmpty()) infoc = tr("DX-Spot Problem\nMY CALL: Is Empty\nGo To Menu Options Macros And Set MY CALL")+":";
-        QMessageBox::critical(w_parent, "MSHV",(infoc),QMessageBox::Close);
+        QMessageBox::critical(w_parent, "MSDP",(infoc),QMessageBox::Close);
         return;
     }
 

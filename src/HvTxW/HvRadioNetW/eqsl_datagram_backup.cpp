@@ -74,7 +74,7 @@ void RadioAndNetW::CheckEQSLError()
 	if (eqsl_once_data_err_msg && eqsl_err_flag)
 	{
 		eqsl_once_data_err_msg = false;
-        QString s = " MSHV "+tr("Unsuccessful upload to")+" eQSL\n"+eqsl_error_str;
+        QString s = " MSDP "+tr("Unsuccessful upload to")+" eQSL\n"+eqsl_error_str;
         QPoint post = w_parent->mapToGlobal(QPoint(0,0));
         post+=QPoint(w_parent->width()/2-160,(-w_parent->pos().y()+50));
         QToolTip::showText(post,s,this,rect(),8000);		

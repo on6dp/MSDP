@@ -81,7 +81,7 @@ DisplayMs::DisplayMs(int dispident,bool f,QWidget * parent )
     s_stop = 3300;//2.76.1 3000hz bw
     x_pos_freq_line = 25;//25pix
     f_disp_v_h = false;
-    var_vdisp_height = DATA_HEIGHT*2 - x_pos_freq_line;
+    var_vdisp_height = MSDP_VD_MAXH - x_pos_freq_line;
     pos_y_v0=-(var_vdisp_height);
     pos_y_v1=0;
     pos_y_draw_vimgs=var_vdisp_height-1;
@@ -426,7 +426,7 @@ void DisplayMs::SetMode(int mode)
         vd_mouse_reset0 = 10;  // vazno ina4e ima 1 linia pove4e 1.37
         vd_mouse_reset1 = 10;  // vazno ina4e ima 1 linia pove4e 1.37
         lines_vd_t_count=0;    // vazno ina4e ima 1 linia pove4e 1.37
-        for (int j = 0; j < DATA_HEIGHT*2; j++)
+        for (int j = 0; j < MSDP_VD_MAXH; j++)
         {
             for (int i = 0; i < VD_WIDTH ; i++) data_graph_all_v[j][i]=0;
         }
@@ -1710,7 +1710,8 @@ void DisplayMs::SetVDisplayHight(int i)
     {
         if (f_disp_v_h)
         {
-            setFixedHeight(DATA_HEIGHT);//150pix - 19<-control widget
+            setMinimumHeight(90); // ON6DP: free height, set with the handle under the waterfall
+            setMaximumHeight(MSDP_VD_MAXH);
             PaintData_VD(true);
         }
         else
@@ -1720,7 +1721,8 @@ void DisplayMs::SetVDisplayHight(int i)
     {
         if (f_disp_v_h)
         {
-            setFixedHeight(DATA_HEIGHT*2);//300pix - 19<-control widget
+            setMinimumHeight(90); // ON6DP
+            setMaximumHeight(MSDP_VD_MAXH);
             PaintData_VD(true);
         }
         else

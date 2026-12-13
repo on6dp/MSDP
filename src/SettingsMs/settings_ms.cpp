@@ -613,7 +613,7 @@ next_card:
     {
         //DevBoxIn->setDisabled(true); 2.65 test
         //DevBoxOut->setDisabled(true); 2.65 test
-        QMessageBox::critical(this, "MSHV",
+        QMessageBox::critical(this, "MSDP",
                               "No sound device detected\n"
                               "Close application and install\nsoundcard driver please.",
                               QMessageBox::Close);
@@ -644,7 +644,7 @@ next_card:
 
     if ( DS_OK != DirectSoundCaptureEnumerate((LPDSENUMCALLBACK)DSEnumProc_x, (VOID*)&pv) )
     {
-        QMessageBox::critical(this, "MSHV",
+        QMessageBox::critical(this, "MSDP",
                               "No DirectSoundCaptureEnumerate device detected\n"
                               "Close application and install\nsoundcard driver please.",
                               QMessageBox::Close);
@@ -661,7 +661,7 @@ next_card:
 
     if ( DS_OK != DirectSoundEnumerate((LPDSENUMCALLBACK)DSEnumProc_x, (VOID*)&pv) )
     {
-        QMessageBox::critical(this, "MSHV",
+        QMessageBox::critical(this, "MSDP",
                               "No DirectSoundEnumerate device detected\n"
                               "Close application and install\nsoundcard driver please.",
                               QMessageBox::Close);
@@ -795,7 +795,7 @@ void SettingsMs::TciDevSelectAndRestr()//tci
     if (!f_tci_restr) return;
     if (!dev.isEmpty())
     {
-        QMessageBox::critical(this, "MSHV",
+        QMessageBox::critical(this, "MSDP",
                               tr("The TCI Client and Flex Native does not support 44100 Hz Sample Rate\n"
                                  "Not possible to use modes JTMS, FSK, ISCAT and JT6M\n"
                                  "Please in Sound Settings choose other")+"\n"+dev,

@@ -224,7 +224,7 @@ TWDialog::TWDialog(QWidget *m,QWidget *n,QWidget *r,QWidget * parent)
 {
     setMinimumWidth(520);//510 480 
     //setSizePolicy(QSizePolicy::Minimum,QSizePolicy::Minimum);
-    setWindowTitle("MSHV");
+    setWindowTitle("MSDP");
     setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
     TW = new QTabWidget();
     QVBoxLayout *V_dwt = new QVBoxLayout();
@@ -1851,7 +1851,7 @@ void HvTxW::AddToLog_p(bool direct_save_to_log)//false direct save to log off;  
     if (block_call && !direct_save_to_log)
     {
         QString text = tr("Please set valid call sign");
-        QMessageBox::critical(this, "MSHV", text, QMessageBox::Ok);//le_call->SetFocus();//za da otiva fokusa na call       
+        QMessageBox::critical(this, "MSDP", text, QMessageBox::Ok);//le_call->SetFocus();//za da otiva fokusa na call       
         return;
     }
     if (le_his_call->getText().isEmpty()) return;//2.50 protection call 100% need
@@ -2289,7 +2289,7 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
                                tr("My Call")+": "+list_macros.at(0)+"\n"+
                                tr("His Call")+": "+hisCall_inmsg_for_ap+"\n"+
                                tr("so this QSO is not possible in this protocol");
-                QMessageBox::warning(this, "MSHV", text, QMessageBox::Ok);
+                QMessageBox::warning(this, "MSDP", text, QMessageBox::Ok);
                 emit EmitGBlockListExp(false);//2.15
                 return;
             }
@@ -2304,7 +2304,7 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
                                    tr("My Call")+": "+list_macros.at(0)+"\n"+
                                    tr("His Call")+": "+hisCall_inmsg_for_ap+"\n"+
                                    tr("so this QSO is not possible in this protocol");
-                    QMessageBox::warning(this, "MSHV", text, QMessageBox::Ok);
+                    QMessageBox::warning(this, "MSDP", text, QMessageBox::Ok);
                     emit EmitGBlockListExp(false);//2.15
                     return;
                 }
@@ -2375,7 +2375,7 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
                                tr("My Call")+": "+list_macros.at(0)+"\n"+
                                tr("His Call")+": "+hisCall_inmsg+"\n"+
                                tr("so this QSO is not possible in this protocol");
-                QMessageBox::warning(this, "MSHV", text, QMessageBox::Ok);
+                QMessageBox::warning(this, "MSDP", text, QMessageBox::Ok);
                 emit EmitGBlockListExp(false);//2.15
                 return;
             }
@@ -2391,7 +2391,7 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
                                    tr("My Call")+": "+list_macros.at(0)+"\n"+
                                    tr("His Call")+": "+hisCall_inmsg+"\n"+
                                    tr("so this QSO is not possible in this protocol");
-                    QMessageBox::warning(this, "MSHV", text, QMessageBox::Ok);
+                    QMessageBox::warning(this, "MSDP", text, QMessageBox::Ok);
                     emit EmitGBlockListExp(false);//2.15
                     return;
                 }
@@ -2411,7 +2411,7 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
                     setFocus(Qt::MouseFocusReason);
                     b_gen_msg->setFocus();
                     QString text = tr("You have a Call in the queue already")+"\n"+TQueuedCall->GetQueuedCallData().at(0);
-                    QMessageBox::warning(this, "MSHV", text, QMessageBox::Ok);
+                    QMessageBox::warning(this, "MSDP", text, QMessageBox::Ok);
                     emit EmitGBlockListExp(false);//2.15
                     return;//2.59 no place have Queued
                 }
@@ -2633,14 +2633,14 @@ void HvTxW::AddDb()
     if (block_call)
     {
         QString text = tr("Please set valid call sign");
-        QMessageBox::critical(this, "MSHV", text, QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", text, QMessageBox::Ok);
         //le_call->SetFocus();//za da otiva fokusa na call
         return;
     }
     if (block_loc)
     {
         QString text = tr("Please set valid locator");
-        QMessageBox::critical(this, "MSHV", text, QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", text, QMessageBox::Ok);
         //le_call->SetFocus();//za da otiva fokusa na call
         return;
     }
@@ -5041,7 +5041,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
             if (c1==c2)
             {
                 QString text = "<p align='center'>"+tr("Are you sure you want to spot your call")+" "+hisCall_spot+" ?</p>";
-                int ret = QMessageBox::warning(this, "MSHV", text, QMessageBox::Ok | QMessageBox::Cancel);
+                int ret = QMessageBox::warning(this, "MSDP", text, QMessageBox::Ok | QMessageBox::Cancel);
                 switch (ret)
                 {
                 case QMessageBox::Cancel:

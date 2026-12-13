@@ -163,7 +163,7 @@ void CpuWudget::ScanForCpus()
     QDir tempdir = QDir("/sys/devices/system/cpu/");
     if (!tempdir.exists())
     {
-        QMessageBox::warning(this, "MSHV",
+        QMessageBox::warning(this, "MSDP",
                              "No cpu info from /sys/devices/system/cpu/",
                              QMessageBox::Close);
         return;
@@ -176,7 +176,7 @@ void CpuWudget::ScanForCpus()
 
     if (Files.isEmpty())
     {
-        QMessageBox::warning(this, "MSHV",
+        QMessageBox::warning(this, "MSDP",
                              "No cpu info from /sys/devices/system/cpu/cpu??",
                              QMessageBox::Close);
         return;
@@ -210,7 +210,7 @@ void CpuWudget::ScanForCpus()
     int cpu_count = GetProc_Info_(systeminfo,ntquerysysteminformation,spi_old,spi);//2.58 GetProc_Info_();
     if (cpu_count<=0)
     {
-        QMessageBox::warning(this, "MSHV",
+        QMessageBox::warning(this, "MSDP",
                              "No cpu info from ntdll.dll",
                              QMessageBox::Close);
     }

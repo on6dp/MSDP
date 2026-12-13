@@ -865,7 +865,7 @@ void HvEditW::CorrContact()
     /*if (!THvQthLoc.isValidCallsign(le_call->getText()))
     {
         QString text = tr("Please set valid call sign");
-        QMessageBox::critical(this, "MSHV", text, QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", text, QMessageBox::Ok);
         //le_call->SetFocus();//za da otiva fokusa na call
         return;
     } 2.55 allow adding manually SWL Calls with "-" */
@@ -878,7 +878,7 @@ void HvEditW::CorrContact()
     if (dte_s->dateTime().secsTo(dte_e->dateTime())<0)
     {
         QString text = tr("The starting Date and Time have to be earlier than the End Date and Time");
-        QMessageBox::critical(this, "MSHV", text, QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", text, QMessageBox::Ok);
         //le_call->SetFocus();//za da otiva fokusa na call
         return;
     }
@@ -1783,7 +1783,7 @@ HvLogW::HvLogW(QString inst,QString app_path, bool indsty,int x,int y,QWidget *w
     Min_Menu->addMenu(Menu_m);
 
     /*DStatistic = new QDialog(this);
-    DStatistic->setWindowTitle("MSHV "+tr("Log Statistic"));// By Modes
+    DStatistic->setWindowTitle("MSDP "+tr("Log Statistic"));// By Modes
     DStatistic->setMinimumSize(150,380);
     DStatistic->setWindowFlags(DStatistic->windowFlags() & ~Qt::WindowContextHelpButtonHint);    
     TBStatistic = new  QTextBrowser();
@@ -1923,7 +1923,7 @@ void HvLogW::ViewDialogStatstic()
         return;
     //////// v1 /////////////////////////////////////////
     QDialog *DStatistic = new QDialog(this);
-    DStatistic->setWindowTitle("MSHV "+tr("Log Statistic By Modes"));// By Modes
+    DStatistic->setWindowTitle("MSDP "+tr("Log Statistic By Modes"));// By Modes
     DStatistic->setMinimumSize(150,380);
     DStatistic->setWindowFlags(DStatistic->windowFlags() & ~Qt::WindowContextHelpButtonHint);
     QTextBrowser *TBStatistic = new  QTextBrowser();
@@ -1981,7 +1981,7 @@ void HvLogW::ViewDialogStatstic()
 
     //////// v2 /////////////////////////////////////////
     QDialog *DStatistic = new QDialog(this);
-    DStatistic->setWindowTitle("MSHV "+tr("Log Statistic"));
+    DStatistic->setWindowTitle("MSDP "+tr("Log Statistic"));
     //DStatistic->setMinimumWidth(200);
     DStatistic->setMinimumSize(800,380);
     DStatistic->setWindowFlags(DStatistic->windowFlags() & ~Qt::WindowContextHelpButtonHint);
@@ -2180,7 +2180,7 @@ void HvLogW::CheckLogCount()
     if (THvLogList->model.rowCount()>MAX_LOG_COUNT)
     {
         int c_del = (THvLogList->model.rowCount() - MAX_LOG_COUNT) + 999;//2.69=999 old=499
-        QMessageBox::information(this, "MSHV",
+        QMessageBox::information(this, "MSDP",
                                  tr("The maximum number of QSOs in Log is")+": "+QString("%1").arg(MAX_LOG_COUNT)+".\n"+
                                  tr("Your Log contains")+": "+QString("%1").arg(THvLogList->model.rowCount())+" QSOs.\n"+
                                  tr("Please make backup of your Log and then delete a minimum of")+" "+QString("%1").arg(c_del)+" "+tr("of your old QSOs."),
@@ -2529,7 +2529,7 @@ void HvLogW::AddExtrnalAdif()
     THvLogList->scrollToBottom();
     l_qsos_in_log->setText(QString("%1").arg(THvLogList->model.rowCount()));
 
-    QMessageBox::information(this, "MSHV", tr("Added")+" "+QString("%1").arg(added_qso)+" "+tr("QSOs from ADIF to Log.")+"\n"+
+    QMessageBox::information(this, "MSDP", tr("Added")+" "+QString("%1").arg(added_qso)+" "+tr("QSOs from ADIF to Log.")+"\n"+
                              tr("Non-supported modes of QSOs")+" "+QString("%1").arg(err_mod_qso), QMessageBox::Ok);
     //qDebug()<<"All Lines Count="<<allc<<"Exported QSOs="<<THvLogList->model.rowCount()<<"Error no supported modes="<<ccc<<"Eror is: "<<err;
 
@@ -2843,12 +2843,12 @@ void HvLogW::EditQso()
     if (THvLogList->model.rowCount() < 1) return;
     if (THvLogList->selectionModel()->selection().empty())
     {
-        QMessageBox::critical(this, "MSHV", tr("Please select QSO."), QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", tr("Please select QSO."), QMessageBox::Ok);
         return;
     }
     if (THvLogList->selectionModel()->selectedRows(0).size()>1)
     {
-        QMessageBox::critical(this, "MSHV", tr("Please select only one QSO to edit."), QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", tr("Please select only one QSO to edit."), QMessageBox::Ok);
         return;
     }
 
@@ -2938,7 +2938,7 @@ void HvLogW::DeleteSelected()
         }
 
         QMessageBox msgBox(this);
-        msgBox.setWindowTitle("MSHV");
+        msgBox.setWindowTitle("MSDP");
         msgBox.setIcon(QMessageBox::Warning);
         msgBox.setText(str_n);
         //Do you want to add the following entry in the log?\n
@@ -3837,10 +3837,10 @@ void HvLogW::CreateNBLog(bool f)
 
     THvProgrD->close();
 
-    tstr = nqsos+" "+tr("QSOs Have Been Successfully Saved In MSHV Log Format.")+"\n";
-    if (f) tstr = nqsos+" "+tr("QSOs Have Been Successfully Saved In MSHV Log Format  And A New Log Has Been Created.")+"\n";
+    tstr = nqsos+" "+tr("QSOs Have Been Successfully Saved In MSHV Log Format.").replace("MSHV","MSDP")+"\n";
+    if (f) tstr = nqsos+" "+tr("QSOs Have Been Successfully Saved In MSHV Log Format  And A New Log Has Been Created.").replace("MSHV","MSDP")+"\n";
 
-    QMessageBox::information(this, "MSHV", tstr+tr("Full Path And File Name is")+":\n"+str, QMessageBox::Ok);
+    QMessageBox::information(this, "MSDP", tstr+tr("Full Path And File Name is")+":\n"+str, QMessageBox::Ok);
 }
 //QTime ppp;
 void HvLogW::SaveEDI(QString path,bool fappend)
@@ -4000,7 +4000,7 @@ void HvLogW::ExportSelToAdif()
 {
     if (THvLogList->selectionModel()->selection().empty())
     {
-        QMessageBox::critical(this, "MSHV", tr("Please select QSO."), QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", tr("Please select QSO."), QMessageBox::Ok);
         return;
     }
     //all_exp=0 sel_exp=1  save_all_for_ext_log_prog=2 append_all_for_ext_log_prog=3
@@ -4010,7 +4010,7 @@ void HvLogW::ExportAllToAdif()
 {
     if (THvLogList->model.rowCount()<1)
     {
-        QMessageBox::critical(this, "MSHV", tr("No QSO In List."), QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", tr("No QSO In List."), QMessageBox::Ok);
         return;
     }
     //all_exp=0 sel_exp=1  save_all_for_ext_log_prog=2 append_all_for_ext_log_prog=3
@@ -4179,7 +4179,7 @@ void HvLogW::ExportToAdif(QString ident,int f_sel_or_all,bool pbarr)
 
     //all_exp=0 sel_exp=1  save_all_for_ext_log_prog=2 append_all_for_ext_log_prog=3
     if (f_sel_or_all==0 || f_sel_or_all==1)
-        QMessageBox::information(this, "MSHV", tr("Successfully Exported")+" "+QString("%1").arg(exp_qso)+" "+tr("QSOs In ADIF Format.")+"\n"+
+        QMessageBox::information(this, "MSDP", tr("Successfully Exported")+" "+QString("%1").arg(exp_qso)+" "+tr("QSOs In ADIF Format.")+"\n"+
                                  tr("Full Path And File Name is")+":\n"+file_Path_Name, QMessageBox::Ok);
 }
 static int upld_qso_ = 0;
@@ -4190,7 +4190,7 @@ void HvLogW::SetUploadClubLogInfo(QString s)
     {
         THvProgrD->close();
         QMessageBox msgBox(this);
-        msgBox.setWindowTitle("MSHV");
+        msgBox.setWindowTitle("MSDP");
         msgBox.setIcon(QMessageBox::Information);
         msgBox.setText(s);
         msgBox.setStandardButtons(QMessageBox::Ok);
@@ -4210,7 +4210,7 @@ void HvLogW::UploadSelToClubLog()
     QList<int> rows;
     if (THvLogList->selectionModel()->selection().empty())
     {
-        QMessageBox::critical(this, "MSHV", tr("Please select QSO."), QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", tr("Please select QSO."), QMessageBox::Ok);
         return;
     }
     QModelIndexList lst = THvLogList->selectionModel()->selectedRows(0);
@@ -4360,14 +4360,14 @@ void HvLogW::OkCabr()
 {
     if (pos_cont[cb_cabrillo_cont->currentIndex()]<1)
     {
-        QMessageBox::critical(this, "MSHV", tr("Please select Contest Name."), QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", tr("Please select Contest Name."), QMessageBox::Ok);
         return;
     }
     int id_cont = pos_cont[cb_cabrillo_cont->currentIndex()];//0=my old 1=na vhf 2=eu vhf 3=arrl fd 4=arrl rtty roundup
     if (exp_dte_start->dateTime().secsTo(exp_dte_end->dateTime())<0)//<=0
     {
         QString text = tr("The starting Date and Time have to be earlier than the End Date and Time");
-        QMessageBox::critical(this, "MSHV", text, QMessageBox::Ok);
+        QMessageBox::critical(this, "MSDP", text, QMessageBox::Ok);
         return;
     }
 #if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
@@ -4402,7 +4402,7 @@ void HvLogW::OkCabr()
     {
         QString sdt = "From: "+exp_dte_start->dateTime().toString("yyyyMMdd hh:mm");
         QString edt = " - To: "+exp_dte_end->dateTime().toString("yyyyMMdd hh:mm");
-        QMessageBox::critical(this, "MSHV", tr("No QSOs In Log For")+" "+s_cont_name[id_cont]+"\n"
+        QMessageBox::critical(this, "MSDP", tr("No QSOs In Log For")+" "+s_cont_name[id_cont]+"\n"
                               +sdt+edt+" .", QMessageBox::Ok);
         return;
     }
@@ -4799,6 +4799,6 @@ void HvLogW::ExportToCabr()
     file.close();
     THvProgrD->close();
 
-    QMessageBox::information(this, "MSHV", tr("Successfully Exported")+" "+QString("%1").arg(j)+" "+tr("QSOs In Cabrillo Format.")+"\n"+
+    QMessageBox::information(this, "MSDP", tr("Successfully Exported")+" "+QString("%1").arg(j)+" "+tr("QSOs In Cabrillo Format.")+"\n"+
                              tr("Full Path And File Name is")+":\n"+file_Path_Name, QMessageBox::Ok);
 }

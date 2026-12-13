@@ -174,7 +174,7 @@ FlexPanel::FlexPanel(bool dark, QWidget *parent)
     cb_localmute->setToolTip(tr("Mutes the speaker in the radio's front panel.\n"
                                 "M series only - other models have no front speaker.\n"
                                 "Line-out and headphones are left alone, and the\n"
-                                "DAX audio MSHV decodes is unaffected."));
+                                "DAX audio MSHV decodes is unaffected.").replace("MSHV","MSDP"));
     A->addWidget(cb_localmute);
     l_model = new QLabel();
     l_model->setAlignment(Qt::AlignLeft);
@@ -589,7 +589,7 @@ void FlexPanel::Refresh()
         cb_localmute->setToolTip(has_spkr
                                  ? tr("Mutes the speaker in the radio's front panel.\n"
                                       "Line-out and headphones are left alone, and the\n"
-                                      "DAX audio MSHV decodes is unaffected.")
+                                      "DAX audio MSHV decodes is unaffected.").replace("MSHV","MSDP")
                                  : QString("%1 ").arg(model) + tr("has no front panel speaker.\n"
                                       "This control is for M series radios."));
     }

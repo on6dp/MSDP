@@ -437,7 +437,7 @@ void MsCore::open_alsa_capture()
     //qDebug()<<"format================="<<format<<SND_PCM_FORMAT_UNKNOWN;
     if (format == SND_PCM_FORMAT_UNKNOWN)
     {
-        strncpy (rad_sound_state.err_msg, "MSHV does not support your format.", SC_SIZE_L);
+        strncpy (rad_sound_state.err_msg, "MSDP does not support your format.", SC_SIZE_L);
         goto errend;
     }
     //sample_rate = 44100;// rad_sound_state.sample_rate;

@@ -7,7 +7,7 @@
 #if defined _SHKY_H_ 
 static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
 	/////  EN  ////////////
-    {{{"Ctrl+H","MSHV Help"},{"Ctrl+K","Keyboard Shortcuts"},{"Ctrl+O","File Open"},{"Alt+F4","Exit"},
+    {{{"Ctrl+H","MSDP Help"},{"Ctrl+K","Keyboard Shortcuts"},{"Ctrl+O","File Open"},{"Alt+F4","Exit"},
     {"Ctrl+S","Sound Settings"},{"Ctrl+I","Interface Control"},{"Ctrl+M","Macros"},
     {"Ctrl+P","Play Control"},{"Ctrl+R","Record Control"},{"Ctrl+L","View Log"},
     {"Alt+L","Add Qso To Log"},{"Alt+M","Start Monitor"},{"Alt+S","Stop Monitor"},{"F1 to F7","Tx1 to Tx7"},
@@ -28,7 +28,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Band Up"},
     {"Ctrl+ -","Band Down"}},//34, 35      
     /////  BG  ////////////
-    {{"Ctrl+H","MSHV Помощ"},{"Ctrl+K","Комбинации от клавиши"},{"Ctrl+O","Отваряне на файл"},{"Alt+F4","Изход"},
+    {{"Ctrl+H","MSDP Помощ"},{"Ctrl+K","Комбинации от клавиши"},{"Ctrl+O","Отваряне на файл"},{"Alt+F4","Изход"},
     {"Ctrl+S","Настройки на звука"},{"Ctrl+I","Интерфейс контрол"},{"Ctrl+M","Макроси"},
     {"Ctrl+P","Устройства за възпроизвеждане"},{"Ctrl+R","Устройства за запис"},{"Ctrl+L","Покажи Лога"},
     {"Alt+L","Добавяне на QSO в Лога"},{"Alt+M","Старт Монитор"},{"Alt+S","Стоп Монитор"},{"F1 до F7","Tx1 до Tx7"},
@@ -49,9 +49,9 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Диапазон нагоре"},
     {"Ctrl+ -","Диапазон надолу"}},//34, 35            
     /////   RU   ////////////  
-    {{"Ctrl+H","Помощь MSHV"},{"Ctrl+K","Горячие клавиши"},{"Ctrl+O","Открыть Файл WAW"},{"Alt+F4","Выход"},
+    {{"Ctrl+H","Помощь MSDP"},{"Ctrl+K","Горячие клавиши"},{"Ctrl+O","Открыть Файл WAW"},{"Alt+F4","Выход"},
     {"Ctrl+S","Настройка звука"},{"Ctrl+I","Интерфейс управления"},{"Ctrl+M","Макросы"},
-    {"Ctrl+P","Воспроизводящее устройство"},{"Ctrl+R","Записывающее устройство"},{"Ctrl+L","Открыть Log MSHV"},
+    {"Ctrl+P","Воспроизводящее устройство"},{"Ctrl+R","Записывающее устройство"},{"Ctrl+L","Открыть Log MSDP"},
     {"Alt+L","Записать Qso в Log"},{"Alt+M","Старт Monitor"},{"Alt+S","Стоп Monitor"},{"F1 to F7","Tx1 to Tx7"},
     {"Esc","TX Stop"},{"Ctrl+A","Переключить Auto On/Off"},{"Ctrl+G","Создать сообщение"},
     {"Ctrl+1","Сохранить дисплей 1 в файл *.WAV"},{"Ctrl+2","Сохранить дисплей 2 в файл *.WAV"},
@@ -70,7 +70,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Диапазон в верх"},
     {"Ctrl+ -","Диапазон в низ"}},//34, 35     
 	/////   ZH   ////////////  
-    {{"Ctrl+H","帮助 MSHV"},{"Ctrl+K","键盘快捷方式"},{"Ctrl+O","文件打开"},{"Alt+F4","退出"},
+    {{"Ctrl+H","帮助 MSDP"},{"Ctrl+K","键盘快捷方式"},{"Ctrl+O","文件打开"},{"Alt+F4","退出"},
     {"Ctrl+S","声音设置"},{"Ctrl+I","接口控制"},{"Ctrl+M","自定义文字"},
     {"Ctrl+P","播放控制"},{"Ctrl+R","录音控制"},{"Ctrl+L","查看日志"},
     {"Alt+L","添加QSO到日志"},{"Alt+M","启动监听"},{"Alt+S","停止监听"},{"F1 to F7","Tx1 to Tx7"},
@@ -91,7 +91,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","波段 向上"},
     {"Ctrl+ -","波段 向下"}},//34, 35          
     /////   ZHHK   ////////////  
-    {{"Ctrl+H","説明 MSHV"},{"Ctrl+K","鍵盤快捷方式"},{"Ctrl+O","文件打開"},{"Alt+F4","退出"},
+    {{"Ctrl+H","説明 MSDP"},{"Ctrl+K","鍵盤快捷方式"},{"Ctrl+O","文件打開"},{"Alt+F4","退出"},
     {"Ctrl+S","聲音設置"},{"Ctrl+I","介面控制"},{"Ctrl+M","自定義文字"},
     {"Ctrl+P","播放控制"},{"Ctrl+R","錄音控制"},{"Ctrl+L","查看日誌"},
     {"Alt+L","添加到日志"},{"Alt+M","啟動監聽"},{"Alt+S","停止監聽"},{"F1 to F7","Tx1 to Tx7"},
@@ -112,7 +112,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","波段 向上"},
     {"Ctrl+ -","波段 向下"}},    	
     /////   ESES   ////////////  ok	
-    {{"Ctrl+H","Ayuda MSHV"},{"Ctrl+K","Atajos de Teclado"},{"Ctrl+O","Abrir Fichero"},{"Alt+F4","Salir"},
+    {{"Ctrl+H","Ayuda MSDP"},{"Ctrl+K","Atajos de Teclado"},{"Ctrl+O","Abrir Fichero"},{"Alt+F4","Salir"},
     {"Ctrl+S","Ajustes de Sonido"},{"Ctrl+I","Control de Interface"},{"Ctrl+M","Macros"},
     {"Ctrl+P","Control de Repreducción"},{"Ctrl+R","Control de Grabación"},{"Ctrl+L","Ver Log"},
     {"Alt+L","Añadir QSO al Log"},{"Alt+M","Iniciar Monitor"},{"Alt+S","Parar Monitor"},{"F1 a F7","Tx1 a Tx7"},
@@ -133,7 +133,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Subir Banda"},
     {"Ctrl+ -","Bajar Banda"}},//34, 35	    
     /////   CAES   ////////////  ok	
-    {{"Ctrl+H","Ajuda MSHV"},{"Ctrl+K","Dreceres de Teclat"},{"Ctrl+O","Obrir Fitxer"},{"Alt+F4","Sortir"},
+    {{"Ctrl+H","Ajuda MSDP"},{"Ctrl+K","Dreceres de Teclat"},{"Ctrl+O","Obrir Fitxer"},{"Alt+F4","Sortir"},
     {"Ctrl+S","Configuració de So"},{"Ctrl+I","Control d'Interface"},{"Ctrl+M","Macros"},
     {"Ctrl+P","Control de Reproducció"},{"Ctrl+R","Control de Gravació"},{"Ctrl+L","Veure Log"},
     {"Alt+L","Afegir QSO al Log"},{"Alt+M","Iniciar Monitor"},{"Alt+S","Parar Monitor"},{"F1 a F7","Tx1 a Tx7"},
@@ -154,7 +154,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Pujar Banda"},
     {"Ctrl+ -","Baixar Banda"}},    
     /////   PTPT   ////////////  ok	    	
-	/*{{"Ctrl+H","Ajuda MSHV"},{"Ctrl+K","Teclas de Atalho"},{"Ctrl+O","Abrir Ficheiro"},{"Alt+F4","Sair"},
+	/*{{"Ctrl+H","Ajuda MSDP"},{"Ctrl+K","Teclas de Atalho"},{"Ctrl+O","Abrir Ficheiro"},{"Alt+F4","Sair"},
     {"Ctrl+S","Configurações de Áudio"},{"Ctrl+I","Controlo da Interface"},{"Ctrl+M","Macros"},
     {"Ctrl+P","Saída de Áudio"},{"Ctrl+R","Entrada de Áudio"},{"Ctrl+L","Ver Log"},
     {"Alt+L","Adicionar QSO ao Log"},{"Alt+M","Iniciar Monitor"},{"Alt+S","Parar Monitor"},{"F1 a F7","Tx1 a Tx7"},
@@ -174,7 +174,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+T","Exibir/Ocultar: Painel TX"},
     {"Ctrl+ =","Subir na Banda"},
     {"Ctrl+ -","Descer na Banda"}},2026-03-06*/
-    {{"Ctrl+H","Ajuda MSHV"},{"Ctrl+K","Teclas de atalho"},{"Ctrl+O","Abrir ficheiro"},{"Alt+F4","Sair"},
+    {{"Ctrl+H","Ajuda MSDP"},{"Ctrl+K","Teclas de atalho"},{"Ctrl+O","Abrir ficheiro"},{"Alt+F4","Sair"},
     {"Ctrl+S","Definições de áudio"},{"Ctrl+I","Configuração da Interface"},{"Ctrl+M","Macros"},
     {"Ctrl+P","Saída de áudio"},{"Ctrl+R","Entrada de áudio"},{"Ctrl+L","Consultar Log"},
     {"Alt+L","Adicionar QSO ao Log"},{"Alt+M","Iniciar monitor"},{"Alt+S","Parar monitor"},{"F1 a F7","Tx1 a Tx7"},
@@ -195,7 +195,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Subir banda"},
     {"Ctrl+ -","Descer banda"}},    	    		 	
     /////   RORO   ////////////  ok	
-	{{"Ctrl+H","MSHV Ajutor"},{"Ctrl+K","Keyboard Shortcuts"},{"Ctrl+O","DEschide fisierul"},{"Alt+F4","Iesire"},
+	{{"Ctrl+H","MSDP Ajutor"},{"Ctrl+K","Keyboard Shortcuts"},{"Ctrl+O","DEschide fisierul"},{"Alt+F4","Iesire"},
 	{"Ctrl+S","Setare sunet"},{"Ctrl+I","Control Interfata"},{"Ctrl+M","Mesaje"},
     {"Ctrl+P","Control iesire audio"},{"Ctrl+R","Control intrare audio"},{"Ctrl+L","Vezi Log"},
     {"Alt+L","Adauga QSO la Log"},{"Alt+M","Start Monitor"},{"Alt+S","Stop Monitor"},{"F1 to F7","Tx1 to Tx7"},
@@ -216,7 +216,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Banda Up"},
     {"Ctrl+ -","Banda Down"}},    	
     /////   DADK   ////////////  ok
-	{{"Ctrl+H","MSHV Hjælp"},{"Ctrl+K","Tastetur Genveje"},{"Ctrl+O","Fil Åben"},{"Alt+F4","Exit"},
+	{{"Ctrl+H","MSDP Hjælp"},{"Ctrl+K","Tastetur Genveje"},{"Ctrl+O","Fil Åben"},{"Alt+F4","Exit"},
 	{"Ctrl+S","Lyd Indstillinger"},{"Ctrl+I","Interface kontrol"},{"Ctrl+M","Macros"},
     {"Ctrl+P","Afspille Kontrol"},{"Ctrl+R","Optage Kontrol"},{"Ctrl+L","Se Log"},
     {"Alt+L","Send Qso Til Log"},{"Alt+M","Start Monitor"},{"Alt+S","Stop Monitor"},{"F1 to F7","Tx1 to Tx7"},
@@ -237,7 +237,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Bånd Up"},
     {"Ctrl+ -","Bånd Down"}},
 	/////  PLPL  //////////// ok
-    {{"Ctrl+H","Pomoc MSHV"},{"Ctrl+K","Klawisze Skrótów"},{"Ctrl+O","Otwórz Plik"},{"Alt+F4","Wyjście"},
+    {{"Ctrl+H","Pomoc MSDP"},{"Ctrl+K","Klawisze Skrótów"},{"Ctrl+O","Otwórz Plik"},{"Alt+F4","Wyjście"},
     {"Ctrl+S","Ustawienie Dźwięku"},{"Ctrl+I","Ustawienie interfejsu"},{"Ctrl+M","Makra"},
     {"Ctrl+P","Ustawienie odtwarzania"},{"Ctrl+R","Ustawienie nagrywania"},{"Ctrl+L","Pokaż Dziennik"},
     {"Alt+L","Dodaj QSO do Dziennika"},{"Alt+M","Start Monitor"},{"Alt+S","Stop Monitor"},{"F1 to F7",	"Tx1 to Tx7"},
@@ -279,7 +279,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Bande supérieure"},
     {"Ctrl+ -","Bande inférieure"}},
     /////   PTBR   ////////////  		
-	{{"Ctrl+H","Ajuda do MSHV"},{"Ctrl+K","Teclas de Atalho"},{"Ctrl+O","Abrir Arquivo"},{"Alt+F4","Sair"},
+	{{"Ctrl+H","Ajuda do MSDP"},{"Ctrl+K","Teclas de Atalho"},{"Ctrl+O","Abrir Arquivo"},{"Alt+F4","Sair"},
     {"Ctrl+S","Configurações de Áudio"},{"Ctrl+I","Controle da Interface"},{"Ctrl+M","Macros"},
     {"Ctrl+P","Saída de Áudio"},{"Ctrl+R","Entrada de Áudio"},{"Ctrl+L","Visualizar Log"},
     {"Alt+L","Adicionar QSO ao Log"},{"Alt+M","Iniciar Monitor"},{"Alt+S","Parar Monitor"},{"F1 a F7","Tx1 a Tx7"},
@@ -300,7 +300,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Subir na faixa"},
     {"Ctrl+ -","Descer na faixa"}},
 	/////   NBNO   ////////////
-	{{"Ctrl+H","MSHV Hjelp"},{"Ctrl+K","Tastatursnarveier"},{"Ctrl+O","Åpne fil"},{"Alt+F4","Avslutt"},
+	{{"Ctrl+H","MSDP Hjelp"},{"Ctrl+K","Tastatursnarveier"},{"Ctrl+O","Åpne fil"},{"Alt+F4","Avslutt"},
     {"Ctrl+S","Lydinnstillinger"},{"Ctrl+I","Grensesnittkontroll"},{"Ctrl+M","Makroer"},
     {"Ctrl+P","Avspillings Kontroll"},{"Ctrl+R","Opptaks Kontroll"},{"Ctrl+L","Se Logg"},
     {"Alt+L","Legg til Qso til logg"},{"Alt+M","Start Monitor"},{"Alt+S","Stop Monitor"},{"F1 to F7","Tx1 to Tx7"},
@@ -321,7 +321,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Bånd Opp"},
     {"Ctrl+ -","Bånd Ned"}},
 	/////  ITIT  ////////////
-    {{"Ctrl+H","MSHV Help"},{"Ctrl+K","Tasti Rapidi"},{"Ctrl+O","File Apri"},{"Alt+F4","Esci"},
+    {{"Ctrl+H","MSDP Help"},{"Ctrl+K","Tasti Rapidi"},{"Ctrl+O","File Apri"},{"Alt+F4","Esci"},
     {"Ctrl+S","Impostazioni Audio"},{"Ctrl+I","Controllo Interfacccia"},{"Ctrl+M","Macro"},
     {"Ctrl+P","Play Controllo"},{"Ctrl+R","Record Controllo"},{"Ctrl+L","Vedi Log"},
     {"Alt+L","Aggiungi Qso Al Log"},{"Alt+M","Start Monitor"},{"Alt+S","Stop Monitor"},{"F1 to F7","Tx1 to Tx7"},
@@ -342,7 +342,7 @@ static const QByteArray ShKey[COUNT_LANGS][COUNT_SK][2]=
     {"Ctrl+ =","Banda Su"},
     {"Ctrl+ -","Banda Giù"}},
 	/////  CSCZ  ////////////
-    {{"Ctrl+H","MSHV Nápověda"},{"Ctrl+K","Klávesové zkratky"},{"Ctrl+O","Otevření souboru"},{"Alt+F4","Konec"},
+    {{"Ctrl+H","MSDP Nápověda"},{"Ctrl+K","Klávesové zkratky"},{"Ctrl+O","Otevření souboru"},{"Alt+F4","Konec"},
     {"Ctrl+S","Nastavení zvuku"},{"Ctrl+I","Nastavení intreface"},{"Ctrl+M","Makra"},
     {"Ctrl+P","Nastavení přehrávání"},{"Ctrl+R","nastavení nahrávání"},{"Ctrl+L","Zobraz LOG"},
     {"Alt+L","Přidat QSO do LOGu"},{"Alt+M","Start Monitor"},{"Alt+S","Stop Monitor"},{"F1 to F7","Tx1 do Tx7"},

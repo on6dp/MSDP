@@ -351,7 +351,7 @@ void HvMakros::CheckAllowedModesActivity()//2.51
 {
     if (s_mode==0 && (id_boption>3 && id_boption<13))
     {
-        QMessageBox::warning(w_parent, "MSHV",
+        QMessageBox::warning(w_parent, "MSDP",
                              (tr("Activity Type will be changed to Standard\n"
                                  "If you are in mode MSK144 the allowed Activity Types are only:")+"\n"
                               "Standard, NA VHF Contest, EU VHF Contest, CQ WW VHF Contest"),
@@ -360,7 +360,7 @@ void HvMakros::CheckAllowedModesActivity()//2.51
     }
     /*if (allq65 && id_boption>1)
     {
-    	QMessageBox::warning(this, "MSHV",
+    	QMessageBox::warning(this, "MSDP",
                        (tr("Activity Type will be changed to Standard\n"
     				 "If you are in mode Q65 the allowed Activity Types is only:\n"
     				 "Standard")),

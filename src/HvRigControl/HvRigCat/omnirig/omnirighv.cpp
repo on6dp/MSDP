@@ -46,7 +46,7 @@ bool OmniRigHV::InitOmniRigHV()
     if (TOmniRig->isNull())
     {
         emit EmitOmniRigActive(false,"");
-        QMessageBox::critical(this, "MSHV Fatal error","Failed to start OmniRig COM Server");
+        QMessageBox::critical(this, "MSDP Fatal error","Failed to start OmniRig COM Server");
         return false;
     }
 
@@ -56,14 +56,14 @@ bool OmniRigHV::InitOmniRigHV()
     if (TRigX->isNull())
     {
         emit EmitOmniRigActive(false,"");
-        QMessageBox::critical(this, "MSHV Fatal error","Failed to Create RigX");
+        QMessageBox::critical(this, "MSDP Fatal error","Failed to Create RigX");
         return false;
     }
     TPortBits = TRigX->PortBits();//TPortBits = new OmniRig::PortBits(TRigX->PortBits());
     if (TPortBits->isNull())
     {
         emit EmitOmniRigActive(false,"");
-        QMessageBox::critical(this, "MSHV Fatal error","Failed to Create PortBits");
+        QMessageBox::critical(this, "MSDP Fatal error","Failed to Create PortBits");
         return false;
     }
 #else //qt6  
@@ -72,14 +72,14 @@ bool OmniRigHV::InitOmniRigHV()
     if (TRigX->isNull())
     {
         emit EmitOmniRigActive(false,"");
-        QMessageBox::critical(this, "MSHV Fatal error","Failed to Create RigX");
+        QMessageBox::critical(this, "MSDP Fatal error","Failed to Create RigX");
         return false;
     }
     TPortBits = new OmniRig::PortBits(TRigX->PortBits());
     if (TPortBits->isNull())
     {
         emit EmitOmniRigActive(false,"");
-        QMessageBox::critical(this, "MSHV Fatal error","Failed to Create PortBits");
+        QMessageBox::critical(this, "MSDP Fatal error","Failed to Create PortBits");
         return false;
     }
 #endif     

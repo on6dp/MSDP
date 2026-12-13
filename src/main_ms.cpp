@@ -266,7 +266,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     TMsCore = new MsCore();
     /*if (!TMsCore->is_select_sound_device) 2.74 stop
     {
-    	QMessageBox::critical(nullptr, "MSHV",
+    	QMessageBox::critical(nullptr, "MSDP",
     	("Sound Card Error\nPrimary Sound Driver Problem\nApplication Might Stop Working Properly"),
     	QMessageBox::Close);
     //QMessageBox msgBox(this);
@@ -921,7 +921,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     }
     rb_palette[8] = new QAction(tr("Custom Palette"),this);
     rb_palette[8]->setCheckable(true);
-    rb_palette[9] = new QAction("MSHV "+tr("Default Color"),this); // ON6DP
+    rb_palette[9] = new QAction("MSDP "+tr("Default Color"),this); // ON6DP
     rb_palette[9]->setCheckable(true);
 
     QActionGroup *ac_gr_pal = new QActionGroup(this);
@@ -938,7 +938,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     connect(a_start_pal_edit, SIGNAL(triggered()), TCustomPalW, SLOT(show()));
 
     //Dark style
-    ac_dark_st = new QAction("MSHV "+tr("Dark Style"),this);
+    ac_dark_st = new QAction("MSDP "+tr("Dark Style"),this);
     ac_dark_st->setCheckable(true);
     Palette_m->addSeparator();
     Palette_m->addAction(ac_dark_st);
@@ -1045,7 +1045,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
 
     HvAboutMsHv *THvAboutMsHv = new HvAboutMsHv(tr("About"),APP_NAME,App_Path,lid,this);
     QAction *Help_abaut;
-    Help_abaut = new QAction(QPixmap(":pic/ms_ico.png"),tr("About")+" MSHV",this);
+    Help_abaut = new QAction(QPixmap(":pic/ms_ico.png"),tr("About")+" MSDP",this);
     connect(Help_abaut, SIGNAL(triggered()), THvAboutMsHv, SLOT(exec()));
     Help_m->addAction(Help_abaut);
 
@@ -1638,9 +1638,10 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     V_disp->setContentsMargins ( 0, 0, 0, 0);
     V_disp->setSpacing(0);
 
-    V_disp->addWidget(MainDisplay);
+    V_disp->addWidget(MainDisplay,1); // ON6DP: takes the height given by the splitter
     V_disp->addWidget(SecondDisplay);
     V_disp->addLayout(H_bsave);
+    V_disp->addStretch(0);
     //V_disp->setAlignment(SecondDisplay, Qt::AlignHCenter | Qt::AlignTop);
 
     QFont f_t = font();
@@ -1746,10 +1747,14 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     V_l->setSpacing(0);
     V_l->addLayout(H_l);
     //V_l->addWidget(DW);
-    V_l->addWidget(Box_dspl);
-    V_l->addLayout(H_status);
-    V_l->addWidget(W_mod_bt_sw);
-    V_l->addWidget(W_band_bt_sw);
+    // ON6DP: the waterfall is the first pane of the vertical splitter: the handle under it sets its height
+    QWidget *W_mid = new QWidget();
+    QVBoxLayout *V_mid = new QVBoxLayout(W_mid);
+    V_mid->setContentsMargins(0,0,0,0);
+    V_mid->setSpacing(0);
+    V_mid->addLayout(H_status);
+    V_mid->addWidget(W_mod_bt_sw);
+    V_mid->addWidget(W_band_bt_sw);
     QWidget *W_bottom = new QWidget();
     QVBoxLayout *V_bottom = new QVBoxLayout(W_bottom);
     V_bottom->setContentsMargins(0,0,0,0);
@@ -1759,21 +1764,25 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     QSplitter *Sp_main = new QSplitter(Qt::Vertical);
     Sp_main->setChildrenCollapsible(false);
     Sp_main->setHandleWidth(5);
-    Sp_main->addWidget(Sp_lists);
+    V_mid->addWidget(Sp_lists,1);
+    Sp_main->addWidget(Box_dspl);
+    Sp_main->addWidget(W_mid);
     Sp_main->addWidget(W_bottom);
-    Sp_main->setStretchFactor(0,1);
-    Sp_main->setStretchFactor(1,0);
+    Sp_main->setStretchFactor(0,0);
+    Sp_main->setStretchFactor(1,1);
+    Sp_main->setStretchFactor(2,0);
+    Sp_main->setSizes(QList<int>() << 320 << 300 << 330);
     V_l->addWidget(Sp_main,1);
     QSettings *msdp_layout = new QSettings(App_Path+"/settings/ms_msdp_layout.ini", QSettings::IniFormat, this);
     Sp_lists->restoreState(msdp_layout->value("DecodeLists").toByteArray());
-    Sp_main->restoreState(msdp_layout->value("ListsAndPanel").toByteArray());
+    Sp_main->restoreState(msdp_layout->value("MainPanels3").toByteArray());
     connect(Sp_lists, &QSplitter::splitterMoved, this, [msdp_layout, Sp_lists](int,int)
     {
         msdp_layout->setValue("DecodeLists", Sp_lists->saveState());
     });
     connect(Sp_main, &QSplitter::splitterMoved, this, [msdp_layout, Sp_main](int,int)
     {
-        msdp_layout->setValue("ListsAndPanel", Sp_main->saveState());
+        msdp_layout->setValue("MainPanels3", Sp_main->saveState());
     });
 
     connect(sh_wf, SIGNAL(toggled(bool)), this, SLOT(SetShowHideWf(bool)));
@@ -1843,8 +1852,8 @@ Main_Ms::~Main_Ms()
 }
 void Main_Ms::StyleChanged(bool)
 {
-    QString slang = tr("To change the Style, you need to MANUALLY RESTART MSHV");
-    QMessageBox::information(this,"MSHV",slang,QMessageBox::Close);
+    QString slang = tr("To change the Style, you need to MANUALLY RESTART MSHV").replace("MSHV","MSDP");
+    QMessageBox::information(this,"MSDP",slang,QMessageBox::Close);
 }
 //// Translation ////
 void Main_Ms::LangChanged(bool)
@@ -1859,23 +1868,23 @@ void Main_Ms::LangChanged(bool)
  
     const QString slang[COUNT_LANGS] =
         {
-    		"To change the Language, you need to MANUALLY RESTART MSHV",
-    		"За да промените Езика, трябва РЪЧНО ДА РЕСТАРТИРАТЕ MSHV",
-    		"Для смены Языка, необходимо ВРУЧНУЮ ПЕРЕЗАПУСК MSHV",
-    		"要更改语言, 您需要手动重新启动 MSHV",
-    		"要更改語言, 您需要手動重新啟動 MSHV",
-    		"Para cambiar la Lengua, has de REINICIAR MSHV MANUALMENTE",			//eses
-    		"Per canviar l'idioma, has de REINICIAR MSHV MANUALMENT",				//caes
-    		"Para alterar o idioma, terá que REINICIAR MANUALMENTE o MSHV",			//ptpt
-    		"Pentru a schimba limba, trebuie să reporniți manual programul MSHV",	//roro 
-    		"For at skifte sprog skal MSHV genstartes MANUELT",						//dadk
+    		"To change the Language, you need to MANUALLY RESTART MSDP",
+    		"За да промените Езика, трябва РЪЧНО ДА РЕСТАРТИРАТЕ MSDP",
+    		"Для смены Языка, необходимо ВРУЧНУЮ ПЕРЕЗАПУСК MSDP",
+    		"要更改语言, 您需要手动重新启动 MSDP",
+    		"要更改語言, 您需要手動重新啟動 MSDP",
+    		"Para cambiar la Lengua, has de REINICIAR MSDP MANUALMENTE",			//eses
+    		"Per canviar l'idioma, has de REINICIAR MSDP MANUALMENT",				//caes
+    		"Para alterar o idioma, terá que REINICIAR MANUALMENTE o MSDP",			//ptpt
+    		"Pentru a schimba limba, trebuie să reporniți manual programul MSDP",	//roro 
+    		"For at skifte sprog skal MSDP genstartes MANUELT",						//dadk
     		"Język zostanie zmieniony po RESTARCIE PROGRAMU",						//plpl
-    		"Pour changer la langue, vous devez REDEMARRER MANUELLEMENT MSHV !",	//frfr
-    		"Para mudar o idioma, é necessário reiniciar manualmente o MSHV",		//ptbr
-    		"For å endre språket må du starte MSHV manuelt på nytt",				//nbno
-    		"Per cambiare il Linguaggio, devi fare un RESTART MANUALE DI MSHV",		//itit
-    		"Pro změnu jazyka musíte restartovat MSHV"								//cscz
-    		//"Pro změnu jazyka musíte restartovat MSHV"							//elgr
+    		"Pour changer la langue, vous devez REDEMARRER MANUELLEMENT MSDP !",	//frfr
+    		"Para mudar o idioma, é necessário reiniciar manualmente o MSDP",		//ptbr
+    		"For å endre språket må du starte MSDP manuelt på nytt",				//nbno
+    		"Per cambiare il Linguaggio, devi fare un RESTART MANUALE DI MSDP",		//itit
+    		"Pro změnu jazyka musíte restartovat MSDP"								//cscz
+    		//"Pro změnu jazyka musíte restartovat MSDP"							//elgr
         };
     int z = 0;
     for (int i = 0; i < COUNT_LANGS; ++i)
@@ -1886,7 +1895,7 @@ void Main_Ms::LangChanged(bool)
             break;
         }
     }
-    QMessageBox::information(this,"MSHV",slang[z],QMessageBox::Close);
+    QMessageBox::information(this,"MSDP",slang[z],QMessageBox::Close);
 }
 void Main_Ms::SaveSS()
 {
@@ -4232,12 +4241,12 @@ void Main_Ms::Read_Settings(QString path)
     QDir testD(path.mid(0,path.size()-12)); // /ms_settings = 12
     if (!testD.exists())
     {
-        QMessageBox::critical(nullptr, "MSHV Critical Error",
-                              ("MSHV cannot find the required sub-directories and files.\n"
+        QMessageBox::critical(nullptr, "MSDP Critical Error",
+                              ("MSDP cannot find the required sub-directories and files.\n"
                                "Software is not installed properly.\n"
                                "Please:\n"
-                               "1. Close MSHV.\n"
-                               "2. Reinstall and use desktop shortcut to stat MSHV." ),
+                               "1. Close MSDP.\n"
+                               "2. Reinstall and use desktop shortcut to stat MSDP." ),
                               QMessageBox::Close);
     }
 
@@ -5169,7 +5178,7 @@ void Main_Ms::SyncTime()
     Start_Cmd->start("control.exe timedate.cpl,,0");//"W32tm /resync" RUNDLL32 SHELL32.DLL,Control_RunDLL %1,@0
     //Start_Cmd->start("http://time.is/");
     //QDesktopServices::openUrl(QUrl("http://time.is/", QUrl::TolerantMode));
-    QMessageBox::information(this, "MSHV",
+    QMessageBox::information(this, "MSDP",
                              (tr("Windows Xp:\n"
                                  "1.Click on the Internet Time tab.\n"
                                  "2.Click on the Update Now button.\n"
@@ -5188,7 +5197,7 @@ void Main_Ms::End_Cmd(int)
     QString cmd_output = Start_Cmd->readAllStandardOutput();
 
     if (!cmd_output.isEmpty())
-        QMessageBox::critical(this, "MSHV",
+        QMessageBox::critical(this, "MSDP",
                               ("CMD Error\n"+cmd_err+"\n"+cmd_output),
                               QMessageBox::Close);
     disconnect(Start_Cmd, SIGNAL(finished(int)), this, SLOT(End_Cmd(int)));
@@ -5374,7 +5383,7 @@ void Main_Ms::keyPressEvent(QKeyEvent* event)
             QString text = tr("Multi Answering Auto Seq Protocol\n"
                               "can be used only in Standard Activity Type\n"
                               "Go to Options Macros and correct.");
-            QMessageBox::warning(this, "MSHV", text, QMessageBox::Ok);
+            QMessageBox::warning(this, "MSDP", text, QMessageBox::Ok);
         }
         break;
     case Qt::Key_Period:
