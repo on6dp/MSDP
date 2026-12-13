@@ -147,7 +147,12 @@ HvTxIn::~HvTxIn()
 void HvTxIn::SetFont(QFont f)
 {
     rb_tx->setFont(f);
-    line_txt->setFont(f);
+    // ON6DP: the messages in bold and two points larger than the font of the program
+    QFont fm_msg = f;
+    fm_msg.setBold(true);
+    if (f.pointSize() > 0) fm_msg.setPointSize(f.pointSize()+2);
+    else if (f.pixelSize() > 0) fm_msg.setPixelSize(f.pixelSize()+3);
+    line_txt->setFont(fm_msg);
     QFontMetrics fm(f);//2.15
 #if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)//2.56
     int fwdd = fm.horizontalAdvance("TX8")+8;
