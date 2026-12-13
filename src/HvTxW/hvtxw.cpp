@@ -672,7 +672,6 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
 
     connect(THvLogW, SIGNAL(EmitLoggedQSO(QStringList)), TRadioAndNetW, SLOT(SendLoggedQSO(QStringList)));
     connect(THvLogW, SIGNAL(EmitAdifRecord(QString)), TRadioAndNetW, SLOT(SendAdifRecord(QString)));
-    connect(THvLogW, SIGNAL(EmitSwAdif(QString)), this, SIGNAL(EmitSwAdif(QString))); // ON6DP: SWISSLOG Web
     connect(THvLogW, &HvLogW::EmitScoreQso, this, [this](QStringList l) // ON6DP: contest scoreboard
     {
         emit EmitScoreQso(l, list_macros.value(0), list_macros.value(1));
@@ -1062,15 +1061,38 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     //connect(this, SIGNAL(EmitMessageS(QString,bool,bool)), this, SLOT(ResetTxWatchdog(QString,bool,bool)));
     ///////////////////////////////////////////////////////
 
+    // ON6DP: a callbook panel beside the call panel, and all four panels in a splitter:
+    // each can be made wider or narrower with the mouse, and the widths are remembered
+    TCallbook = new HvCallbook(AppPath,(lid==11));
+    connect(THvLogW, &HvLogW::EmitSwAdif, this, [this](QString adif) // ON6DP: SWISSLOG Web, with name and address
+    {
+        emit EmitSwAdif(TCallbook->AddToAdif(adif));
+    });
+    TCallbook->setFrameShape(Box_in_tx->frameShape());
+    TCallbook->setFrameShadow(Box_in_tx->frameShadow());
+    connect(le_his_call, SIGNAL(EmitTextChanged(QString)), TCallbook, SLOT(SetCall(QString)));
+    connect(TCallbook, SIGNAL(EmitLog()), this, SLOT(AddToLogButton()));
+    Sp_panels = new QSplitter(Qt::Horizontal);
+    Sp_panels->setChildrenCollapsible(false);
+    Sp_panels->setHandleWidth(5);
+    Sp_panels->addWidget(Box_dt);
+    Sp_panels->addWidget(TCallbook);
+    Sp_panels->addWidget(Box_in_tx_b);
+    Sp_panels->addWidget(Box_in_tx);
+    Sp_panels->setStretchFactor(0,1);
+    Sp_panels->setStretchFactor(1,2);
+    Sp_panels->setStretchFactor(2,0);
+    Sp_panels->setStretchFactor(3,2);
+    msdp_layout = new QSettings(AppPath+"/settings/ms_msdp_layout.ini", QSettings::IniFormat, this);
+    Sp_panels->restoreState(msdp_layout->value("BottomPanels").toByteArray());
+    connect(Sp_panels, &QSplitter::splitterMoved, this, [this](int,int)
+    {
+        msdp_layout->setValue("BottomPanels", Sp_panels->saveState());
+    });
     QHBoxLayout *H_l = new QHBoxLayout(this);
     H_l->setContentsMargins ( 1, 1, 1, 1);
     H_l->setSpacing(1);
-    //H_l->addWidget(status_frame);
-    H_l->addWidget(Box_dt);
-    //H_l->setAlignment(Box_dt,Qt::AlignRight);
-    H_l->addWidget(Box_in_tx_b);
-    //H_l->setAlignment(Box_in_tx_b,Qt::AlignRight);
-    H_l->addWidget(Box_in_tx);
+    H_l->addWidget(Sp_panels);
     //H_l->setAlignment(Box_in_tx,Qt::AlignLeft);
     //H_l->setAlignment(Qt::AlignCenter);
 

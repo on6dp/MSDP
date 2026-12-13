@@ -21,6 +21,10 @@ Downloads: see [Releases](https://github.com/on6dp/MSDP/releases) (Windows 10/11
   The other contests of MSHV's list set their ID, with points per QSO and DXCC / locator multipliers to adjust.
 - **SWISSLOG Web**: every logged QSO is sent to SWISSLOG Web (File menu → SWISSLOG Web…, address and API key);
   a QSO made without Internet waits and goes out with the next one.
+- **Callbook panel** in the bottom panel: name, address, city, country, locator, QSL manager and e-mail of the
+  station in "TO RADIO", from QRZ.com (XML Data subscription); they go to SWISSLOG Web with the QSO.
+- **Resizable panels**: the four panels of the bottom, the two decode lists, and the lists against the bottom
+  panel are separated by handles to drag; the sizes are remembered.
 - The program is named MSDP (`MSDP.exe`); the About box credits MSHV and LZ2HV.
 - Automatic Windows build and installer (GitHub Actions).
 
@@ -51,6 +55,10 @@ Téléchargements : voir [Releases](https://github.com/on6dp/MSDP/releases) (Win
   Les autres contests de la liste de MSHV règlent leur identifiant, avec points par QSO et multiplicateurs DXCC / locator à ajuster.
 - **SWISSLOG Web** : chaque QSO enregistré est envoyé à SWISSLOG Web (menu Fichier → SWISSLOG Web…, adresse et clé API) ;
   un QSO fait sans Internet attend et part avec le suivant.
+- **Panneau CallBook** dans le panneau du bas : nom, adresse, localité, pays, locator, QSL manager et e-mail de la
+  station dans « TO RADIO », depuis QRZ.com (abonnement XML Data) ; ils partent vers SWISSLOG Web avec le QSO.
+- **Panneaux redimensionnables** : les quatre panneaux du bas, les deux listes de décodage, et les listes par rapport
+  au panneau du bas sont séparés par des poignées à faire glisser ; les tailles sont mémorisées.
 - Le programme s'appelle MSDP (`MSDP.exe`) ; la fenêtre « À propos » crédite MSHV et LZ2HV.
 - Compilation et installeur Windows automatiques (GitHub Actions).
 

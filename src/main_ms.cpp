@@ -1732,11 +1732,13 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     //DW->setContentsMargins(0,0,0,0);
     //DW->setFixedHeight(160);
 
-    QHBoxLayout *H_dlist = new QHBoxLayout();
-    H_dlist->setContentsMargins ( 0, 0, 0, 0);
-    H_dlist->setSpacing(0);
-    H_dlist->addWidget(TDecodeList1);
-    H_dlist->addWidget(TDecodeList2);
+    // ON6DP: the two decode lists side by side in a splitter, and the lists above the
+    // buttons + bottom panel in another: the handles between them are dragged with the mouse
+    QSplitter *Sp_lists = new QSplitter(Qt::Horizontal);
+    Sp_lists->setChildrenCollapsible(false);
+    Sp_lists->setHandleWidth(5);
+    Sp_lists->addWidget(TDecodeList1);
+    Sp_lists->addWidget(TDecodeList2);
 
     QVBoxLayout *V_l = new QVBoxLayout(this);
     setLayout(V_l);
@@ -1748,9 +1750,31 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     V_l->addLayout(H_status);
     V_l->addWidget(W_mod_bt_sw);
     V_l->addWidget(W_band_bt_sw);
-    V_l->addLayout(H_dlist);
-    V_l->addLayout(H_butons);
-    V_l->addWidget(THvTxW);
+    QWidget *W_bottom = new QWidget();
+    QVBoxLayout *V_bottom = new QVBoxLayout(W_bottom);
+    V_bottom->setContentsMargins(0,0,0,0);
+    V_bottom->setSpacing(0);
+    V_bottom->addLayout(H_butons);
+    V_bottom->addWidget(THvTxW);
+    QSplitter *Sp_main = new QSplitter(Qt::Vertical);
+    Sp_main->setChildrenCollapsible(false);
+    Sp_main->setHandleWidth(5);
+    Sp_main->addWidget(Sp_lists);
+    Sp_main->addWidget(W_bottom);
+    Sp_main->setStretchFactor(0,1);
+    Sp_main->setStretchFactor(1,0);
+    V_l->addWidget(Sp_main,1);
+    QSettings *msdp_layout = new QSettings(App_Path+"/settings/ms_msdp_layout.ini", QSettings::IniFormat, this);
+    Sp_lists->restoreState(msdp_layout->value("DecodeLists").toByteArray());
+    Sp_main->restoreState(msdp_layout->value("ListsAndPanel").toByteArray());
+    connect(Sp_lists, &QSplitter::splitterMoved, this, [msdp_layout, Sp_lists](int,int)
+    {
+        msdp_layout->setValue("DecodeLists", Sp_lists->saveState());
+    });
+    connect(Sp_main, &QSplitter::splitterMoved, this, [msdp_layout, Sp_main](int,int)
+    {
+        msdp_layout->setValue("ListsAndPanel", Sp_main->saveState());
+    });
 
     connect(sh_wf, SIGNAL(toggled(bool)), this, SLOT(SetShowHideWf(bool)));
     connect(sh_tx, SIGNAL(toggled(bool)), this, SLOT(SetShowHideTx(bool)));

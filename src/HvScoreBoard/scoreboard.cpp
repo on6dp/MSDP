@@ -779,12 +779,22 @@ void ScoreBoard::Exec()
     connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
 
+    // two columns: one under the other, the dialog was taller than a laptop screen
+    QVBoxLayout *col1 = new QVBoxLayout();
+    col1->addWidget(board_box);
+    col1->addWidget(entry_box);
+    col1->addWidget(state_box);
+    col1->addStretch();
+    QVBoxLayout *col2 = new QVBoxLayout();
+    col2->addWidget(contest_box);
+    col2->addStretch();
+    QHBoxLayout *cols = new QHBoxLayout();
+    cols->addLayout(col1, 1);
+    cols->addLayout(col2, 1);
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
-    layout->addWidget(board_box);
-    layout->addWidget(contest_box);
-    layout->addWidget(entry_box);
-    layout->addWidget(state_box);
+    layout->addLayout(cols);
     layout->addWidget(buttons);
+    dialog.setSizeGripEnabled(true);
 
     if (dialog.exec() == QDialog::Accepted)
     {

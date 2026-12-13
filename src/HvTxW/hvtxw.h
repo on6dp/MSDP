@@ -5,6 +5,9 @@
 #ifndef HVTXW_H
 #define HVTXW_H
 
+#include <QSplitter>
+#include <QSettings>
+#include "../HvCallbook/hvcallbook.h"
 #include <QWidget>
 
 #include <QLabel>
@@ -546,6 +549,9 @@ private:
 
     bool f_auto_on;
     QStringList list_macros;
+    HvCallbook *TCallbook; // ON6DP: callbook panel (QRZ.com)
+    QSplitter *Sp_panels; // ON6DP: the panels of this widget, resizable
+    QSettings *msdp_layout;
     QString s_my_base_call;
     QString s_my_contest_exch; 
     QString s_his_contest_exch;

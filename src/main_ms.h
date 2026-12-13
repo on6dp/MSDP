@@ -8,6 +8,8 @@
 #include "config.h"
  
 #include <QWidget>
+#include <QSplitter>
+#include <QSettings>
 #include "DisplayMs/display_ms.h"
 #include "DisplayMs/HvCustomPalW/custompalw.h"
 #include "HvStylePlastique/hvstyleplastique.h"
