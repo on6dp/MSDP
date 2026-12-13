@@ -672,6 +672,10 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
 
     connect(THvLogW, SIGNAL(EmitLoggedQSO(QStringList)), TRadioAndNetW, SLOT(SendLoggedQSO(QStringList)));
     connect(THvLogW, SIGNAL(EmitAdifRecord(QString)), TRadioAndNetW, SLOT(SendAdifRecord(QString)));
+    connect(THvLogW, &HvLogW::EmitScoreQso, this, [this](QStringList l) // ON6DP: contest scoreboard
+    {
+        emit EmitScoreQso(l, list_macros.value(0), list_macros.value(1));
+    });
     connect(THvLogW, SIGNAL(EmitUploadSelected(QByteArray)), TRadioAndNetW, SLOT(SetUploadSelected(QByteArray)));
     connect(TRadioAndNetW, SIGNAL(EmitUploadClubLogInfo(QString)), THvLogW, SLOT(SetUploadClubLogInfo(QString)));
 

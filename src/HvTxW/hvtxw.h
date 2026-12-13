@@ -357,6 +357,7 @@ public slots:
     void ShowFlexPanel(); //2.76.7
 
 signals:
+    void EmitScoreQso(QStringList,QString,QString); // ON6DP: log row, own call, own locator
 	void EmitMacros(int,QString);
     void EmitGBlockListExp(bool);
     void EmitFreqGlobalToRig(QString,int);

@@ -3709,6 +3709,7 @@ bool HvLogW::Insert(QStringList lst, bool save_changes,bool warning_msg,int show
 
         if (s_udp_broad_logged_qso) emit EmitLoggedQSO(MakeLoggedQSO(rowt));
         if (s_udportcp_broad_logged_adif) emit EmitAdifRecord(MakeAdifString(rowt));
+        emit EmitScoreQso(lst); // ON6DP: contest scoreboard
     }
 
     l_qsos_in_log->setText(QString("%1").arg(THvLogList->model.rowCount()));

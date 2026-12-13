@@ -880,6 +880,12 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     File_m->addAction(QPixmap(":pic/log.png"),ShKey[lid][9][1], THvTxW, SLOT(ShowLog()),QKeySequence(tr(ShKey[lid][9][0],ShKey[lid][9][1])));
 #endif    
 
+    // ON6DP: live contest score posted to an online scoreboard
+    TScoreBoard = new ScoreBoard(App_Path,(lid==11),this);
+    connect(THvTxW, SIGNAL(EmitScoreQso(QStringList,QString,QString)), TScoreBoard, SLOT(LoggedQso(QStringList,QString,QString)));
+    QAction *ScoreBoard_a = new QAction((lid==11) ? QString::fromUtf8("Score Board de contest...") : QString("Contest scoreboard..."),this);
+    File_m->addAction(ScoreBoard_a);
+    connect(ScoreBoard_a, SIGNAL(triggered()), TScoreBoard, SLOT(Exec()));
     QAction *SetDb = new QAction(QPixmap(":pic/setdb.png"),tr("Overwrite Locator Database"),this);
     File_m->addAction(SetDb);
     connect(SetDb, SIGNAL(triggered()), THvTxW, SLOT(SetNewDb()));

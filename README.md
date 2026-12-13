@@ -16,6 +16,8 @@ Downloads: see [Releases](https://github.com/on6dp/MSDP/releases) (Windows 10/11
   speed, offset, contrast and palettes of MSHV keep working as before.
 - **JTDX colours**: the default palette is the Default palette of JTDX (blue background, yellow then red signals).
   MSHV's own default is still in the Palette menu ("MSHV Default Color"), with all the others.
+- **Contest score sent live to the Contest Online ScoreBoard** (File menu → Contest scoreboard…), without a
+  contest logger: WW Digi rules, or points per QSO with DXCC / locator multipliers. Same function as in JTDX-ON.
 - The program is named MSDP (`MSDP.exe`); the About box credits MSHV and LZ2HV.
 - Automatic Windows build and installer (GitHub Actions).
 
@@ -41,6 +43,8 @@ Téléchargements : voir [Releases](https://github.com/on6dp/MSDP/releases) (Win
   pour les voir. La vitesse d'affichage, le décalage, le contraste et les palettes de MSHV fonctionnent comme avant.
 - **Couleurs de JTDX** : la palette par défaut est la palette Default de JTDX (fond bleu, signaux jaunes puis rouges).
   Celle de MSHV reste dans le menu Palette (« MSHV Default Color »), avec toutes les autres.
+- **Score de contest envoyé en direct au Contest Online ScoreBoard** (menu Fichier → Score Board de contest…), sans
+  logiciel de contest : règles WW Digi, ou points par QSO avec multiplicateurs DXCC / locator. Même fonction que dans JTDX-ON.
 - Le programme s'appelle MSDP (`MSDP.exe`) ; la fenêtre « À propos » crédite MSHV et LZ2HV.
 - Compilation et installeur Windows automatiques (GitHub Actions).
 

@@ -76,6 +76,7 @@ HEADERS = src/main_ms.h \
  src/HvTextColor/hvtxtcolor.h \
  src/HvDecodeList/hvtooltip.h \
  src/HvDecodeList/hvcty.h \
+ src/HvScoreBoard/scoreboard.h \
  src/HvDecodeList/hvfilterdialog.h \
  src/HvDecodeList/decodelist.h \
  src/HvDecoderMs/decoderms.h \
@@ -178,6 +179,7 @@ SOURCES = src/main.cpp \
  src/HvTextColor/hvtxtcolor.cpp \
  src/HvDecodeList/hvtooltip.cpp \
  src/HvDecodeList/hvcty.cpp \
+ src/HvScoreBoard/scoreboard.cpp \
  src/HvDecodeList/hvfilterdialog.cpp \
  src/HvDecodeList/decodelist.cpp \
  src/HvDecoderMs/decoderms.cpp \

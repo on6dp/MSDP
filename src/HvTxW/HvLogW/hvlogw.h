@@ -245,6 +245,7 @@ public slots:
 signals:
    void EmitLoggedQSO(QStringList);
    void EmitAdifRecord(QString);
+   void EmitScoreQso(QStringList); // ON6DP: a QSO went into the log (contest scoreboard)
    void EmitMarkTextLogAll(QStringList,int);
    void EmitUploadSelected(QByteArray);
    void EmitCBEnableAliChanged(bool);

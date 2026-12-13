@@ -17,6 +17,7 @@
 #include "HvMsPlayer/msplayerhv.h"
 #include "HvTxW/hvtxw.h"
 #include "HvDecodeList/decodelist.h"
+#include "HvScoreBoard/scoreboard.h"
 #include "HvRigControl/hvrigcontrol.h"
 #include "LabWidget/labw.h"
 #include "HvSlider_V_Identif/hvslider_v_identif.h"
@@ -196,7 +197,8 @@ private:
     void Read_Settings(QString path);
 	void TxMessage(QString,bool);
 
-    QAction *rb_palette[10];//2.65
+    QAction *rb_palette[10];
+    ScoreBoard *TScoreBoard; // ON6DP: contest scoreboard//2.65
     CustomPalW *TCustomPalW;
     bool dsty;
     QAction *ac_dark_st;
