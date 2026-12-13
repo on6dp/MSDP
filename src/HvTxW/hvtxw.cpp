@@ -16,7 +16,7 @@ HvLabAutoSeq::HvLabAutoSeq(bool f,QWidget * parent )
     setFrameStyle(QFrame::Panel | QFrame::Sunken);
     setAlignment(Qt::AlignCenter);
     setFixedHeight(19);
-    setText("ASeq");
+    setText("AutoSeq");//ON6DP: as JTDX names it
 
     for (int i =0; i<COUNT_MODE; i++) s_autoseq[i] = false;
     s_autoseq[0]  = true; //msk144 2.15  default
@@ -616,6 +616,8 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
 
     //2.45
     le_qrg = new HvQrg(dsty);
+    le_qrg->setToolTip((lid==11) ? QString::fromUtf8("Les 3 chiffres annonc\303\251s dans le CQ de la ligne Tx7 (\302\253 CQ 345 ... \302\273 : j'\303\251coute sur ...,345 MHz). Inutile pour un CQ FT8 ordinaire (Tx6).")
+                       : QString("The 3 digits announced in the CQ of line Tx7 (\"CQ 345 ...\": I listen on ....345 MHz). Not needed for an ordinary FT8 CQ (Tx6)."));
     connect(le_qrg, SIGNAL(EmitEnter()),this, SLOT(gen_msg()));
     connect(le_qrg, SIGNAL(EmitTextChanged(QString)), MultiAnswerMod, SLOT(SetQRG(QString)));
     connect(le_qrg, SIGNAL(EmitQgrParms(QString,bool)), this, SIGNAL(EmitQrgParms(QString,bool)));
@@ -643,7 +645,8 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     connect(SB_PeriodTime, SIGNAL(EmitValueChanged(float)), MultiAnswerMod, SLOT(SetReriodTime(float)));
 
     AutoSeqLab = new HvLabAutoSeq(dsty);
-    AutoSeqLab->setToolTip(tr("Automatic Sequencing"));
+    AutoSeqLab->setToolTip((lid==11) ? QString::fromUtf8("S\303\251quence automatique : en rouge, MSDP encha\303\256ne tout seul les messages du QSO. Cliquer pour l'activer ou l'arr\303\252ter.")
+                           : QString("Automatic sequencing: red = on, MSDP sends the messages of the QSO by itself. Click to switch it."));
     connect(AutoSeqLab, SIGNAL(EmitLabAutoSeqPress()), this, SLOT(AutoSeqLabPress()));
 
     QHBoxLayout *H_qrg = new QHBoxLayout();
@@ -794,8 +797,9 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     H_rst->setAlignment(le_rst_tx, Qt::AlignRight);
 
     l_rx_only_fi_se = new HvLabRxOnlyFiSe();
-    l_rx_only_fi_se->setText("RXF");    //default
-    l_rx_only_fi_se->setToolTip(tr("RX Only First/Second Period"));
+    l_rx_only_fi_se->setText((lid==11) ? QString::fromUtf8("RX 1re p\303\251riode") : QString("RX 1st period"));    //default
+    l_rx_only_fi_se->setToolTip((lid==11) ? QString::fromUtf8("En rouge : MSDP n'\303\251coute que la p\303\251riode o\303\271 vous n'\303\251mettez pas. Cliquer pour changer ; en gris, il \303\251coute les deux p\303\251riodes.")
+                                : QString("Red: MSDP listens only to the period you do not transmit in. Click to switch; grey = both periods."));
     connect(l_rx_only_fi_se, SIGNAL(EmitLabPress()), this, SLOT(SetRxOnlyFiSe()));
 
     rb_tx_fi = new QRadioButton(tr("TX FIRST"));
@@ -805,6 +809,31 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     connect(rb_tx_fi, SIGNAL(toggled(bool)), this, SLOT(RbTxFiSeChange(bool)));
     connect(rb_tx_se, SIGNAL(toggled(bool)), this, SLOT(RbTxFiSeChange(bool)));
     rb_tx_se->setChecked(true);
+    // ON6DP: the seconds each choice transmits at, as JTDX shows them ("TX 00/30", "TX 15/45")
+    auto tx_period_labels = [this, lid](float p)
+    {
+        QString f1, f2;
+        if (p > 14.5 && p < 15.5) { f1 = "TX 00/30"; f2 = "TX 15/45"; }
+        else if (p > 29.5 && p < 30.5) { f1 = "TX 00 s"; f2 = "TX 30 s"; }
+        else if (p > 59.5 && p < 60.5)
+        {
+            f1 = (lid==11) ? "TX min. paire" : "TX even min.";
+            f2 = (lid==11) ? "TX min. impaire" : "TX odd min.";
+        }
+        else
+        {
+            f1 = ((lid==11) ? "TX 1er (00 s)" : "TX 1st (00 s)");
+            f2 = QString((lid==11) ? "TX 2e (%1 s)" : "TX 2nd (%1 s)").arg(QString::number(p,'g',3));
+        }
+        rb_tx_fi->setText(f1);
+        rb_tx_se->setText(f2);
+        QString tip = (lid==11) ? QString::fromUtf8("La p\303\251riode o\303\271 vous \303\251mettez : l'oppos\303\251e de celle de la station appel\303\251e. Un double-clic sur un d\303\251codage la r\303\250gle.")
+                                : QString("The period you transmit in: the opposite of the station you call. A double click on a decode sets it.");
+        rb_tx_fi->setToolTip(tip);
+        rb_tx_se->setToolTip(tip);
+    };
+    connect(SB_PeriodTime, &HvSpinBox4per30s::EmitValueChanged, this, tx_period_labels);
+    tx_period_labels(SB_PeriodTime->get_period_time());
     f_ma_first_tx = false;
 
     QHBoxLayout *H_txx = new QHBoxLayout();
@@ -1388,13 +1417,13 @@ void HvTxW::RbTxFiSeChange(bool)
         {
             if (dsty) l_rx_only_fi_se->setStyleSheet("QLabel{background-color:rgb(150,0,0);}");
             else l_rx_only_fi_se->setStyleSheet("QLabel{background-color:rgb(255,0,0);}");
-            l_rx_only_fi_se->setText("RXS");
+            l_rx_only_fi_se->setText((slid==11) ? QString::fromUtf8("RX 2e p\303\251riode") : QString("RX 2nd period"));
             emit EmitRxOnlyFiSe(true);
         }
         else
         {
             l_rx_only_fi_se->setStyleSheet("QLabel{background-color:palette(Button);}");
-            l_rx_only_fi_se->setText("RXS");
+            l_rx_only_fi_se->setText((slid==11) ? QString::fromUtf8("RX 2e p\303\251riode") : QString("RX 2nd period"));
             emit EmitRxOnlyFiSe(false);
         }
         MultiAnswerMod->RestrictSeTX(false);//2.71
@@ -1405,13 +1434,13 @@ void HvTxW::RbTxFiSeChange(bool)
         {
             if (dsty) l_rx_only_fi_se->setStyleSheet("QLabel{background-color:rgb(150,0,0);}");
             else l_rx_only_fi_se->setStyleSheet("QLabel{background-color:rgb(255,0,0);}");
-            l_rx_only_fi_se->setText("RXF");
+            l_rx_only_fi_se->setText((slid==11) ? QString::fromUtf8("RX 1re p\303\251riode") : QString("RX 1st period"));
             emit EmitRxOnlyFiSe(true);
         }
         else
         {
             l_rx_only_fi_se->setStyleSheet("QLabel{background-color:palette(Button);}");
-            l_rx_only_fi_se->setText("RXF");
+            l_rx_only_fi_se->setText((slid==11) ? QString::fromUtf8("RX 1re p\303\251riode") : QString("RX 1st period"));
             emit EmitRxOnlyFiSe(false);
         }
         MultiAnswerMod->RestrictSeTX(true);//2.71
