@@ -672,6 +672,7 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
 
     connect(THvLogW, SIGNAL(EmitLoggedQSO(QStringList)), TRadioAndNetW, SLOT(SendLoggedQSO(QStringList)));
     connect(THvLogW, SIGNAL(EmitAdifRecord(QString)), TRadioAndNetW, SLOT(SendAdifRecord(QString)));
+    connect(THvLogW, SIGNAL(EmitSwAdif(QString)), this, SIGNAL(EmitSwAdif(QString))); // ON6DP: SWISSLOG Web
     connect(THvLogW, &HvLogW::EmitScoreQso, this, [this](QStringList l) // ON6DP: contest scoreboard
     {
         emit EmitScoreQso(l, list_macros.value(0), list_macros.value(1));

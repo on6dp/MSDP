@@ -358,6 +358,7 @@ public slots:
 
 signals:
     void EmitScoreQso(QStringList,QString,QString); // ON6DP: log row, own call, own locator
+    void EmitSwAdif(QString); // ON6DP: ADIF record of a logged QSO
 	void EmitMacros(int,QString);
     void EmitGBlockListExp(bool);
     void EmitFreqGlobalToRig(QString,int);

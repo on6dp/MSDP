@@ -886,6 +886,12 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     QAction *ScoreBoard_a = new QAction((lid==11) ? QString::fromUtf8("Score Board de contest...") : QString("Contest scoreboard..."),this);
     File_m->addAction(ScoreBoard_a);
     connect(ScoreBoard_a, SIGNAL(triggered()), TScoreBoard, SLOT(Exec()));
+    // ON6DP: every logged QSO sent to SWISSLOG Web
+    TSwisslogWeb = new SwisslogWeb(App_Path,(lid==11),this);
+    connect(THvTxW, SIGNAL(EmitSwAdif(QString)), TSwisslogWeb, SLOT(QueueAdif(QString)));
+    QAction *SwisslogWeb_a = new QAction("SWISSLOG Web...",this);
+    File_m->addAction(SwisslogWeb_a);
+    connect(SwisslogWeb_a, SIGNAL(triggered()), TSwisslogWeb, SLOT(Exec()));
     QAction *SetDb = new QAction(QPixmap(":pic/setdb.png"),tr("Overwrite Locator Database"),this);
     File_m->addAction(SetDb);
     connect(SetDb, SIGNAL(triggered()), THvTxW, SLOT(SetNewDb()));

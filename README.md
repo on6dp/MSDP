@@ -19,6 +19,8 @@ Downloads: see [Releases](https://github.com/on6dp/MSDP/releases) (Windows 10/11
 - **Contest score sent live to the Contest Online ScoreBoard** (File menu → Contest scoreboard…), without a
   contest logger. Scored by MSDP: WW Digi, FT4 DX, FT8 DX, FT Challenge, ARRL International Digital, CQ WW VHF.
   The other contests of MSHV's list set their ID, with points per QSO and DXCC / locator multipliers to adjust.
+- **SWISSLOG Web**: every logged QSO is sent to SWISSLOG Web (File menu → SWISSLOG Web…, address and API key);
+  a QSO made without Internet waits and goes out with the next one.
 - The program is named MSDP (`MSDP.exe`); the About box credits MSHV and LZ2HV.
 - Automatic Windows build and installer (GitHub Actions).
 
@@ -47,6 +49,8 @@ Téléchargements : voir [Releases](https://github.com/on6dp/MSDP/releases) (Win
 - **Score de contest envoyé en direct au Contest Online ScoreBoard** (menu Fichier → Score Board de contest…), sans
   logiciel de contest. Calculés par MSDP : WW Digi, FT4 DX, FT8 DX, FT Challenge, ARRL International Digital, CQ WW VHF.
   Les autres contests de la liste de MSHV règlent leur identifiant, avec points par QSO et multiplicateurs DXCC / locator à ajuster.
+- **SWISSLOG Web** : chaque QSO enregistré est envoyé à SWISSLOG Web (menu Fichier → SWISSLOG Web…, adresse et clé API) ;
+  un QSO fait sans Internet attend et part avec le suivant.
 - Le programme s'appelle MSDP (`MSDP.exe`) ; la fenêtre « À propos » crédite MSHV et LZ2HV.
 - Compilation et installeur Windows automatiques (GitHub Actions).
 
