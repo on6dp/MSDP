@@ -1084,6 +1084,12 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     Sp_panels->addWidget(TCallbook);
     Sp_panels->addWidget(Box_in_tx_b);
     Sp_panels->addWidget(Box_in_tx);
+    // the panels may be squeezed below what their content asks: with the callbook panel added,
+    // their four minimum widths together were wider than a small or scaled screen, and the
+    // right-hand end (TX level slider, TUNE button) fell outside the window
+    Box_dt->setMinimumWidth(180);
+    TCallbook->setMinimumWidth(120);
+    Box_in_tx_b->setMinimumWidth(180);
     Sp_panels->setStretchFactor(0,1);
     Sp_panels->setStretchFactor(1,2);
     Sp_panels->setStretchFactor(2,0);
@@ -1261,7 +1267,7 @@ void HvTxW::SetFont(QFont f)
     int fwdd = fm.width("SP9HWY LZ2HVV R+599 0002TXXRXX")+bint+rbint; //qDebug()<<"2SetMode="<<fwdd;
 #endif
     if (fwdd < 263) fwdd = 263;
-    Box_in_tx->setMinimumWidth(fwdd);//2.15 263 - 264
+    Box_in_tx->setMinimumWidth(qMin(fwdd,263));//ON6DP: not wider than the 263 of old, the panel is in a splitter  //2.15 263 - 264
     //qDebug()<<"3SetMode="<<bint<<rbint<<fwdd;//<<MultiAnswerMod->contentsRect().width();
 
     THvAstroDataW->SetFont(f);

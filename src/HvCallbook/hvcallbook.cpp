@@ -101,7 +101,7 @@ HvCallbook::HvCallbook(QString app_path, bool french, QWidget *parent)
     g->addLayout(hb, r, 0, 1, 4);
     g->setColumnStretch(1, 1);
     g->setRowStretch(r+1, 1);
-    setMinimumWidth(230);
+    setMinimumWidth(120);
 
     Clear(settings_->value("User").toString().isEmpty() ? T("QRZ.com: account not set", "QRZ.com : compte non réglé") : QString());
 }
