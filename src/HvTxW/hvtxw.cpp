@@ -512,7 +512,7 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
 
     //QFrame *Box_in_tx = new QFrame();
     Box_in_tx = new QFrame();
-    Box_in_tx->setMaximumWidth(440);//1.81 400    <- towa i towa po gore praviat idealniq slu4ai v1.11->line_txt->setMaximumWidth(300);
+    //ON6DP: no maximum, the panels are in a splitter and the user sets the widths  Box_in_tx->setMaximumWidth(440);//1.81 400    <- towa i towa po gore praviat idealniq slu4ai v1.11->line_txt->setMaximumWidth(300);
     Box_in_tx->setMinimumWidth(263);//2.15 263 - 264
     //Box_in_tx->setMaximumHeight(160);
     //Box_in_tx->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred);
@@ -835,7 +835,7 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
 
     //V_tx_b->setAlignment(Qt::AlignRight);
     QFrame *Box_in_tx_b = new QFrame();
-    Box_in_tx_b->setMaximumWidth(295);//1.81 for font 14pt
+    //ON6DP: no maximum (splitter)  Box_in_tx_b->setMaximumWidth(295);//1.81 for font 14pt
     //Box_in_tx_b->setFixedWidth(210);
     Box_in_tx_b->setFrameShape(Box_in_tx->frameShape());
     Box_in_tx_b->setFrameShadow(Box_in_tx->frameShadow());
@@ -1084,10 +1084,12 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     Sp_panels->setStretchFactor(2,0);
     Sp_panels->setStretchFactor(3,2);
     msdp_layout = new QSettings(AppPath+"/settings/ms_msdp_layout.ini", QSettings::IniFormat, this);
-    Sp_panels->restoreState(msdp_layout->value("BottomPanels").toByteArray());
+    // first time: call panel, callbook and TX settings at a comfortable width, the rest to the messages / queue
+    if (msdp_layout->contains("BottomPanels2")) Sp_panels->restoreState(msdp_layout->value("BottomPanels2").toByteArray());
+    else Sp_panels->setSizes(QList<int>() << 360 << 320 << 300 << 900);
     connect(Sp_panels, &QSplitter::splitterMoved, this, [this](int,int)
     {
-        msdp_layout->setValue("BottomPanels", Sp_panels->saveState());
+        msdp_layout->setValue("BottomPanels2", Sp_panels->saveState());
     });
     QHBoxLayout *H_l = new QHBoxLayout(this);
     H_l->setContentsMargins ( 1, 1, 1, 1);
