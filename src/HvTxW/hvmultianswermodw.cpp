@@ -635,7 +635,7 @@ MultiAnswerModW::MultiAnswerModW(bool f,QWidget * parent )
     cb_otp_mamd_key = new QCheckBox("OTP");
     cb_otp_mamd_key->setStyleSheet("QCheckBox{spacing:3px;}");
     //cb_otp_mamd_key->setToolTip(tr("TX on free slot\nOTP Key MA DXpedition"));
-    cb_otp_mamd_key->setToolTip(tr("TX OTP Key on free slot\nMA DXpedition"));
+    cb_otp_mamd_key->setToolTip(tr("TX OTP Key on free slot\nMA DXpedition").replace("MA D","Multi Answer D"));
     cb_otp_mamd_key->setChecked(false);
     connect(cb_otp_mamd_key,SIGNAL(toggled(bool)),this,SLOT(cb_otp_mamd_key_toggled()));
     QHBoxLayout *H_l3 = new QHBoxLayout();
@@ -2057,7 +2057,7 @@ void MultiAnswerModW::RefreshLRestrict_pub(bool f)
             msgBox.setText(tr("In Settings MA, TX Slots: It Is Set To ONE.\n"
                               "Please choose another dial frequency.\n"
                               "MSHV will not operate on more than one slot\n"
-                              "in the standard FT8 and FT4 HF sub-bands.").replace("MSHV","MSDP"));
+                              "in the standard FT8 and FT4 HF sub-bands.").replace("MSHV","MSDP").replace(" MA,"," Multi Answer,"));
             msgBox.setStandardButtons(QMessageBox::Ok);
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
 			//msgBox.button(QMessageBox::Ok)->animateClick();//???

@@ -2015,8 +2015,8 @@ void Main_Ms::RefreshWindowTitle()
         if (s_contest_name != "None" && s_contest_name != "EU RSQ And Serial Number") str_t2 = "  - "+s_contest_name+s_trmN+" -";
         if (s_mode==11 || s_mode==13 || s_mode==18 || allq65)
         {
-            if (Multi_answer_mod->isChecked()) str_t2 = "  - "+tr("MA DXpedition")+" -";
-            else if (Multi_answer_mod_std->isChecked() && str_t2.isEmpty()) str_t2 = "  - "+tr("MA Standard")+" -";
+            if (Multi_answer_mod->isChecked()) str_t2 = "  - "+QString("Multi Answer DXpedition")+" -";
+            else if (Multi_answer_mod_std->isChecked() && str_t2.isEmpty()) str_t2 = "  - "+QString("Multi Answer Standard")+" -";
         }
         if (id_mshf==2 && s_mode==11) str_t2.append(" SF");
         if (id_mshf==1 && s_mode==11) str_t2.append(" SH");
