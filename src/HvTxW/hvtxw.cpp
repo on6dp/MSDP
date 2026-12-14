@@ -512,8 +512,9 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     H_tx->setContentsMargins ( 0, 0, 0, 0);
     H_tx->setSpacing(0);
     H_tx->addLayout(V_rx_1);
+    H_tx->addLayout(V_tx_1); // ON6DP: TX level beside RX level, on the left
+    H_tx->addSpacing(4);
     H_tx->addLayout(V_l);
-    H_tx->addLayout(V_tx_1);
     //H_tx->setAlignment(Qt::AlignHCenter);
 
     //QFrame *Box_in_tx = new QFrame();
