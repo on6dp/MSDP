@@ -5,6 +5,7 @@
 #define _BANDS_H_
 #define _FREQTOBAND_H_
 #include <QDateTime>
+#include <QGraphicsOpacityEffect>
 #include "hvtxw.h"
 #include "../config_str_color.h"
 #include "config_rpt_all.h"
@@ -145,6 +146,16 @@ HvTxIn::HvTxIn(int ident,bool f,QWidget * parent)
 }
 HvTxIn::~HvTxIn()
 {}
+void HvTxIn::SetDim(bool f) // ON6DP: look only, the line can still be chosen by hand
+{
+    if (f)
+    {
+        QGraphicsOpacityEffect *e = new QGraphicsOpacityEffect(line_txt);
+        e->setOpacity(0.35);
+        line_txt->setGraphicsEffect(e);
+    }
+    else line_txt->setGraphicsEffect(0);
+}
 void HvTxIn::SetFont(QFont f)
 {
     rb_tx->setFont(f);
@@ -2883,6 +2894,7 @@ void HvTxW::SetRptRsqSettings()
     } //default is -> QSizePolicy::MinimumExpanding      GrowFlag | ExpandFlag
     cb_hound->setHidden(cb_msh->isHidden() || f_multi_answer_mod); // ON6DP: FT8, standard mode only
     if (cb_hound->isHidden() && cb_hound->isChecked()) cb_hound->setChecked(false);
+    RefreshHoundDim();
     setSizePolicy(spol_w); //cb_zap->setSizePolicy(QSizePolicy::Fixed,QSizePolicy::Fixed);
 }
 void HvTxW::SetEnabledRbBtTx(bool f)
@@ -3872,7 +3884,8 @@ void HvTxW::RefreshMultiAnswerModAndASeq()
     RfreshDxParm();//2.66  from mode and MAM flag=f_multi_answer_mod
 }
 void HvTxW::MshfChanget(bool)//2.76
-{    	
+{
+    RefreshHoundDim(); // ON6DP    	
     uint8_t mshf = 0;//static uint8_t id_mshf = 10; //0=0,0 1=1,0 2=0,1
     if (s_cont_type<2 && (f_multi_answer_mod_std || !f_multi_answer_mod) && cb_msh->isChecked()) mshf = 1;
     if (f_multi_answer_mod && !f_multi_answer_mod_std && cb_msf->isChecked() && !prev_frest_) mshf = 2; //rb_tx_fi->isChecked() &&
@@ -5301,9 +5314,23 @@ void HvTxW::SetHoundTxNow(double f) // ON6DP
 {
     hound_tx_now = f;
 }
+void HvTxW::RefreshHoundDim() // ON6DP: a Hound only sends the call with grid (Tx1) and R+report (Tx3)
+{
+    static int prev = -1;
+    int dim = 0;
+    if (s_mode==11 && !f_multi_answer_mod && (cb_hound->isChecked() || cb_msh->isChecked())) dim = 1;
+    if (dim == prev) return;
+    prev = dim;
+    for (int i = 0; i<count_tx_widget; i++)
+    {
+        HvTxIn *TempHvTxIn = (HvTxIn*)V_l->itemAt(i)->widget();
+        TempHvTxIn->SetDim(dim==1 && i!=0 && i!=2);
+    }
+}
 void HvTxW::HoundChanged(bool f) // ON6DP
 {
     hound_tx_saved = 0.0;
+    RefreshHoundDim();
     if (!f)
     {
         cb_hound->setStyleSheet("");

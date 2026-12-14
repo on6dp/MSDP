@@ -91,6 +91,7 @@ public:
     void SetEnabledRbBtTx(bool f);
     void SetEnabledBtTx(bool f);
     void SetFont(QFont);
+    void SetDim(bool); // ON6DP: greyed look for a message that this mode never sends
 
 public slots:
     void rb_clicked();
@@ -444,6 +445,7 @@ private slots:
     void SetHisCalls(QStringList);
     void MshfChanget(bool);//2.76
     void HoundChanged(bool);  // ON6DP
+    void RefreshHoundDim();   // ON6DP
     void UpdateFlexMeter(bool,bool,double,double,bool);
 
 private:

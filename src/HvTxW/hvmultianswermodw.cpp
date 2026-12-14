@@ -2104,6 +2104,7 @@ void MultiAnswerModW::SetMAStd(bool f)
 {
     f_multi_answer_mod_std = f;
     RefreshLRestrict();
+    RefreshMsdpMsgs(); // ON6DP
     CbCQChanged("");
     QStringList l;
     l.clear();
@@ -2369,11 +2370,17 @@ void MultiAnswerModW::RefreshMsdpMsgs() // ON6DP
     for (int i = 0; i < l.count(); ++i)
     {
         QString t = QString::number(i+1)+"&nbsp;&nbsp;"+l.at(i).toHtmlEscaped();
-        if (i == act) s += "<span style=\"font-weight:bold;color:"+col+";\">&#9654; "+t+"</span><br>";
+        bool grey = false; // a Fox never sends the call with grid nor R+report; a Super Fox sends one combined signal
+        if (!f_multi_answer_mod_std && (i == 0 || i == 2)) grey = true;
+        if (id_mshf == 2 && i < 4) grey = true;
+        if (i == act && id_mshf != 2) s += "<span style=\"font-weight:bold;color:"+col+";\">&#9654; "+t+"</span><br>";
+        else if (grey) s += "<span style=\"color:#808080;\">&nbsp;&nbsp;&nbsp;&nbsp;"+t+"</span><br>";
         else s += "&nbsp;&nbsp;&nbsp;&nbsp;"+t+"<br>";
     }
     QString on_air = current_msg;
-    s += "<b>TX :</b> "+on_air.toHtmlEscaped().replace("#","<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;");
+    if (id_mshf == 2) s += "<b>Super Fox :</b> ";
+    else s += "<b>TX :</b> ";
+    s += QString("")+on_air.toHtmlEscaped().replace("#","<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;");
     lab_msdp_msgs->setText(s);
 }
 void MultiAnswerModW::SetTxRxMsg(bool f)
