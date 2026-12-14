@@ -469,11 +469,17 @@ MultiAnswerModW::MultiAnswerModW(bool f,QWidget * parent )
 
     QWidget *now_work =new QWidget();
     LsNow = new ListA(1,dsty);
-    QVBoxLayout *V_ln = new QVBoxLayout();
+    QHBoxLayout *V_ln = new QHBoxLayout(); // ON6DP: list on the left, messages of the QSO on the right
     V_ln->setContentsMargins (0, 0, 0, 0);
-    V_ln->setSpacing(0);
+    V_ln->setSpacing(6);
     now_work->setLayout(V_ln);
     V_ln->addWidget(LsNow);
+    lab_msdp_msgs = new QLabel();
+    lab_msdp_msgs->setTextFormat(Qt::RichText);
+    lab_msdp_msgs->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+    lab_msdp_msgs->setMinimumWidth(60);
+    lab_msdp_msgs->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Ignored);
+    V_ln->addWidget(lab_msdp_msgs,1);
 
     QWidget *settings =new QWidget();
 
@@ -1704,6 +1710,7 @@ void MultiAnswerModW::gen_msg()
         if ((s_mode==11 || s_mode==13 || s_mode==18 || allq65) && f_auto_on && SBslots->valueS()==1) emit MamEmitMessage(current_msg,false,true,true);
         else emit MamEmitMessage(current_msg,false,false,true); //qDebug()<<"Msg="<<current_msg.size();
     }
+    RefreshMsdpMsgs(); // ON6DP
 }
 void MultiAnswerModW::SetSFMATxAll()//2.76sf
 {
@@ -2320,6 +2327,42 @@ void MultiAnswerModW::UseFreeCq()
     BlockFrreCq(false);
     SetSFMATxAll();//2.76sf
     if (LsNow->GetRowCount()<=0) gen_msg();//need to upd CQ
+}
+void MultiAnswerModW::RefreshMsdpMsgs() // ON6DP
+{
+    if (list_macros.count() < 2) return;
+    QString my = list_macros.at(0);
+    QString g4 = list_macros.at(1).mid(0,4);
+    QString col = dsty ? "#00dc00" : "#007800";
+    int act = 4; // CQ
+    QStringList l;
+    int rwc = LsNow->GetRowCount() - s_count_nw_i3b;
+    QString head = "CQ";
+    if (rwc > 0)
+    {
+        QString his = LsNow->model.item(0,0)->text();
+        QString rpt = LsNow->model.item(0,1)->text();
+        int id = LsNow->model.item(0,7)->text().toInt();
+        if (id <= 0) act = 0;
+        else if (id == 1) act = 1;
+        else if (id == 2) act = 2;
+        else act = 3;
+        head = "QSO : "+his;
+        if (rwc > 1) head += "  (+"+QString::number(rwc-1)+")";
+        l << his+" "+my+" "+g4 << his+" "+my+" "+rpt << his+" "+my+" R"+rpt << his+" "+my+" RR73";
+    }
+    else l << "... "+my+" "+g4 << "... "+my+" -00" << "... "+my+" R-00" << "... "+my+" RR73";
+    l << "CQ "+my+" "+g4;
+    QString s = "<b>"+head.toHtmlEscaped()+"</b><br>";
+    for (int i = 0; i < l.count(); ++i)
+    {
+        QString t = QString::number(i+1)+"&nbsp;&nbsp;"+l.at(i).toHtmlEscaped();
+        if (i == act) s += "<span style=\"font-weight:bold;color:"+col+";\">&#9654; "+t+"</span><br>";
+        else s += "&nbsp;&nbsp;&nbsp;&nbsp;"+t+"<br>";
+    }
+    QString on_air = current_msg;
+    s += "<b>TX :</b> "+on_air.toHtmlEscaped().replace("#","<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;");
+    lab_msdp_msgs->setText(s);
 }
 void MultiAnswerModW::SetTxRxMsg(bool f)
 {

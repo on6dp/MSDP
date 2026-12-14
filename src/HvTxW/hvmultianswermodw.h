@@ -81,6 +81,8 @@ protected:
 
 };
 
+#include <QLabel>
+#include <QHBoxLayout>
 #include <QSpinBox>
 #include <QComboBox>
 #include <QPushButton>
@@ -272,6 +274,8 @@ private:
     QString t_list_i3b[MAXSL+5]; //max slots 5
 
     QString current_msg;
+    QLabel *lab_msdp_msgs;      // ON6DP: the messages of the QSO in progress, shown beside the "Now" list
+    void RefreshMsdpMsgs();
     bool f_km_mi;
     bool allq65;
     int s_mode;
