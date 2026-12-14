@@ -15,7 +15,7 @@ ListA::ListA(int ident,bool f,QWidget *parent)
 {
     dsty = f;
     setMinimumSize(50,50);
-    this->setMaximumWidth(440);
+    this->setMaximumWidth(560); // ON6DP: was 440
     //setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Ignored);
     //qDebug()<<this->sizePolicy().horizontalPolicy()<<this->sizePolicy().verticalPolicy();
 
@@ -473,13 +473,19 @@ MultiAnswerModW::MultiAnswerModW(bool f,QWidget * parent )
     V_ln->setContentsMargins (0, 0, 0, 0);
     V_ln->setSpacing(6);
     now_work->setLayout(V_ln);
-    V_ln->addWidget(LsNow);
+    V_ln->addWidget(LsNow,3);
     lab_msdp_msgs = new QLabel();
+    {
+        QFont fm = font();
+        fm.setBold(true);
+        fm.setPointSize(fm.pointSize()+2);
+        lab_msdp_msgs->setFont(fm);
+    }
     lab_msdp_msgs->setTextFormat(Qt::RichText);
     lab_msdp_msgs->setAlignment(Qt::AlignLeft | Qt::AlignTop);
-    lab_msdp_msgs->setMinimumWidth(60);
+    lab_msdp_msgs->setMinimumWidth(240);
     lab_msdp_msgs->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Ignored);
-    V_ln->addWidget(lab_msdp_msgs,1);
+    V_ln->addWidget(lab_msdp_msgs,2);
 
     QWidget *settings =new QWidget();
 
@@ -754,6 +760,12 @@ MultiAnswerModW::~MultiAnswerModW()
 }
 void MultiAnswerModW::SetFont(QFont f)
 {
+    {   // ON6DP: the messages panel follows the chosen font, bold and 2 pt larger
+        QFont fm = f;
+        fm.setBold(true);
+        fm.setPointSize(f.pointSize()+2);
+        lab_msdp_msgs->setFont(fm);
+    }
     setFont(f);
     LsNow->SetFont(f);
     LsQueue->SetFont(f);
