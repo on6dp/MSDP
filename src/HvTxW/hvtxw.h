@@ -299,6 +299,7 @@ public slots:
 	void SetTxActive(int);
     void SetFont(QFont);
     void SetFreqTxW(double f);
+    void SetHoundTxNow(double f); // ON6DP
     void SetLogQsoStartDtEqEndDt(bool f);
     void SetFreqGlobalFromRigCat(QString);
     void SetModeGlobalFromRigCat(QString);
@@ -391,6 +392,7 @@ signals:
     void EmitRxToTx(bool);//2.63
     void EmitLockTxrx(bool);
     void EmitFreqTxW(double);
+    void EmitHoundTxFreq(double); // ON6DP: moves the TX frequency only
     void EmitQSOProgress(int);
     void EmitFreqGlobalToDec(QString);//2.76.5
     void EmitMAMCalls(QStringList);
@@ -441,6 +443,7 @@ private slots:
     void SetQrgActiveId(int);//2.60
     void SetHisCalls(QStringList);
     void MshfChanget(bool);//2.76
+    void HoundChanged(bool);  // ON6DP
     void UpdateFlexMeter(bool,bool,double,double,bool);
 
 private:
@@ -611,6 +614,9 @@ private:
     QCheckBox *cb_sh_rpt;
     QCheckBox *cb_swl;
     QCheckBox *cb_msh;//2.76
+    QCheckBox *cb_hound;      // ON6DP: classic Fox/Hound, Hound side
+    double hound_tx_now;
+    double hound_tx_saved;
     QCheckBox *cb_msf;//2.76
     HvTxRxEqual *pb_tx_to_rx;
     HvTxRxEqual *pb_rx_to_tx;//2.63

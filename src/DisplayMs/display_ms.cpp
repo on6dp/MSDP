@@ -320,6 +320,13 @@ void DisplayMs::SetFreqExternal(double frq)
     setVDispFreqScale(s_start,s_stop);
     SaveFT8RxTxFreq();
 }
+void DisplayMs::SetTxFreqExternal(double frq) // ON6DP: TX frequency only (Hound)
+{
+    vd_tx_freq = frq;
+    SetVDTxFreq();
+    setVDispFreqScale(s_start,s_stop);
+    SaveFT8RxTxFreq();
+}
 void DisplayMs::SetLockTxrx(bool f)
 {
     f_lock_txrx = f; //if (f_lock_txrx) SetTxToRx(true);// true  fictive

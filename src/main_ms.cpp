@@ -820,6 +820,8 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
 
     connect(THvTxW, SIGNAL(EmitLockTxrx(bool)), MainDisplay, SLOT(SetLockTxrx(bool)));
     connect(THvTxW, SIGNAL(EmitFreqTxW(double)), MainDisplay, SLOT(SetFreqExternal(double)));
+    connect(THvTxW, SIGNAL(EmitHoundTxFreq(double)), MainDisplay, SLOT(SetTxFreqExternal(double))); // ON6DP
+    connect(MainDisplay, SIGNAL(EmitVDTxFreq(double)), THvTxW, SLOT(SetHoundTxNow(double))); // ON6DP
     connect(TDecodeList1, SIGNAL(EmitFreqDecListClick(double)), THvTxW, SLOT(SetFreqTxW(double)));
     connect(TDecodeList2, SIGNAL(EmitFreqDecListClick(double)), THvTxW, SLOT(SetFreqTxW(double)));
 

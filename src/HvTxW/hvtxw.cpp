@@ -4,6 +4,7 @@
  */
 #define _BANDS_H_
 #define _FREQTOBAND_H_
+#include <QDateTime>
 #include "hvtxw.h"
 #include "../config_str_color.h"
 #include "config_rpt_all.h"
@@ -593,6 +594,15 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     cb_msf->setHidden(true);
     cb_msf->setEnabled(false);
     connect(cb_msh,SIGNAL(toggled(bool)),this,SLOT(MshfChanget(bool)));
+    // ON6DP: Hound side of the classic FT8 Fox/Hound (DXpedition) mode
+    cb_hound = new QCheckBox("Hound");
+    cb_hound->setChecked(false);
+    cb_hound->setHidden(true);
+    hound_tx_now = 0.0;
+    hound_tx_saved = 0.0;
+    cb_hound->setToolTip((lid==11) ? QString::fromUtf8("Hound (Fox/Hound classique) : appel en TX (15/45) au-dessus de 1000 Hz ; quand le Fox envoie le rapport, le TX passe sur la fr\303\251quence du Fox pour le R+rapport, puis revient apr\303\250s son RR73.")
+                           : QString("Hound (classic Fox/Hound): calls in TX (15/45) above 1000 Hz; when the Fox sends the report, TX moves to the Fox frequency for R+report, and comes back after his RR73."));
+    connect(cb_hound,SIGNAL(toggled(bool)),this,SLOT(HoundChanged(bool)));
     connect(cb_msf,SIGNAL(toggled(bool)),this,SLOT(MshfChanget(bool)));
     
     QHBoxLayout *H_lsz = new QHBoxLayout();
@@ -602,6 +612,7 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     H_lsz->addWidget(TQueuedCall);
     H_lsz->addWidget(sb_txsn_v2);        
     H_lsz->addWidget(cb_msh);
+    H_lsz->addWidget(cb_hound);
     H_lsz->addWidget(cb_msf);    
     //f_vsf_ = false;//2.76sf for remove
     
@@ -2869,6 +2880,8 @@ void HvTxW::SetRptRsqSettings()
             sb_txsn->SetHidden(false);
         }        
     } //default is -> QSizePolicy::MinimumExpanding      GrowFlag | ExpandFlag
+    cb_hound->setHidden(cb_msh->isHidden() || f_multi_answer_mod); // ON6DP: FT8, standard mode only
+    if (cb_hound->isHidden() && cb_hound->isChecked()) cb_hound->setChecked(false);
     setSizePolicy(spol_w); //cb_zap->setSizePolicy(QSizePolicy::Fixed,QSizePolicy::Fixed);
 }
 void HvTxW::SetEnabledRbBtTx(bool f)
@@ -5283,6 +5296,24 @@ void HvTxW::AutoSeqLabPress()
 {
     count_73_auto_seq = 0;// reset 73
 }
+void HvTxW::SetHoundTxNow(double f) // ON6DP
+{
+    hound_tx_now = f;
+}
+void HvTxW::HoundChanged(bool f) // ON6DP
+{
+    hound_tx_saved = 0.0;
+    if (!f)
+    {
+        cb_hound->setStyleSheet("");
+        return;
+    }
+    cb_hound->setStyleSheet("QCheckBox{font-weight:bold;color:rgb(0,150,0);}");
+    if (cb_msh->isChecked()) cb_msh->setChecked(false); // not both Hound kinds at once
+    if (s_mode==11) rb_tx_se->setChecked(true);         // the Fox transmits in 00/30, the Hounds in 15/45
+    if (hound_tx_now > 0.0 && hound_tx_now < 1000.0)    // Hounds call above 1000 Hz
+        emit EmitHoundTxFreq((double)(1000 + 50*(int)(QDateTime::currentMSecsSinceEpoch()%37)));
+}
 void HvTxW::SetFreqTxW(double f)
 {
     if ((s_mode==11 || s_mode==13 || s_mode==18 || allq65) && f_multi_answer_mod) return;
@@ -5428,6 +5459,19 @@ void HvTxW::SetTextForAutoSeq(QStringList list_in)
                         my_tx_rpt = list_in.at(1);
                         double his_freq = (double)list_in.at(9).toInt();//2.73 Dist Country
                         emit EmitFreqTxW(his_freq);
+                        if (s_mode==11 && cb_hound->isChecked() && !f_multi_answer_mod) // ON6DP: Hound
+                        {
+                            if (!rpt_inmsg.isEmpty() && rpt_inmsg!="73" && rr73_inmsg.isEmpty())
+                            {   // the Fox gave my report: R+report goes on his frequency
+                                if (hound_tx_saved <= 0.0) hound_tx_saved = hound_tx_now;
+                                emit EmitHoundTxFreq(his_freq);
+                            }
+                            else if (!rr73_inmsg.isEmpty() && hound_tx_saved > 0.0)
+                            {   // QSO done: back to the calling frequency
+                                emit EmitHoundTxFreq(hound_tx_saved);
+                                hound_tx_saved = 0.0;
+                            }
+                        }
                     }
                     my_tx_rpt = MultiAnswerMod->TryFormatRPTtoRST(my_tx_rpt);//2.59
 
