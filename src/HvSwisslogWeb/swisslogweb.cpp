@@ -17,6 +17,7 @@
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QFormLayout>
+#include <QJsonArray>
 #include <QLineEdit>
 #include <QCheckBox>
 #include <QLabel>
@@ -93,9 +94,10 @@ void SwisslogWeb::Flush()
     req.setRawHeader("Authorization", "Bearer "+key.toUtf8());
     req.setHeader(QNetworkRequest::UserAgentHeader, "MSDP");
     busy_ = true;
-    QNetworkReply *reply = net_->post(req, lines.mid(0, sent).join('\n'));
+    const QList<QByteArray> batch = lines.mid(0, sent);
+    QNetworkReply *reply = net_->post(req, batch.join('\n'));
     QTimer::singleShot(30000, reply, &QNetworkReply::abort);
-    connect(reply, &QNetworkReply::finished, this, [this, reply, sent]
+    connect(reply, &QNetworkReply::finished, this, [this, reply, sent, batch]
             {
                 busy_ = false;
                 int code = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
@@ -121,6 +123,27 @@ void SwisslogWeb::Flush()
                                      "SWISSLOG Web : %1 ajouté(s), %2 déjà présent(s), %3 refusé(s)")
                                    .arg(obj.value("added").toInt()).arg(obj.value("duplicates").toInt())
                                    .arg(obj.value("rejected").toInt());
+                    if (obj.value("pending").toInt() > 0)
+                        last_status_ += T(" - %1 waiting on the server (no log open there)",
+                                          " - %1 en attente sur le serveur (aucun carnet ouvert)").arg(obj.value("pending").toInt());
+                    // a refused QSO is not lost: it is kept, with the reason given by the server
+                    QString why;
+                    const QJsonArray results = obj.value("results").toArray();
+                    QFile fr(s_pending_path.left(s_pending_path.size()-11)+"refused.adi"); // ms_swisslogweb_refused.adi
+                    for (int i = 0; i < results.size(); ++i)
+                    {
+                        const QJsonObject e = results.at(i).toObject();
+                        if (e.value("status").toString() != "rejected") continue;
+                        const int n = e.value("record").toInt()-1;
+                        const QString er = e.value("error").toString();
+                        if (why.isEmpty()) why = e.value("call").toString()+" : "+er;
+                        if (n >= 0 && n < batch.size() && (fr.isOpen() || fr.open(QIODevice::WriteOnly | QIODevice::Append)))
+                            fr.write("// "+er.toUtf8()+"\n"+batch.at(n)+"\n");
+                    }
+                    if (fr.isOpen()) fr.close();
+                    if (!why.isEmpty())
+                        last_status_ += "\n"+T("Refused: %1 (kept in settings\\ms_swisslogweb_refused.adi)",
+                                               "Refusé : %1 (gardé dans settings\\ms_swisslogweb_refused.adi)").arg(why);
                 }
                 else if (code == 401)
                     last_status_ = T("SWISSLOG Web: the key is refused - the QSO is kept and will be sent later",
@@ -128,7 +151,7 @@ void SwisslogWeb::Flush()
                 else
                     last_status_ = T("SWISSLOG Web: not sent (%1) - the QSO is kept and will be sent later",
                                      "SWISSLOG Web : non envoyé (%1) - le QSO est gardé et sera envoyé plus tard")
-                                   .arg(code != 0 ? QString::number(code) : err);
+                                   .arg(code != 0 ? QString::number(code)+" "+obj.value("error").toString() : err);
                 emit StatusChanged();
                 if (more) Flush();
             });
