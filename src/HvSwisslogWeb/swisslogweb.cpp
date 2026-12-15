@@ -18,6 +18,7 @@
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QJsonArray>
+#include <QDateTime>
 #include <QLineEdit>
 #include <QCheckBox>
 #include <QLabel>
@@ -63,7 +64,15 @@ int SwisslogWeb::Waiting() const
 }
 void SwisslogWeb::QueueAdif(QString adif)
 {
-    if (!settings_->value("Enabled", false).toBool()) return;
+    const QString now = QDateTime::currentDateTimeUtc().toString("hh:mm:ss");
+    if (!settings_->value("Enabled", false).toBool())
+    {
+        last_status_ = T("%1 UTC: a QSO was logged but sending is switched off", "%1 UTC : un QSO a été enregistré mais l'envoi est désactivé").arg(now);
+        emit StatusChanged();
+        return;
+    }
+    last_status_ = T("%1 UTC: QSO received from the log, sending...", "%1 UTC : QSO reçu du log, envoi en cours...").arg(now);
+    emit StatusChanged();
     // one record per line in the waiting file
     QByteArray rec = adif.replace("\r", "").replace("\n", " ").trimmed().toUtf8();
     if (rec.isEmpty()) return;
@@ -73,6 +82,11 @@ void SwisslogWeb::QueueAdif(QString adif)
         f.write(rec+"\n");
         f.close();
     }
+    else
+    {
+        last_status_ = T("The waiting file cannot be written: %1", "Impossible d'écrire le fichier d'attente : %1").arg(s_pending_path);
+        emit StatusChanged();
+    }
     Flush();
 }
 void SwisslogWeb::Flush()
@@ -81,7 +95,12 @@ void SwisslogWeb::Flush()
     QString key = settings_->value("Key").toString().trimmed();
     QString base = settings_->value("Url", sw_default_url).toString().trimmed();
     while (base.endsWith('/')) base.chop(1);
-    if (key.isEmpty() || base.isEmpty()) return;
+    if (key.isEmpty() || base.isEmpty())
+    {
+        last_status_ = T("SWISSLOG Web: address or key missing", "SWISSLOG Web : adresse ou clé manquante");
+        emit StatusChanged();
+        return;
+    }
     QList<QByteArray> lines = sw_read_lines(s_pending_path);
     if (lines.isEmpty())
     {
