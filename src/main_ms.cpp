@@ -124,6 +124,45 @@ void _ReadSSAndSet_()
     }
 }
 //// end Translation ////
+// ON6DP: progress of the current period, as in JTDX: green while receiving, red while transmitting
+#include <QPainter>
+#include <QTimer>
+#include <QDateTime>
+class MsdpPeriodBar : public QWidget
+{
+public:
+    MsdpPeriodBar(QWidget *parent = 0) : QWidget(parent), frac_(0.0), tx_(false), period_(15.0)
+    {
+        setFixedHeight(14);
+        setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
+    }
+    void SetState(double frac, bool tx, double period)
+    {
+        frac_ = frac;
+        tx_ = tx;
+        period_ = period;
+        update();
+    }
+protected:
+    void paintEvent(QPaintEvent *)
+    {
+        QPainter p(this);
+        p.fillRect(rect(), QColor(40,40,40));
+        int w = (int)(frac_*(double)width());
+        p.fillRect(0, 0, w, height(), tx_ ? QColor(215,35,35) : QColor(30,160,60));
+        QFont f = font();
+        f.setBold(true);
+        f.setPixelSize(11);
+        p.setFont(f);
+        p.setPen(QColor(255,255,255));
+        QString t = QString(tx_ ? "TX" : "RX")+"  "+QString::number(frac_*period_,'f',0)+" / "+QString::number(period_,'g',3)+" s";
+        p.drawText(rect(), Qt::AlignCenter, t);
+    }
+private:
+    double frac_;
+    bool tx_;
+    double period_;
+};
 Main_Ms::Main_Ms(QString inst0,QWidget * parent)
         : QWidget(parent)
 {
@@ -1755,6 +1794,20 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     V_mid->setContentsMargins(0,0,0,0);
     V_mid->setSpacing(0);
     V_mid->addLayout(H_status);
+    {
+        MsdpPeriodBar *period_bar = new MsdpPeriodBar();
+        V_mid->addWidget(period_bar);
+        QTimer *period_bar_timer = new QTimer(this);
+        connect(period_bar_timer, &QTimer::timeout, this, [this, period_bar]()
+        {
+            double per = period_time_sec;
+            if (per < 1.0) per = 15.0;
+            qint64 pms = (qint64)(per*1000.0);
+            qint64 now = getDateTime().toMSecsSinceEpoch() % pms; // with the DT correction of the program
+            period_bar->SetState((double)now/(double)pms, f_tx_busy, per);
+        });
+        period_bar_timer->start(100);
+    }
     V_mid->addWidget(W_mod_bt_sw);
     V_mid->addWidget(W_band_bt_sw);
     QWidget *W_bottom = new QWidget();
