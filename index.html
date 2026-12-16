@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSDP — MSHV avec la cascade de JTDX, pour FT8, FT4 et MSK144</title>
+<meta name="description" content="MSDP est la version d’ON6DP de MSHV (LZ2HV) : cascade de JTDX, souris comme dans JTDX, Multi Answer, Fox/Hound, panneau CallBook QRZ.com, SWISSLOG Web et score de contest en direct. Libre, sous Windows 10 et 11.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://msdp.op0p.be/">
+<link rel="alternate" hreflang="fr" href="https://msdp.op0p.be/"><link rel="alternate" hreflang="en" href="https://msdp.op0p.be/en/"><link rel="alternate" hreflang="nl" href="https://msdp.op0p.be/nl/"><link rel="alternate" hreflang="de" href="https://msdp.op0p.be/de/"><link rel="alternate" hreflang="x-default" href="https://msdp.op0p.be/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MSDP">
+<meta property="og:title" content="MSDP — MSHV avec la cascade de JTDX, pour FT8, FT4 et MSK144">
+<meta property="og:description" content="MSDP est la version d’ON6DP de MSHV (LZ2HV) : cascade de JTDX, souris comme dans JTDX, Multi Answer, Fox/Hound, panneau CallBook QRZ.com, SWISSLOG Web et score de contest en direct. Libre, sous Windows 10 et 11.">
+<meta property="og:url" content="https://msdp.op0p.be/">
+<meta property="og:image" content="https://msdp.op0p.be/img/og-fr.jpg">
+<meta property="og:image:alt" content="MSDP — MSHV avec la cascade de JTDX, pour FT8, FT4 et MSK144">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_BE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://msdp.op0p.be/img/og-fr.jpg">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<style>:root{--bg:#0b1018;--bg2:#0f1724;--card:#131d2c;--line:#24344c;--text:#e6edf6;--dim:#a8b6c8;--acc:#f5c542;--cyan:#6fd6ff;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600}
+a{color:var(--cyan)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(11,16,24,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.5px}
+.brand img{width:34px;height:34px;border-radius:8px}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.menu a{color:var(--dim);text-decoration:none;font-weight:700;font-size:14px;padding:6px 10px;border-radius:10px}
+nav.menu a:hover{color:var(--text);background:var(--card)}
+.langs{display:flex;gap:4px}
+.langs a{font-weight:800;font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:4px 8px}
+.langs a[aria-current]{color:#111;background:var(--acc);border-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;border-radius:12px;padding:11px 18px;border:2px solid var(--acc);color:#111;background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn.small{padding:6px 12px;font-size:14px;border-radius:10px}
+.hero{padding:42px 0 18px;background:radial-gradient(1200px 420px at 50% -80px,#1b3a66 0,transparent 70%)}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);border:1px solid #2b4f73;border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(28px,4.6vw,48px);line-height:1.12;margin:14px 0 12px;font-weight:900}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.2;margin:0 0 10px;font-weight:900}
+h3{font-size:18px;margin:2px 0 6px;font-weight:800}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--dim);max-width:880px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px}
+.facts{color:var(--dim);font-size:14px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{font-weight:800;font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px}
+figure{margin:22px 0 0}
+figure img{border-radius:var(--r);border:1px solid var(--line)}
+figcaption{color:var(--dim);font-size:14px;margin-top:8px;font-weight:700}
+section{padding:46px 0;border-top:1px solid #172233}
+section.alt{background:var(--bg2)}
+.intro{color:var(--dim);max-width:880px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card .tag{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);font-weight:800}
+.card p{margin:0;color:var(--dim);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:800;font-size:17px}
+details p{margin:8px 0 2px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media (max-width:820px){nav.menu{display:none}}
+@media (max-width:480px){header.top .wrap{gap:8px}.btn{padding:10px 14px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "MSDP", "alternateName": ["msdp.op0p.be"], "url": "https://msdp.op0p.be/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MSDP", "applicationCategory": "CommunicationApplication", "operatingSystem": "Windows 10, Windows 11", "description": "MSDP est la version d’ON6DP de MSHV (LZ2HV) : cascade de JTDX, souris comme dans JTDX, Multi Answer, Fox/Hound, panneau CallBook QRZ.com, SWISSLOG Web et score de contest en direct. Libre, sous Windows 10 et 11.", "url": "https://msdp.op0p.be/", "inLanguage": "fr", "downloadUrl": "https://github.com/on6dp/MSDP/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isBasedOn": "https://github.com/LZ2HV/MSHV", "image": "https://msdp.op0p.be/img/og-fr.jpg", "screenshot": "https://msdp.op0p.be/img/main.jpg", "author": {"@type": "Person", "name": "ON6DP"}, "sameAs": ["https://github.com/on6dp/MSDP"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "MSDP est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. MSDP est un logiciel libre distribué sous la licence GNU GPL v3, comme MSHV."}}, {"@type": "Question", "name": "Quelle différence avec MSHV ?", "acceptedAnswer": {"@type": "Answer", "text": "MSDP garde tout MSHV et ajoute la cascade et la souris de JTDX, des panneaux redimensionnables, Multi Answer en clair, l’option Hound, le panneau CallBook QRZ.com, l’envoi vers SWISSLOG Web et le score de contest en direct."}}, {"@type": "Question", "name": "Mon logiciel de log le reconnaît-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : vers les logiciels de log (UDP), PSK Reporter et dans l’ADIF, MSDP s’annonce encore comme « MSHV », par compatibilité."}}, {"@type": "Question", "name": "Faut-il un abonnement QRZ.com ?", "acceptedAnswer": {"@type": "Answer", "text": "Seulement pour le panneau CallBook, qui utilise l’abonnement XML Data de QRZ.com. Tout le reste fonctionne sans."}}, {"@type": "Question", "name": "Qui a écrit MSHV ?", "acceptedAnswer": {"@type": "Answer", "text": "Hrisimir Hristov, LZ2HV. MSHV, son code et son copyright restent les siens ; MSDP est la version d’ON6DP."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34"><span>MSDP</span></a>
+<nav class="menu" aria-label="Menu"><a href="#cascade">Cascade</a><a href="#trafic">Trafic</a><a href="#carnet">Carnet</a><a href="#installer">Installer</a><a href="#faq">Questions</a></nav>
+<div class="langs" role="navigation" aria-label="Langue"><a href="/" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/nl/" hreflang="nl" lang="nl">NL</a><a href="/de/" hreflang="de" lang="de">DE</a></div>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<span class="eyebrow">Logiciel radioamateur libre · Windows 10 / 11</span>
+<h1>MSDP : MSHV avec la cascade de JTDX</h1>
+<p class="lead">MSDP est la version d’ON6DP de MSHV, le logiciel de Hrisimir Hristov, LZ2HV, pour FT8, FT4, FT2, MSK144, Q65, JT65 et les autres modes numériques. Il garde tout MSHV et ajoute la cascade et la souris de JTDX, des panneaux à votre mesure, le carnet vers SWISSLOG Web et le score de contest en direct.</p>
+<div class="ctas"><a class="btn" href="https://github.com/on6dp/MSDP/releases/latest" rel="noopener">⬇ Télécharger MSDP</a><a class="btn ghost" href="https://github.com/on6dp/MSDP" rel="noopener">Code source sur GitHub</a></div>
+<p class="facts">Gratuit et libre (GNU GPL v3) · installateur Windows 64 bits, sans droits administrateur · le numéro de version augmente à chaque changement</p>
+<ul class="chips"><li>FT8</li><li>FT4</li><li>FT2</li><li>MSK144</li><li>Q65</li><li>JT65</li><li>PI4</li><li>FSK441</li><li>ISCAT</li><li>JTMS</li><li>JT6M</li></ul>
+<figure><img src="/img/main.jpg" srcset="/img/main-800.jpg 800w, /img/main.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="900" alt="MSDP en FT8 : la cascade de JTDX en haut, les décodages de la bande et de votre fréquence, les messages en gras en bas."><figcaption>MSDP en FT8 : la cascade de JTDX en haut, les décodages de la bande et de votre fréquence, les messages en gras en bas.</figcaption></figure>
+</div></div>
+
+<section id="cascade"><div class="wrap">
+<h2>La cascade de JTDX</h2><p class="intro">La cascade de MSDP a la définition de celle de JTDX : on y voit les signaux faibles et serrés que la cascade d’origine étalait.</p>
+<figure><img src="/img/wf.jpg" srcset="/img/wf-800.jpg 800w, /img/wf.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="333" alt="La cascade : fond bleu, signaux jaunes puis rouges, comme dans JTDX." loading="lazy" decoding="async"><figcaption>La cascade : fond bleu, signaux jaunes puis rouges, comme dans JTDX.</figcaption></figure>
+<div class="grid"><div class="card"><div class="tag">Cascade</div><h3>La finesse de JTDX</h3><p>Chaque ligne est une FFT de 16384 points du son le plus récent (cases de 0,73 Hz), sous une fenêtre gaussienne glissante.</p></div><div class="card"><div class="tag">Cascade</div><h3>2340 colonnes</h3><p>Environ 1,4 Hz par colonne sur 3200 Hz, au lieu de 780 colonnes étirées. Élargissez la fenêtre pour toutes les voir.</p></div><div class="card"><div class="tag">Cascade</div><h3>Les couleurs de JTDX</h3><p>Bruit de fond aplani, 25 dB de palette au-dessus. La palette de MSHV reste dans le menu Palette.</p></div><div class="card"><div class="tag">Souris</div><h3>Comme dans JTDX</h3><p>Bouton gauche : fréquence de réception. Bouton droit : fréquence d’émission. Ctrl + clic droit : réception et décodage.</p></div></div>
+</div></section>
+
+<section id="fenetre" class="alt"><div class="wrap">
+<h2>Une fenêtre à votre mesure</h2><p class="intro">Chaque partie de la fenêtre se règle à la souris, et MSDP retient vos réglages.</p>
+<div class="grid"><div class="card"><div class="tag">Fenêtre</div><h3>Panneaux redimensionnables</h3><p>Les quatre panneaux du bas et les deux listes de décodage se règlent avec des poignées. Les tailles sont mémorisées.</p></div><div class="card"><div class="tag">Fenêtre</div><h3>Hauteur de la cascade</h3><p>Une poignée règle la hauteur de la cascade, comme vous la voulez.</p></div><div class="card"><div class="tag">Émission</div><h3>Messages lisibles</h3><p>Les messages Tx1 à Tx7 sont plus grands et en gras. Le niveau d’émission se règle à côté du niveau de réception.</p></div><div class="card"><div class="tag">Séquence</div><h3>Les noms de JTDX</h3><p>AutoSeq, TX (0/30) et TX (15/45), avec une bulle d’aide sur chaque commande.</p></div></div>
+</div></section>
+
+<section id="trafic"><div class="wrap">
+<h2>Le trafic</h2><p class="intro">MSDP garde tous les modes de MSHV et rend le trafic à plusieurs plus lisible.</p>
+<figure><img src="/img/multi.jpg" srcset="/img/multi-800.jpg 800w, /img/multi.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="585" alt="Multi Answer : les messages de chaque QSO en cours restent visibles." loading="lazy" decoding="async"><figcaption>Multi Answer : les messages de chaque QSO en cours restent visibles.</figcaption></figure>
+<div class="grid"><div class="card"><div class="tag">FT8</div><h3>Multi Answer</h3><p>Écrit en toutes lettres, avec des listes plus larges et les messages de chaque QSO en cours.</p></div><div class="card"><div class="tag">DXpédition</div><h3>Fox / Hound</h3><p>L’option Hound du mode Fox/Hound classique de FT8. Les messages jamais envoyés par un Hound ou un Fox sont grisés.</p></div><div class="card"><div class="tag">Modes</div><h3>Tous ceux de MSHV</h3><p>FT8, FT4, FT2, MSK144, Q65, JT65, PI4, FSK441, ISCAT, JTMS, JT6M.</p></div></div>
+</div></section>
+
+<section id="carnet" class="alt"><div class="wrap">
+<h2>Carnet et contests</h2><p class="intro">Les QSO partent où il faut, sans logiciel de plus.</p>
+<figure><img src="/img/callbook.jpg" srcset="/img/callbook-800.jpg 800w, /img/callbook.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="258" alt="Le panneau CallBook (QRZ.com) à côté des messages." loading="lazy" decoding="async"><figcaption>Le panneau CallBook (QRZ.com) à côté des messages.</figcaption></figure>
+<div class="grid"><div class="card"><div class="tag">QRZ.com</div><h3>Panneau CallBook</h3><p>Nom, adresse, localité, pays, locator, QSL manager et e-mail de la station, depuis QRZ.com (abonnement XML Data).</p></div><div class="card"><div class="tag">Carnet</div><h3>SWISSLOG Web</h3><p>Chaque QSO enregistré part vers SWISSLOG Web avec ces informations. Sans Internet, il attend et part avec le suivant.</p></div><div class="card"><div class="tag">Contest</div><h3>Score en direct</h3><p>Le score part vers le Contest Online ScoreBoard. Six contests calculés par MSDP : WW Digi, FT4 DX, FT8 DX, FT Challenge, ARRL International Digital, CQ WW VHF.</p></div></div>
+<figure><img src="/img/score.jpg" srcset="/img/score-800.jpg 800w, /img/score.jpg 977w" sizes="(max-width: 1180px) 100vw, 1148px" width="977" height="557" alt="Le Score Board de contest (menu Fichier)." loading="lazy" decoding="async"><figcaption>Le Score Board de contest (menu Fichier).</figcaption></figure>
+</div></section>
+
+<section id="installer"><div class="wrap">
+<h2>Installer MSDP</h2><p class="intro">MSDP s’installe sous Windows 10 et 11 (64 bits), depuis la page Releases de GitHub.</p>
+<div class="grid"><div class="card"><div class="tag">1</div><h3>Télécharger</h3><p>Prenez l’installateur de la dernière version sur GitHub.</p></div><div class="card"><div class="tag">2</div><h3>Installer</h3><p>L’installateur ne demande pas de droits administrateur : MSDP va dans votre dossier utilisateur.</p></div><div class="card"><div class="tag">3</div><h3>Régler</h3><p>Carte son, CAT et indicatif se règlent comme dans MSHV.</p></div></div>
+<div class="ctas"><a class="btn" href="https://github.com/on6dp/MSDP/releases/latest" rel="noopener">⬇ Télécharger MSDP</a><a class="btn ghost" href="https://github.com/on6dp/MSDP" rel="noopener">Code source sur GitHub</a></div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<details><summary>MSDP est-il gratuit ?</summary><p>Oui. MSDP est un logiciel libre distribué sous la licence GNU GPL v3, comme MSHV.</p></details><details><summary>Quelle différence avec MSHV ?</summary><p>MSDP garde tout MSHV et ajoute la cascade et la souris de JTDX, des panneaux redimensionnables, Multi Answer en clair, l’option Hound, le panneau CallBook QRZ.com, l’envoi vers SWISSLOG Web et le score de contest en direct.</p></details><details><summary>Mon logiciel de log le reconnaît-il ?</summary><p>Oui : vers les logiciels de log (UDP), PSK Reporter et dans l’ADIF, MSDP s’annonce encore comme « MSHV », par compatibilité.</p></details><details><summary>Faut-il un abonnement QRZ.com ?</summary><p>Seulement pour le panneau CallBook, qui utilise l’abonnement XML Data de QRZ.com. Tout le reste fonctionne sans.</p></details><details><summary>Qui a écrit MSHV ?</summary><p>Hrisimir Hristov, LZ2HV. MSHV, son code et son copyright restent les siens ; MSDP est la version d’ON6DP.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<span><b>MSDP par ON6DP, d’après MSHV de LZ2HV · GNU GPL v3</b> · <a href="https://github.com/on6dp/MSDP" rel="noopener">github.com/on6dp/MSDP</a> · <a href="https://github.com/LZ2HV/MSHV" rel="noopener">MSHV de LZ2HV</a></span>
+<span class="langs"><a href="/" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/nl/" hreflang="nl" lang="nl">NL</a><a href="/de/" hreflang="de" lang="de">DE</a></span>
+</div></footer>
+</body>
+</html>
