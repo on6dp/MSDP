@@ -57,6 +57,7 @@ figure{margin:22px 0 0}
 figure img{border-radius:var(--r);border:1px solid var(--line)}
 figcaption{color:var(--dim);font-size:14px;margin-top:8px;font-weight:700}
 section{padding:46px 0;border-top:1px solid #172233}
+section{scroll-margin-top:62px}
 section.alt{background:var(--bg2)}
 .intro{color:var(--dim);max-width:880px;margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
@@ -68,16 +69,22 @@ summary{cursor:pointer;font-weight:800;font-size:17px}
 details p{margin:8px 0 2px;color:var(--dim)}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.vid{position:relative;display:block;margin-top:22px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vid .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(11,16,24,.82);border:3px solid var(--acc);display:flex;align-items:center;justify-content:center}
+.vid .play:before{content:"";margin-left:8px;border-left:30px solid var(--acc);border-top:19px solid transparent;border-bottom:19px solid transparent}
+.vid:hover .play{background:rgba(11,16,24,.95)}
 @media (max-width:820px){nav.menu{display:none}}
 @media (max-width:480px){header.top .wrap{gap:8px}.btn{padding:10px 14px}}</style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MSDP", "applicationCategory": "CommunicationApplication", "operatingSystem": "Windows 10, Windows 11", "description": "MSDP is ON6DP’s version of MSHV (LZ2HV): JTDX waterfall, mouse as in JTDX, Multi Answer, Fox/Hound, QRZ.com CallBook panel, SWISSLOG Web and live contest score. Free software for Windows 10 and 11.", "url": "https://msdp.op0p.be/en/", "inLanguage": "en", "downloadUrl": "https://github.com/on6dp/MSDP/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isBasedOn": "https://github.com/LZ2HV/MSHV", "image": "https://msdp.op0p.be/img/og-en.jpg", "screenshot": "https://msdp.op0p.be/img/main.jpg", "author": {"@type": "Person", "name": "ON6DP"}, "sameAs": ["https://github.com/on6dp/MSDP"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is MSDP free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. MSDP is free software under the GNU GPL v3 licence, like MSHV."}}, {"@type": "Question", "name": "How is it different from MSHV?", "acceptedAnswer": {"@type": "Answer", "text": "MSDP keeps all of MSHV and adds the JTDX waterfall and mouse, resizable panels, Multi Answer in full, the Hound option, the QRZ.com CallBook panel, sending to SWISSLOG Web and the live contest score."}}, {"@type": "Question", "name": "Will my logging program recognise it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: to logging programs (UDP), PSK Reporter and in ADIF, MSDP still announces itself as “MSHV”, for compatibility."}}, {"@type": "Question", "name": "Do I need a QRZ.com subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Only for the CallBook panel, which uses the QRZ.com XML Data subscription. Everything else works without it."}}, {"@type": "Question", "name": "Who wrote MSHV?", "acceptedAnswer": {"@type": "Answer", "text": "Hrisimir Hristov, LZ2HV. MSHV, its code and its copyright remain his; MSDP is ON6DP’s version."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "MSDP — The presentation video", "description": "3 min 50: MSDP in FT8 on the QO-100 satellite, the JTDX waterfall, the window, operating, the logbook and installation. Narration in French, with English, Dutch, German and French subtitles.", "thumbnailUrl": "https://msdp.op0p.be/img/video-en.jpg", "uploadDate": "2026-12-16", "duration": "PT3M50S", "inLanguage": "fr", "embedUrl": "https://www.youtube-nocookie.com/embed/3rf1u6bhEgs", "url": "https://www.youtube.com/watch?v=3rf1u6bhEgs"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="/en/"><img src="/img/icon-192.png" alt="" width="34" height="34"><span>MSDP</span></a>
-<nav class="menu" aria-label="Menu"><a href="#cascade">Waterfall</a><a href="#trafic">Operating</a><a href="#carnet">Logbook</a><a href="#installer">Install</a><a href="#faq">FAQ</a></nav>
+<nav class="menu" aria-label="Menu"><a href="#video">Video</a><a href="#cascade">Waterfall</a><a href="#trafic">Operating</a><a href="#carnet">Logbook</a><a href="#installer">Install</a><a href="#faq">FAQ</a></nav>
 <div class="langs" role="navigation" aria-label="Language"><a href="/" hreflang="fr" lang="fr">FR</a><a href="/en/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/nl/" hreflang="nl" lang="nl">NL</a><a href="/de/" hreflang="de" lang="de">DE</a></div>
 </div></header>
 <main>
@@ -91,37 +98,44 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 <figure><img src="/img/main.jpg" srcset="/img/main-800.jpg 800w, /img/main.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="900" alt="MSDP in FT8: the JTDX waterfall on top, decodes for the band and your frequency, bold messages at the bottom."><figcaption>MSDP in FT8: the JTDX waterfall on top, decodes for the band and your frequency, bold messages at the bottom.</figcaption></figure>
 </div></div>
 
-<section id="cascade"><div class="wrap">
+<section id="video"><div class="wrap">
+<h2>The presentation video</h2><p class="intro">3 min 50: MSDP in FT8 on the QO-100 satellite, the JTDX waterfall, the window, operating, the logbook and installation. Narration in French, with English, Dutch, German and French subtitles.</p>
+<a class="vid" href="https://www.youtube.com/watch?v=3rf1u6bhEgs" rel="noopener" data-v="3rf1u6bhEgs" data-q="autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref=en&hl=en" aria-label="Play the video"><img src="/img/video-en.jpg" width="1280" height="720" alt="The presentation video" loading="lazy" decoding="async"><span class="play"></span></a>
+<p class="facts"><a href="https://www.youtube.com/watch?v=3rf1u6bhEgs" rel="noopener">Watch on YouTube ↗</a></p>
+<script>document.querySelectorAll('.vid').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?'+a.dataset.q;f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;a.replaceChildren(f);a.removeAttribute('href');});});</script>
+</div></section>
+
+<section id="cascade" class="alt"><div class="wrap">
 <h2>The JTDX waterfall</h2><p class="intro">The MSDP waterfall has the definition of the JTDX one: weak and close signals show up where the original waterfall smeared them.</p>
 <figure><img src="/img/wf.jpg" srcset="/img/wf-800.jpg 800w, /img/wf.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="333" alt="The waterfall: blue background, yellow then red signals, as in JTDX." loading="lazy" decoding="async"><figcaption>The waterfall: blue background, yellow then red signals, as in JTDX.</figcaption></figure>
 <div class="grid"><div class="card"><div class="tag">Waterfall</div><h3>JTDX definition</h3><p>Each line is a 16384-point FFT of the most recent audio (0.73 Hz bins), under a sliding Gaussian window.</p></div><div class="card"><div class="tag">Waterfall</div><h3>2340 columns</h3><p>About 1.4 Hz per column over 3200 Hz, instead of 780 stretched columns. Widen the window to see them all.</p></div><div class="card"><div class="tag">Waterfall</div><h3>JTDX colours</h3><p>Flattened noise floor, 25 dB of palette above it. The MSHV palette is still in the Palette menu.</p></div><div class="card"><div class="tag">Mouse</div><h3>As in JTDX</h3><p>Left button: receive frequency. Right button: transmit frequency. Ctrl + right click: receive and decode.</p></div></div>
 </div></section>
 
-<section id="fenetre" class="alt"><div class="wrap">
+<section id="fenetre"><div class="wrap">
 <h2>A window that fits you</h2><p class="intro">Every part of the window can be sized with the mouse, and MSDP remembers your settings.</p>
 <div class="grid"><div class="card"><div class="tag">Window</div><h3>Resizable panels</h3><p>The four bottom panels and the two decode lists are sized with handles. The sizes are remembered.</p></div><div class="card"><div class="tag">Window</div><h3>Waterfall height</h3><p>A handle sets the waterfall height the way you like it.</p></div><div class="card"><div class="tag">Transmit</div><h3>Readable messages</h3><p>Messages Tx1 to Tx7 are larger and in bold. The TX level slider sits beside the RX level slider.</p></div><div class="card"><div class="tag">Sequence</div><h3>JTDX names</h3><p>AutoSeq, TX (0/30) and TX (15/45), with a tooltip on each control.</p></div></div>
 </div></section>
 
-<section id="trafic"><div class="wrap">
+<section id="trafic" class="alt"><div class="wrap">
 <h2>Operating</h2><p class="intro">MSDP keeps every MSHV mode and makes busy operating easier to follow.</p>
 <figure><img src="/img/multi.jpg" srcset="/img/multi-800.jpg 800w, /img/multi.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="585" alt="Multi Answer: the messages of each QSO in progress stay visible." loading="lazy" decoding="async"><figcaption>Multi Answer: the messages of each QSO in progress stay visible.</figcaption></figure>
 <div class="grid"><div class="card"><div class="tag">FT8</div><h3>Multi Answer</h3><p>Written in full, with wider lists and the messages of each QSO in progress.</p></div><div class="card"><div class="tag">DXpedition</div><h3>Fox / Hound</h3><p>The Hound option of the classic FT8 Fox/Hound mode. Messages never sent by a Hound or a Fox are greyed.</p></div><div class="card"><div class="tag">Modes</div><h3>All of MSHV’s</h3><p>FT8, FT4, FT2, MSK144, Q65, JT65, PI4, FSK441, ISCAT, JTMS, JT6M.</p></div></div>
 </div></section>
 
-<section id="carnet" class="alt"><div class="wrap">
+<section id="carnet"><div class="wrap">
 <h2>Logbook and contests</h2><p class="intro">QSOs go where they should, with no extra software.</p>
 <figure><img src="/img/callbook.jpg" srcset="/img/callbook-800.jpg 800w, /img/callbook.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="258" alt="The CallBook panel (QRZ.com) beside the messages." loading="lazy" decoding="async"><figcaption>The CallBook panel (QRZ.com) beside the messages.</figcaption></figure>
 <div class="grid"><div class="card"><div class="tag">QRZ.com</div><h3>CallBook panel</h3><p>Name, address, city, country, locator, QSL manager and e-mail of the station, from QRZ.com (XML Data subscription).</p></div><div class="card"><div class="tag">Logbook</div><h3>SWISSLOG Web</h3><p>Every logged QSO goes to SWISSLOG Web with this information. Without Internet, it waits and goes out with the next one.</p></div><div class="card"><div class="tag">Contest</div><h3>Live score</h3><p>The score goes to the Contest Online ScoreBoard. Six contests scored by MSDP: WW Digi, FT4 DX, FT8 DX, FT Challenge, ARRL International Digital, CQ WW VHF.</p></div></div>
 <figure><img src="/img/score.jpg" srcset="/img/score-800.jpg 800w, /img/score.jpg 977w" sizes="(max-width: 1180px) 100vw, 1148px" width="977" height="557" alt="The contest Score Board (File menu)." loading="lazy" decoding="async"><figcaption>The contest Score Board (File menu).</figcaption></figure>
 </div></section>
 
-<section id="installer"><div class="wrap">
+<section id="installer" class="alt"><div class="wrap">
 <h2>Installing MSDP</h2><p class="intro">MSDP installs on Windows 10 and 11 (64-bit), from the GitHub Releases page.</p>
 <div class="grid"><div class="card"><div class="tag">1</div><h3>Download</h3><p>Get the installer of the latest version on GitHub.</p></div><div class="card"><div class="tag">2</div><h3>Install</h3><p>The installer needs no administrator rights: MSDP goes into your user folder.</p></div><div class="card"><div class="tag">3</div><h3>Set up</h3><p>Sound card, CAT and callsign are set up as in MSHV.</p></div></div>
 <div class="ctas"><a class="btn" href="https://github.com/on6dp/MSDP/releases/latest" rel="noopener">⬇ Download MSDP</a><a class="btn ghost" href="https://github.com/on6dp/MSDP" rel="noopener">Source code on GitHub</a></div>
 </div></section>
 
-<section id="faq" class="alt"><div class="wrap">
+<section id="faq"><div class="wrap">
 <h2>Frequently asked questions</h2>
 <details><summary>Is MSDP free?</summary><p>Yes. MSDP is free software under the GNU GPL v3 licence, like MSHV.</p></details><details><summary>How is it different from MSHV?</summary><p>MSDP keeps all of MSHV and adds the JTDX waterfall and mouse, resizable panels, Multi Answer in full, the Hound option, the QRZ.com CallBook panel, sending to SWISSLOG Web and the live contest score.</p></details><details><summary>Will my logging program recognise it?</summary><p>Yes: to logging programs (UDP), PSK Reporter and in ADIF, MSDP still announces itself as “MSHV”, for compatibility.</p></details><details><summary>Do I need a QRZ.com subscription?</summary><p>Only for the CallBook panel, which uses the QRZ.com XML Data subscription. Everything else works without it.</p></details><details><summary>Who wrote MSHV?</summary><p>Hrisimir Hristov, LZ2HV. MSHV, its code and its copyright remain his; MSDP is ON6DP’s version.</p></details>
 </div></section>

@@ -57,6 +57,7 @@ figure{margin:22px 0 0}
 figure img{border-radius:var(--r);border:1px solid var(--line)}
 figcaption{color:var(--dim);font-size:14px;margin-top:8px;font-weight:700}
 section{padding:46px 0;border-top:1px solid #172233}
+section{scroll-margin-top:62px}
 section.alt{background:var(--bg2)}
 .intro{color:var(--dim);max-width:880px;margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
@@ -68,16 +69,22 @@ summary{cursor:pointer;font-weight:800;font-size:17px}
 details p{margin:8px 0 2px;color:var(--dim)}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.vid{position:relative;display:block;margin-top:22px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vid .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(11,16,24,.82);border:3px solid var(--acc);display:flex;align-items:center;justify-content:center}
+.vid .play:before{content:"";margin-left:8px;border-left:30px solid var(--acc);border-top:19px solid transparent;border-bottom:19px solid transparent}
+.vid:hover .play{background:rgba(11,16,24,.95)}
 @media (max-width:820px){nav.menu{display:none}}
 @media (max-width:480px){header.top .wrap{gap:8px}.btn{padding:10px 14px}}</style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MSDP", "applicationCategory": "CommunicationApplication", "operatingSystem": "Windows 10, Windows 11", "description": "MSDP is de versie van ON6DP van MSHV (LZ2HV): waterval van JTDX, muis zoals in JTDX, Multi Answer, Fox/Hound, CallBook-paneel van QRZ.com, SWISSLOG Web en live contestscore. Vrije software voor Windows 10 en 11.", "url": "https://msdp.op0p.be/nl/", "inLanguage": "nl", "downloadUrl": "https://github.com/on6dp/MSDP/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isBasedOn": "https://github.com/LZ2HV/MSHV", "image": "https://msdp.op0p.be/img/og-nl.jpg", "screenshot": "https://msdp.op0p.be/img/main.jpg", "author": {"@type": "Person", "name": "ON6DP"}, "sameAs": ["https://github.com/on6dp/MSDP"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is MSDP gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. MSDP is vrije software onder de licentie GNU GPL v3, net als MSHV."}}, {"@type": "Question", "name": "Wat is het verschil met MSHV?", "acceptedAnswer": {"@type": "Answer", "text": "MSDP behoudt heel MSHV en voegt de waterval en de muis van JTDX toe, verstelbare panelen, Multi Answer voluit, de Hound-optie, het CallBook-paneel van QRZ.com, het verzenden naar SWISSLOG Web en de live contestscore."}}, {"@type": "Question", "name": "Herkent mijn logprogramma het?", "acceptedAnswer": {"@type": "Answer", "text": "Ja: naar logprogramma’s (UDP), PSK Reporter en in ADIF meldt MSDP zich nog als „MSHV”, voor de compatibiliteit."}}, {"@type": "Question", "name": "Heb ik een abonnement op QRZ.com nodig?", "acceptedAnswer": {"@type": "Answer", "text": "Alleen voor het CallBook-paneel, dat het abonnement XML Data van QRZ.com gebruikt. Al de rest werkt zonder."}}, {"@type": "Question", "name": "Wie schreef MSHV?", "acceptedAnswer": {"@type": "Answer", "text": "Hrisimir Hristov, LZ2HV. MSHV, de code en het copyright blijven van hem; MSDP is de versie van ON6DP."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "MSDP — De presentatievideo", "description": "3 min 50: MSDP in FT8 via de satelliet QO-100, de waterval van JTDX, het venster, het verkeer, het logboek en de installatie. Commentaar in het Frans, met Nederlandse, Engelse, Duitse en Franse ondertitels.", "thumbnailUrl": "https://msdp.op0p.be/img/video-nl.jpg", "uploadDate": "2026-12-16", "duration": "PT3M50S", "inLanguage": "fr", "embedUrl": "https://www.youtube-nocookie.com/embed/3rf1u6bhEgs", "url": "https://www.youtube.com/watch?v=3rf1u6bhEgs"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="/nl/"><img src="/img/icon-192.png" alt="" width="34" height="34"><span>MSDP</span></a>
-<nav class="menu" aria-label="Menu"><a href="#cascade">Waterval</a><a href="#trafic">Verbindingen</a><a href="#carnet">Logboek</a><a href="#installer">Installeren</a><a href="#faq">Vragen</a></nav>
+<nav class="menu" aria-label="Menu"><a href="#video">Video</a><a href="#cascade">Waterval</a><a href="#trafic">Verbindingen</a><a href="#carnet">Logboek</a><a href="#installer">Installeren</a><a href="#faq">Vragen</a></nav>
 <div class="langs" role="navigation" aria-label="Taal"><a href="/" hreflang="fr" lang="fr">FR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/nl/" hreflang="nl" lang="nl" aria-current="page">NL</a><a href="/de/" hreflang="de" lang="de">DE</a></div>
 </div></header>
 <main>
@@ -91,37 +98,44 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 <figure><img src="/img/main.jpg" srcset="/img/main-800.jpg 800w, /img/main.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="900" alt="MSDP in FT8: de waterval van JTDX bovenaan, de decodes van de band en van uw frequentie, vetgedrukte berichten onderaan."><figcaption>MSDP in FT8: de waterval van JTDX bovenaan, de decodes van de band en van uw frequentie, vetgedrukte berichten onderaan.</figcaption></figure>
 </div></div>
 
-<section id="cascade"><div class="wrap">
+<section id="video"><div class="wrap">
+<h2>De presentatievideo</h2><p class="intro">3 min 50: MSDP in FT8 via de satelliet QO-100, de waterval van JTDX, het venster, het verkeer, het logboek en de installatie. Commentaar in het Frans, met Nederlandse, Engelse, Duitse en Franse ondertitels.</p>
+<a class="vid" href="https://www.youtube.com/watch?v=3rf1u6bhEgs" rel="noopener" data-v="3rf1u6bhEgs" data-q="autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref=nl&hl=nl" aria-label="Video afspelen"><img src="/img/video-nl.jpg" width="1280" height="720" alt="De presentatievideo" loading="lazy" decoding="async"><span class="play"></span></a>
+<p class="facts"><a href="https://www.youtube.com/watch?v=3rf1u6bhEgs" rel="noopener">Bekijken op YouTube ↗</a></p>
+<script>document.querySelectorAll('.vid').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?'+a.dataset.q;f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;a.replaceChildren(f);a.removeAttribute('href');});});</script>
+</div></section>
+
+<section id="cascade" class="alt"><div class="wrap">
 <h2>De waterval van JTDX</h2><p class="intro">De waterval van MSDP heeft de scherpte van die van JTDX: zwakke en dicht opeen liggende signalen worden zichtbaar waar de oorspronkelijke waterval ze uitsmeerde.</p>
 <figure><img src="/img/wf.jpg" srcset="/img/wf-800.jpg 800w, /img/wf.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="333" alt="De waterval: blauwe achtergrond, gele en dan rode signalen, zoals in JTDX." loading="lazy" decoding="async"><figcaption>De waterval: blauwe achtergrond, gele en dan rode signalen, zoals in JTDX.</figcaption></figure>
 <div class="grid"><div class="card"><div class="tag">Waterval</div><h3>De scherpte van JTDX</h3><p>Elke lijn is een FFT van 16384 punten van het meest recente geluid (vakjes van 0,73 Hz), onder een glijdend Gauss-venster.</p></div><div class="card"><div class="tag">Waterval</div><h3>2340 kolommen</h3><p>Ongeveer 1,4 Hz per kolom over 3200 Hz, in plaats van 780 uitgerekte kolommen. Maak het venster breder om ze allemaal te zien.</p></div><div class="card"><div class="tag">Waterval</div><h3>De kleuren van JTDX</h3><p>Afgevlakte ruisvloer, 25 dB palet daarboven. Het palet van MSHV blijft in het menu Palette.</p></div><div class="card"><div class="tag">Muis</div><h3>Zoals in JTDX</h3><p>Linkerknop: ontvangstfrequentie. Rechterknop: zendfrequentie. Ctrl + rechtsklik: ontvangen en decoderen.</p></div></div>
 </div></section>
 
-<section id="fenetre" class="alt"><div class="wrap">
+<section id="fenetre"><div class="wrap">
 <h2>Een venster op uw maat</h2><p class="intro">Elk deel van het venster stelt u met de muis in, en MSDP onthoudt uw instellingen.</p>
 <div class="grid"><div class="card"><div class="tag">Venster</div><h3>Verstelbare panelen</h3><p>De vier panelen onderaan en de twee decodelijsten stelt u in met grepen. De afmetingen worden onthouden.</p></div><div class="card"><div class="tag">Venster</div><h3>Hoogte van de waterval</h3><p>Een greep regelt de hoogte van de waterval zoals u wilt.</p></div><div class="card"><div class="tag">Zenden</div><h3>Leesbare berichten</h3><p>De berichten Tx1 tot Tx7 zijn groter en vetgedrukt. Het zendniveau staat naast het ontvangstniveau.</p></div><div class="card"><div class="tag">Sequentie</div><h3>De namen van JTDX</h3><p>AutoSeq, TX (0/30) en TX (15/45), met een tooltip bij elke knop.</p></div></div>
 </div></section>
 
-<section id="trafic"><div class="wrap">
+<section id="trafic" class="alt"><div class="wrap">
 <h2>Verbindingen</h2><p class="intro">MSDP behoudt alle modes van MSHV en maakt drukke verbindingen beter te volgen.</p>
 <figure><img src="/img/multi.jpg" srcset="/img/multi-800.jpg 800w, /img/multi.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="585" alt="Multi Answer: de berichten van elke lopende QSO blijven zichtbaar." loading="lazy" decoding="async"><figcaption>Multi Answer: de berichten van elke lopende QSO blijven zichtbaar.</figcaption></figure>
 <div class="grid"><div class="card"><div class="tag">FT8</div><h3>Multi Answer</h3><p>Voluit geschreven, met bredere lijsten en de berichten van elke lopende QSO.</p></div><div class="card"><div class="tag">DXpeditie</div><h3>Fox / Hound</h3><p>De Hound-optie van de klassieke Fox/Hound-mode van FT8. Berichten die nooit door een Hound of een Fox verzonden zijn, worden grijs.</p></div><div class="card"><div class="tag">Modes</div><h3>Alle modes van MSHV</h3><p>FT8, FT4, FT2, MSK144, Q65, JT65, PI4, FSK441, ISCAT, JTMS, JT6M.</p></div></div>
 </div></section>
 
-<section id="carnet" class="alt"><div class="wrap">
+<section id="carnet"><div class="wrap">
 <h2>Logboek en contests</h2><p class="intro">De QSO’s gaan waar ze moeten, zonder extra software.</p>
 <figure><img src="/img/callbook.jpg" srcset="/img/callbook-800.jpg 800w, /img/callbook.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="258" alt="Het CallBook-paneel (QRZ.com) naast de berichten." loading="lazy" decoding="async"><figcaption>Het CallBook-paneel (QRZ.com) naast de berichten.</figcaption></figure>
 <div class="grid"><div class="card"><div class="tag">QRZ.com</div><h3>CallBook-paneel</h3><p>Naam, adres, woonplaats, land, locator, QSL-manager en e-mail van het station, via QRZ.com (abonnement XML Data).</p></div><div class="card"><div class="tag">Logboek</div><h3>SWISSLOG Web</h3><p>Elke gelogde QSO gaat met die gegevens naar SWISSLOG Web. Zonder internet wacht hij en vertrekt hij met de volgende.</p></div><div class="card"><div class="tag">Contest</div><h3>Live score</h3><p>De score gaat naar het Contest Online ScoreBoard. Zes contests berekend door MSDP: WW Digi, FT4 DX, FT8 DX, FT Challenge, ARRL International Digital, CQ WW VHF.</p></div></div>
 <figure><img src="/img/score.jpg" srcset="/img/score-800.jpg 800w, /img/score.jpg 977w" sizes="(max-width: 1180px) 100vw, 1148px" width="977" height="557" alt="Het Score Board voor contests (menu Bestand)." loading="lazy" decoding="async"><figcaption>Het Score Board voor contests (menu Bestand).</figcaption></figure>
 </div></section>
 
-<section id="installer"><div class="wrap">
+<section id="installer" class="alt"><div class="wrap">
 <h2>MSDP installeren</h2><p class="intro">MSDP installeert u op Windows 10 en 11 (64 bit), via de pagina Releases op GitHub.</p>
 <div class="grid"><div class="card"><div class="tag">1</div><h3>Downloaden</h3><p>Neem het installatieprogramma van de nieuwste versie op GitHub.</p></div><div class="card"><div class="tag">2</div><h3>Installeren</h3><p>Het installatieprogramma vraagt geen beheerdersrechten: MSDP komt in uw gebruikersmap.</p></div><div class="card"><div class="tag">3</div><h3>Instellen</h3><p>Geluidskaart, CAT en roepnaam stelt u in zoals in MSHV.</p></div></div>
 <div class="ctas"><a class="btn" href="https://github.com/on6dp/MSDP/releases/latest" rel="noopener">⬇ MSDP downloaden</a><a class="btn ghost" href="https://github.com/on6dp/MSDP" rel="noopener">Broncode op GitHub</a></div>
 </div></section>
 
-<section id="faq" class="alt"><div class="wrap">
+<section id="faq"><div class="wrap">
 <h2>Veelgestelde vragen</h2>
 <details><summary>Is MSDP gratis?</summary><p>Ja. MSDP is vrije software onder de licentie GNU GPL v3, net als MSHV.</p></details><details><summary>Wat is het verschil met MSHV?</summary><p>MSDP behoudt heel MSHV en voegt de waterval en de muis van JTDX toe, verstelbare panelen, Multi Answer voluit, de Hound-optie, het CallBook-paneel van QRZ.com, het verzenden naar SWISSLOG Web en de live contestscore.</p></details><details><summary>Herkent mijn logprogramma het?</summary><p>Ja: naar logprogramma’s (UDP), PSK Reporter en in ADIF meldt MSDP zich nog als „MSHV”, voor de compatibiliteit.</p></details><details><summary>Heb ik een abonnement op QRZ.com nodig?</summary><p>Alleen voor het CallBook-paneel, dat het abonnement XML Data van QRZ.com gebruikt. Al de rest werkt zonder.</p></details><details><summary>Wie schreef MSHV?</summary><p>Hrisimir Hristov, LZ2HV. MSHV, de code en het copyright blijven van hem; MSDP is de versie van ON6DP.</p></details>
 </div></section>
