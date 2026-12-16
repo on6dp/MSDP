@@ -124,6 +124,11 @@ void _ReadSSAndSet_()
     }
 }
 //// end Translation ////
+#include <QNetworkAccessManager>
+#include <QNetworkRequest>
+#include <QNetworkReply>
+#include <QJsonDocument>
+#include <QJsonObject>
 // ON6DP: progress of the current period, as in JTDX: green while receiving, red while transmitting
 #include <QPainter>
 #include <QTimer>
@@ -1560,6 +1565,53 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     H_status->addWidget(TPicW);
     //H_status->setAlignment(TPicW,Qt::AlignLeft);
     H_status->addWidget(l_tx_text); 
+    {
+        // ON6DP: a button appears when a newer MSDP has been published on GitHub
+        QPushButton *pb_new_ver = new QPushButton();
+        pb_new_ver->setHidden(true);
+        pb_new_ver->setStyleSheet("QPushButton{background-color:rgb(255,190,0);color:black;font-weight:bold;padding:1px 10px;}");
+        H_status->addWidget(pb_new_ver);
+        connect(pb_new_ver, &QPushButton::clicked, this, []()
+        {
+            QDesktopServices::openUrl(QUrl("https://github.com/on6dp/MSDP/releases/latest"));
+        });
+        QNetworkAccessManager *ver_net = new QNetworkAccessManager(this);
+        bool fr = (lid==11);
+        auto check_new_ver = [this, ver_net, pb_new_ver, fr]()
+        {
+            QNetworkRequest req(QUrl("https://api.github.com/repos/on6dp/MSDP/releases/latest"));
+            req.setRawHeader("User-Agent", "MSDP");
+            req.setRawHeader("Accept", "application/vnd.github+json");
+            req.setTransferTimeout(20000);
+            QNetworkReply *reply = ver_net->get(req);
+            connect(reply, &QNetworkReply::finished, this, [reply, pb_new_ver, fr]()
+            {
+                if (reply->error() == QNetworkReply::NoError)
+                {
+                    QString tag = QJsonDocument::fromJson(reply->readAll()).object().value("tag_name").toString();
+                    if (tag.startsWith("v")) tag = tag.mid(1);
+                    QStringList p = tag.split(".");
+                    if (p.count() == 3 && !tag.contains("-"))
+                    {
+                        long pub = p.at(0).toLong()*1000000L + p.at(1).toLong()*1000L + p.at(2).toLong();
+                        long cur = (long)VERSION_MAJOR*1000000L + (long)VERSION_MINOR*1000L + (long)VERSION_PATCH;
+                        if (pub > cur)
+                        {
+                            pb_new_ver->setText(fr ? QString("Nouvelle version %1").arg(tag) : QString("New version %1").arg(tag));
+                            pb_new_ver->setToolTip(fr ? QString::fromUtf8("MSDP %1 est publi\303\251. Cliquez pour ouvrir la page de t\303\251l\303\251chargement.").arg(tag)
+                                                      : QString("MSDP %1 has been published. Click to open the download page.").arg(tag));
+                            pb_new_ver->setHidden(false);
+                        }
+                    }
+                }
+                reply->deleteLater();
+            });
+        };
+        QTimer::singleShot(8000, this, check_new_ver);       // shortly after the start
+        QTimer *ver_timer = new QTimer(this);
+        connect(ver_timer, &QTimer::timeout, this, check_new_ver);
+        ver_timer->start(3*60*60*1000);                       // then every 3 hours
+    }
      
     //H_status->setAlignment(l_tx_text,Qt::AlignHCenter);
     H_status->addWidget(THvSMeter_H);
