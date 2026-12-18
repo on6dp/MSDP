@@ -152,6 +152,9 @@ private slots:
     
 private:
 	int s_offset_dt;//2.76.5
+    int msdp_manual_dt;   // ON6DP: the DT typed by the operator
+    int msdp_ntp_dt;      // ON6DP: the correction found by the built-in time synchronisation (ms)
+    void MsdpApplyDt();
     QString InstName;
 	QString _stcq_;
 	void SkUpDownBandChanged(bool);

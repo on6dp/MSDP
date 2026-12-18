@@ -124,6 +124,10 @@ void _ReadSSAndSet_()
     }
 }
 //// end Translation ////
+#include <QUdpSocket>
+#include <QHostInfo>
+#include <QHostAddress>
+#include <QSettings>
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
 #include <QNetworkReply>
@@ -140,6 +144,11 @@ public:
     {
         setFixedHeight(14);
         setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
+    }
+    void SetInfo(QString s)
+    {
+        info_ = s;
+        update();
     }
     void SetState(double frac, bool tx, double period)
     {
@@ -162,11 +171,13 @@ protected:
         p.setPen(QColor(255,255,255));
         QString t = QString(tx_ ? "TX" : "RX")+"  "+QString::number(frac_*period_,'f',0)+" / "+QString::number(period_,'g',3)+" s";
         p.drawText(rect(), Qt::AlignCenter, t);
+        if (!info_.isEmpty()) p.drawText(rect().adjusted(0,0,-6,0), Qt::AlignRight | Qt::AlignVCenter, info_);
     }
 private:
     double frac_;
     bool tx_;
     double period_;
+    QString info_;
 };
 Main_Ms::Main_Ms(QString inst0,QWidget * parent)
         : QWidget(parent)
@@ -192,6 +203,8 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     s_trmN = "Run 1";
     _stcq_ = "";
     s_offset_dt=0;
+    msdp_manual_dt=0;
+    msdp_ntp_dt=0;
 
     for (int i = 0; i < COUNT_MODE; ++i) auto_decode_all[i] = true;
     auto_decode_all[0]  = false;  //MSK144 and MSK40
@@ -1859,6 +1872,123 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
             period_bar->SetState((double)now/(double)pms, f_tx_busy, per);
         });
         period_bar_timer->start(100);
+
+        // ON6DP: built-in time synchronisation (SNTP). The clock of Windows is not touched:
+        // the difference found is used inside MSDP only, added to the DT typed by the operator.
+        QSettings *ntp_set = new QSettings(App_Path+"/settings/ms_msdp_layout.ini", QSettings::IniFormat, this);
+        bool frn = (lid==11);
+        QAction *ntp_act = new QAction(frn ? QString::fromUtf8("Synchronisation de l'heure int\303\251gr\303\251e (NTP)") : QString("Built-in time synchronisation (NTP)"), this);
+        ntp_act->setCheckable(true);
+        ntp_act->setChecked(ntp_set->value("NtpSync", true).toBool());
+        File_m->addAction(ntp_act);
+        QUdpSocket *ntp_sock = new QUdpSocket(this);
+        ntp_sock->bind(QHostAddress::AnyIPv4, 0);
+        // best (shortest round trip) answer of the current series: {delay, offset}, delay < 0 = none yet
+        qint64 *ntp_best = new qint64[4];
+        ntp_best[0] = -1; ntp_best[1] = 0; ntp_best[2] = 0; ntp_best[3] = 0; // [2] = time the last query was sent
+        QStringList *ntp_ips = new QStringList();
+        auto ntp_query = [ntp_sock, ntp_best, ntp_ips]()
+        {
+            if (ntp_ips->isEmpty()) return;
+            QByteArray pkt(48, 0);
+            pkt[0] = 0x23; // no leap warning, version 4, client
+            // the sending time travels in the packet: the server sends it back, so each answer is matched to its question
+            quint64 t1 = (quint64)QDateTime::currentMSecsSinceEpoch();
+            for (int i = 0; i < 8; ++i) pkt[40+i] = (char)((t1 >> (56-8*i)) & 0xFF);
+            Q_UNUSED(ntp_best);
+            ntp_sock->writeDatagram(pkt, QHostAddress(ntp_ips->at(0)), 123);
+        };
+        connect(ntp_sock, &QUdpSocket::readyRead, this, [ntp_sock, ntp_best]()
+        {
+            while (ntp_sock->hasPendingDatagrams())
+            {
+                QByteArray d;
+                d.resize((int)ntp_sock->pendingDatagramSize());
+                ntp_sock->readDatagram(d.data(), d.size());
+                qint64 t4 = QDateTime::currentMSecsSinceEpoch();
+                if (d.size() < 48) continue;
+                const unsigned char *u = (const unsigned char*)d.constData();
+                if ((u[0] & 0x07) != 4) continue;            // not a server answer
+                if (u[1] == 0 || u[1] > 15) continue;        // stratum: unsynchronised server
+                auto ts = [u](int o) -> qint64
+                {
+                    quint64 sec  = ((quint64)u[o]<<24) | ((quint64)u[o+1]<<16) | ((quint64)u[o+2]<<8) | (quint64)u[o+3];
+                    quint64 frac = ((quint64)u[o+4]<<24) | ((quint64)u[o+5]<<16) | ((quint64)u[o+6]<<8) | (quint64)u[o+7];
+                    if (sec == 0) return 0;
+                    return ((qint64)sec - 2208988800LL)*1000LL + (qint64)((frac*1000ULL)>>32);
+                };
+                quint64 t1u = 0;
+                for (int i = 0; i < 8; ++i) t1u = (t1u << 8) | (quint64)u[24+i];
+                qint64 t1 = (qint64)t1u;
+                if (t4 - t1 < 0 || t4 - t1 > 5000) continue;   // not the answer to one of our questions
+                qint64 t2 = ts(32);
+                qint64 t3 = ts(40);
+                if (t1 == 0 || t2 == 0 || t3 == 0) continue;
+                qint64 delay = (t4 - t1) - (t3 - t2);
+                qint64 offs  = ((t2 - t1) + (t3 - t4))/2;
+                if (delay < 0 || delay > 1500) continue;     // too slow to be trusted
+                if (ntp_best[0] < 0 || delay < ntp_best[0])
+                {
+                    ntp_best[0] = delay;
+                    ntp_best[1] = offs;
+                }
+                ntp_best[3] = 1; // an answer came in
+            }
+        });
+        auto ntp_finish = [this, ntp_best, period_bar, ntp_act, frn]()
+        {
+            if (!ntp_act->isChecked()) return;
+            if (ntp_best[0] < 0)
+            {
+                period_bar->SetInfo(frn ? QString::fromUtf8("Heure : horloge du PC (serveur de temps injoignable)") : QString("Time: PC clock (time server not reached)"));
+                return; // the last correction is kept
+            }
+            qint64 offs = ntp_best[1];
+            if (offs > 3600000LL || offs < -3600000LL)
+            {
+                period_bar->SetInfo(frn ? QString::fromUtf8("Heure : \303\251cart du PC de plus d'une heure, non corrig\303\251") : QString("Time: PC clock more than one hour off, not corrected"));
+                return;
+            }
+            if (!f_tx_busy) // never moved in the middle of a transmission
+            {
+                msdp_ntp_dt = (int)offs;
+                MsdpApplyDt();
+            }
+            QString sgn = (msdp_ntp_dt < 0) ? "-" : "+";
+            QString val = QString::number(qAbs(msdp_ntp_dt)/1000.0, 'f', 2);
+            period_bar->SetInfo(frn ? QString::fromUtf8("Heure synchronis\303\251e (PC ")+sgn+val+" s)" : QString("Time synchronised (PC ")+sgn+val+" s)");
+        };
+        auto ntp_start = [this, ntp_best, ntp_ips, ntp_query, ntp_finish, ntp_act]()
+        {
+            if (!ntp_act->isChecked()) return;
+            ntp_best[0] = -1;
+            QHostInfo::lookupHost("pool.ntp.org", this, [this, ntp_ips, ntp_query, ntp_finish](const QHostInfo &hi)
+            {
+                ntp_ips->clear();
+                const QList<QHostAddress> al = hi.addresses();
+                for (int i = 0; i < al.count(); ++i)
+                    if (al.at(i).protocol() == QAbstractSocket::IPv4Protocol) { ntp_ips->append(al.at(i).toString()); break; }
+                ntp_query();                                   // three questions, the quickest answer is kept
+                QTimer::singleShot(1500, this, ntp_query);
+                QTimer::singleShot(3000, this, ntp_query);
+                QTimer::singleShot(5000, this, ntp_finish);
+            });
+        };
+        QTimer::singleShot(4000, this, ntp_start);             // shortly after the start
+        QTimer *ntp_timer = new QTimer(this);
+        connect(ntp_timer, &QTimer::timeout, this, ntp_start);
+        ntp_timer->start(10*60*1000);                          // then every 10 minutes
+        connect(ntp_act, &QAction::toggled, this, [this, ntp_set, period_bar, ntp_start](bool on)
+        {
+            ntp_set->setValue("NtpSync", on);
+            if (on) ntp_start();
+            else
+            {
+                msdp_ntp_dt = 0;
+                MsdpApplyDt();
+                period_bar->SetInfo("");
+            }
+        });
     }
     V_mid->addWidget(W_mod_bt_sw);
     V_mid->addWidget(W_band_bt_sw);
@@ -2928,8 +3058,13 @@ void Main_Ms::SetRigTxRx(bool f)
 }
 void Main_Ms::SetOffsetDt(int dt)//2.76.5
 { 
-	s_offset_dt=dt; //qDebug()<<s_offset_dt;
-	TMsPlayerHV->SetOffsetDt(dt);
+	msdp_manual_dt=dt; // ON6DP: the operator's DT is added to the correction of the time synchronisation
+	MsdpApplyDt();
+}
+void Main_Ms::MsdpApplyDt() // ON6DP
+{
+	s_offset_dt=msdp_manual_dt+msdp_ntp_dt;
+	TMsPlayerHV->SetOffsetDt(s_offset_dt);
 }
 QDateTime Main_Ms::getDateTime()
 {
