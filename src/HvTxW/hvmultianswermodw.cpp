@@ -2355,6 +2355,15 @@ void MultiAnswerModW::RefreshMsdpMsgs() // ON6DP
     {
         QString his = LsNow->model.item(0,0)->text();
         QString rpt = LsNow->model.item(0,1)->text();
+        {   // ON6DP: the RX markers of the waterfall go to the station being worked (once per station and frequency)
+            QString frq = LsNow->model.item(0,5)->text();
+            if (his+" "+frq != msdp_last_now_)
+            {
+                msdp_last_now_ = his+" "+frq;
+                double f = (double)frq.toInt();
+                if (f > 0.0) emit EmitNowFreq(f);
+            }
+        }
         int id = LsNow->model.item(0,7)->text().toInt();
         if (id <= 0) act = 0;
         else if (id == 1) act = 1;
@@ -2364,7 +2373,8 @@ void MultiAnswerModW::RefreshMsdpMsgs() // ON6DP
         if (rwc > 1) head += "  (+"+QString::number(rwc-1)+")";
         l << his+" "+my+" "+g4 << his+" "+my+" "+rpt << his+" "+my+" R"+rpt << his+" "+my+" RR73";
     }
-    else l << "... "+my+" "+g4 << "... "+my+" -00" << "... "+my+" R-00" << "... "+my+" RR73";
+    else msdp_last_now_.clear();
+    if (rwc <= 0) l << "... "+my+" "+g4 << "... "+my+" -00" << "... "+my+" R-00" << "... "+my+" RR73";
     l << "CQ "+my+" "+g4;
     QString s = "<b>"+head.toHtmlEscaped()+"</b><br>";
     for (int i = 0; i < l.count(); ++i)

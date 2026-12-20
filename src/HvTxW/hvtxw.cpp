@@ -615,6 +615,7 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     cb_hound->setToolTip((lid==11) ? QString::fromUtf8("Hound (Fox/Hound classique) : appel en TX (15/45) au-dessus de 1000 Hz ; quand le Fox envoie le rapport, le TX passe sur la fr\303\251quence du Fox pour le R+rapport, puis revient apr\303\250s son RR73.")
                            : QString("Hound (classic Fox/Hound): calls in TX (15/45) above 1000 Hz; when the Fox sends the report, TX moves to the Fox frequency for R+report, and comes back after his RR73."));
     connect(cb_hound,SIGNAL(toggled(bool)),this,SLOT(HoundChanged(bool)));
+    connect(MultiAnswerMod,SIGNAL(EmitNowFreq(double)),this,SIGNAL(EmitFreqTxW(double))); // ON6DP: Multi Answer, RX markers on the station worked
     connect(cb_msf,SIGNAL(toggled(bool)),this,SLOT(MshfChanget(bool)));
     
     QHBoxLayout *H_lsz = new QHBoxLayout();

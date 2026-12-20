@@ -217,6 +217,7 @@ public:
 	void SetMsfS5SMsg(uint8_t);//2.76	
 
 signals:
+    void EmitNowFreq(double); // ON6DP
     void MamEmitMessage(QString,bool,bool,bool);
     void AddToLog(QStringList);
     void IsCallDupeInLog(QString,int,bool &);
@@ -274,6 +275,7 @@ private:
     QString t_list_i3b[MAXSL+5]; //max slots 5
 
     QString current_msg;
+    QString msdp_last_now_;
     QLabel *lab_msdp_msgs;      // ON6DP: the messages of the QSO in progress, shown beside the "Now" list
     void RefreshMsdpMsgs();
     bool f_km_mi;
