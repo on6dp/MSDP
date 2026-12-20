@@ -2061,6 +2061,62 @@ try_again:
             }
         }
     }
+    // ON6DP: a message sent by a station already worked (QSO B4): the whole line in green, the text struck through
+    if (s_list_ident == 1 && s_mark_loc_pos > s_mark_b4q_pos && s_mark_loc_pos <= s_mark_txt.size())
+    {
+        QString sender;
+        const QStringList tk = str_row.simplified().split(' ');
+        if (tk.size() >= 2)
+        {
+            if (tk.at(0) == "CQ" || tk.at(0) == "QRZ" || tk.at(0) == "DE")
+            {
+                for (int i = 1; i < tk.size(); ++i) // CQ DX K1ABC FN42: the first word after CQ that looks like a callsign
+                {
+                    const QString w = tk.at(i);
+                    bool dig = false, let = false;
+                    for (int j = 0; j < w.size(); ++j)
+                    {
+                        if (w.at(j).isDigit()) dig = true;
+                        if (w.at(j).isLetter()) let = true;
+                    }
+                    if (dig && let && w.size() >= 3) { sender = w; break; }
+                }
+            }
+            else sender = tk.at(1); // TO FROM ...
+        }
+        sender.remove('<');
+        sender.remove('>');
+        sender.remove(';');
+        bool b4 = false;
+        if (sender.size() >= 3)
+        {
+            QString base = sender; // K1ABC/P -> K1ABC
+            const QStringList pp = sender.split('/');
+            for (int i = 0; i < pp.size(); ++i) if (i == 0 || pp.at(i).size() > base.size()) base = pp.at(i);
+            for (int i = s_mark_b4q_pos; i < s_mark_loc_pos; ++i)
+            {
+                const QString c = s_mark_txt.at(i);
+                if (c == sender || c == base) { b4 = true; break; }
+            }
+        }
+        if (b4)
+        {
+            painter->save();
+            QRect rr = option.rect;
+            rr.setLeft(0);
+            rr.setRight(viewport()->width());
+            painter->fillRect(rr, dsty ? QColor(0,170,0,85) : QColor(0,190,0,70));
+            QFontMetrics fm2(option.font);
+            int x0 = header()->sectionPosition(msg_column) + option.rect.x() + 5; // as for the coloured words above
+            int tw = fm2.horizontalAdvance(str_row);
+            int maxw = header()->sectionSize(msg_column) - 10;
+            if (tw > maxw) tw = maxw;
+            int y = option.rect.y() + option.rect.height()/2;
+            painter->setPen(QPen(dsty ? QColor(255,255,255) : QColor(0,0,0), 1));
+            painter->drawLine(x0, y, x0 + tw, y);
+            painter->restore();
+        }
+    }
 }
 void DecodeList::paintEvent(QPaintEvent *event)
 {
